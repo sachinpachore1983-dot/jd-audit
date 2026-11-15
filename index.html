@@ -117,8 +117,19 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन नं.</label>
-            <input type="text" id="meta-line" value="HT 382" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन नं. (यादीतून निवडा किंवा लिहा)</label>
+            <input type="text" id="meta-line" list="known-machines-list" value="HT 382" placeholder="निवडा किंवा टाईप करा..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-bold text-blue-900 uppercase">
+            <datalist id="known-machines-list">
+              <option value="HT 382"></option>
+              <option value="HT 383"></option>
+              <option value="HT 384"></option>
+              <option value="HT 385"></option>
+              <option value="CWT 409"></option>
+              <option value="CT 667"></option>
+              <option value="CT 668"></option>
+              <option value="STL 101"></option>
+              <option value="FCA 204"></option>
+            </datalist>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">शिफ्ट (Shift)</label>
@@ -144,16 +155,16 @@
         </div>
       </section>
 
-      <!-- PREVIOUS OPEN ACTION PLANS FOR THIS LINE (AUTO-FETCHED) -->
-      <section id="previous-line-actions-section" class="hidden bg-rose-50 border-2 border-rose-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
-        <div class="flex items-center justify-between border-b border-rose-200 pb-2">
-          <h3 class="text-xs sm:text-sm font-bold text-rose-900 flex items-center space-x-1.5">
-            <i class="ph-bold ph-warning-octagon text-rose-600 text-lg animate-bounce"></i>
-            <span>या लाईनवरील मागील प्रलंबित कृती आराखडा (Previous Open Action Plans)</span>
+      <!-- PREVIOUS OPEN ACTION PLANS FOR THIS LINE (VERIFICATION IN NEXT AUDIT) -->
+      <section id="previous-line-actions-section" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3.5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+          <h3 class="text-xs sm:text-sm font-bold text-amber-950 flex items-center space-x-1.5">
+            <i class="ph-bold ph-clipboard-check text-amber-700 text-lg"></i>
+            <span>या मशिन/लाईनवरील मागील ओपन पॉईंट्स पडताळणी (Next Audit Verification)</span>
           </h3>
-          <span id="prev-action-count-badge" class="text-[11px] bg-rose-600 text-white font-bold px-2 py-0.5 rounded-full">० प्रलंबित</span>
+          <span id="prev-action-count-badge" class="text-[11px] bg-amber-600 text-white font-bold px-2 py-0.5 rounded-full">० प्रलंबित</span>
         </div>
-        <p class="text-[11px] text-rose-800">सदर मशिन/लाईनवर मागील ऑडिटमध्ये आढळलेल्या त्रुटींची प्रत्यक्ष स्थिती (Actual Status) तपासून खाली अपडेट करा:</p>
+        <p class="text-[11px] text-amber-900">मागील ऑडिटमध्ये ईमेल केलेल्या Action Plan नुसार Auditee ने केलेली कार्यवाही तपासून खाली **Actual Status** व **Review Remark** अपडेट करा:</p>
         <div id="previous-line-actions-list" class="space-y-2"></div>
       </section>
 
@@ -230,7 +241,7 @@
         </button>
         <button id="btn-open-email-modal" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm shadow flex items-center justify-center space-x-1.5 transition">
           <i class="ph-bold ph-envelope-simple text-lg"></i>
-          <span>ईमेल + Action Plan</span>
+          <span>ईमेल + Action Excel</span>
         </button>
         <button id="btn-export-pdf" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-sm shadow flex items-center justify-center space-x-1.5 transition">
           <i class="ph-bold ph-file-pdf text-lg"></i>
@@ -325,7 +336,7 @@
         </div>
       </section>
 
-      <!-- SCORE TREND LINE CHART (PLANT / LINE / POST WISE) -->
+      <!-- SCORE TREND LINE CHART -->
       <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
@@ -457,12 +468,13 @@
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
               <tr>
+                <th class="p-2.5">Sr No</th>
                 <th class="p-2.5">प्लॅन्ट व लाईन</th>
-                <th class="p-2.5">ओपन पॉईंट डिटेल्स</th>
+                <th class="p-2.5">Open Point</th>
                 <th class="p-2.5">Planned Action</th>
                 <th class="p-2.5">Responsibility</th>
-                <th class="p-2.5">Target Date</th>
-                <th class="p-2.5">Review Remark</th>
+                <th class="p-2.5">Target date</th>
+                <th class="p-2.5">Review remark</th>
                 <th class="p-2.5 text-center">Actual Status</th>
               </tr>
             </thead>
@@ -475,17 +487,30 @@
 
   </main>
 
-  <!-- Email & Action Plan Modal -->
+  <!-- Email & Action Plan Excel Modal -->
   <div id="modal-email" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150">
       <div class="p-4 bg-blue-900 text-white flex justify-between items-center">
         <div class="flex items-center space-x-2">
           <i class="ph-bold ph-envelope text-xl"></i>
-          <h3 class="font-bold text-sm">ऑडिट अहवाल व Action Plan ईमेल पाठवा</h3>
+          <h3 class="font-bold text-sm">ऑडिट अहवाल व Action Plan Excel पाठवा</h3>
         </div>
         <button id="btn-close-email-modal" class="text-white hover:text-slate-300 text-xl font-bold">&times;</button>
       </div>
       <div class="p-4 space-y-3 text-sm">
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 p-2.5 rounded-lg text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center space-x-1.5 font-bold">
+              <i class="ph-bold ph-file-xls text-emerald-700 text-lg"></i>
+              <span>Action Plan Excel शीट तयार!</span>
+            </span>
+            <button onclick="downloadCurrentActionPlanExcel(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold text-[11px] shadow">
+              Excel डाऊनलोड करा
+            </button>
+          </div>
+          <p class="text-[11px] text-emerald-800">या Excel फाईलमध्ये फक्त '०' गुण मिळालेला मूळ पॉईंट (Open Point) आहे; ऑडिटरचे Observation नाही आणि बाकीचे सर्व रकाने Auditee ने भरण्यासाठी रिकामे (Blank) आहेत.</p>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट (ऑटो-मॅप ईमेल)</label>
           <input type="text" id="email-modal-plant" readonly class="w-full bg-slate-100 border border-slate-300 rounded-lg p-2 font-bold text-blue-900">
@@ -499,18 +524,18 @@
           <input type="text" id="email-modal-subject" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">ईमेल मुख्य मजकूर व Action Plan तक्ता</label>
-          <textarea id="email-modal-body" rows="8" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">ईमेल मुख्य मजकूर (Body Preview)</label>
+          <textarea id="email-modal-body" rows="5" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
         </div>
       </div>
-      <div class="p-3 bg-slate-100 border-t flex justify-end space-x-2">
-        <button id="btn-send-email-mailto" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow">
-          <i class="ph-bold ph-paper-plane-tilt"></i>
-          <span>Gmail / Outlook उघडा</span>
+      <div class="p-3 bg-slate-100 border-t flex flex-wrap justify-end gap-2">
+        <button id="btn-share-excel-direct" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow">
+          <i class="ph-bold ph-paperclip"></i>
+          <span>Excel फाईलसह ईमेल ॲप उघडा (Share File)</span>
         </button>
-        <button id="btn-send-email-share" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold text-xs flex items-center space-x-1">
-          <i class="ph-bold ph-share-network"></i>
-          <span>Share</span>
+        <button id="btn-send-email-mailto" class="px-3 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1 shadow">
+          <i class="ph-bold ph-envelope"></i>
+          <span>फक्त मजकूर ईमेल (Desktop)</span>
         </button>
       </div>
     </div>
@@ -545,7 +570,7 @@
     </div>
   </div>
 
-  <!-- Plant Email Settings Modal (All 11 Plants) -->
+  <!-- Plant Email Settings Modal -->
   <div id="modal-plant-settings" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="p-4 bg-slate-800 text-white flex justify-between items-center flex-shrink-0">
@@ -689,6 +714,7 @@
       },
       currentRole: 'Operator',
       scores: {},
+      auditorRemarks: {},
       actionPlans: {},
       photos: {}, 
       editingRecordId: null,
@@ -745,16 +771,15 @@
       let finalScore = Math.max(0, rawPct - deduction).toFixed(1);
 
       let actionPlans = rawAudit.actionPlans || {};
-      const oldRemarks = rawAudit.remarks || {};
       checklist.forEach(item => {
         if (newScores[item.id] === 0 && !actionPlans[item.id]) {
           actionPlans[item.id] = {
             pointText: item.text,
             isCritical: item.critical,
-            plannedAction: oldRemarks[item.id] || 'Corrective action required as per SOP',
-            responsibility: rawAudit.auditee || 'Line Supervisor',
-            targetDate: rawAudit.date || '',
-            reviewRemark: 'Pending verification',
+            plannedAction: '',
+            responsibility: '',
+            targetDate: '',
+            reviewRemark: '',
             status: 'OPEN'
           };
         }
@@ -827,6 +852,7 @@
       initSignatures();
       bindActionButtons();
       listenToFirebaseCloud();
+      populateMachineDatalist();
       checkPreviousLineOpenActions();
       refreshAnalyticsAndMatrix();
     });
@@ -837,7 +863,7 @@
       if (toast && toastMsg) {
         toastMsg.textContent = msg;
         toast.classList.remove('opacity-0', 'pointer-events-none');
-        setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2600);
+        setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 3000);
       }
     }
 
@@ -848,6 +874,23 @@
       }
       const dateEl = document.getElementById('meta-date');
       if (dateEl) dateEl.value = appState.meta.date;
+    }
+
+    function populateMachineDatalist() {
+      const datalist = document.getElementById('known-machines-list');
+      if (!datalist) return;
+
+      const defaultMachines = ['HT 382', 'HT 383', 'HT 384', 'HT 385', 'CWT 409', 'CT 667', 'CT 668', 'STL 101', 'FCA 204', 'WAVE 01', 'AVN 12', 'FORD 55', 'P36 L1', 'PRG 03', 'TNG 01'];
+      const allAudits = getAllNormalizedRecords();
+      const historicalMachines = allAudits.map(r => (r.line || '').trim().toUpperCase()).filter(Boolean);
+
+      const combinedUnique = Array.from(new Set([...defaultMachines, ...historicalMachines])).sort();
+      datalist.innerHTML = '';
+      combinedUnique.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        datalist.appendChild(opt);
+      });
     }
 
     function bindMetaInputs() {
@@ -871,7 +914,7 @@
 
       [plantEl, lineEl, shiftEl, auditeeEl, auditorEl, dateEl].forEach(el => {
         if (el) el.addEventListener('input', updateMeta);
-        if (el && el.tagName === 'SELECT') el.addEventListener('change', updateMeta);
+        if (el && (el.tagName === 'SELECT' || el.id === 'meta-line')) el.addEventListener('change', updateMeta);
       });
       updateMetaBadges();
     }
@@ -949,7 +992,7 @@
       }
     }
 
-    // --- 7. CHECK PREVIOUS OPEN ACTION PLANS FOR SELECTED LINE ---
+    // --- 7. VERIFY PREVIOUS OPEN ACTION PLANS IN NEXT AUDIT ---
     function checkPreviousLineOpenActions() {
       const section = document.getElementById('previous-line-actions-section');
       const listContainer = document.getElementById('previous-line-actions-list');
@@ -995,26 +1038,23 @@
 
       openItems.forEach((item, idx) => {
         const div = document.createElement('div');
-        div.className = "bg-white p-2.5 rounded-lg border border-rose-200 text-xs space-y-2";
+        div.className = "bg-white p-3 rounded-lg border border-amber-300 text-xs space-y-2 shadow-sm";
         div.innerHTML = `
           <div class="flex justify-between items-start gap-2">
             <div>
-              <span class="font-bold text-rose-800">[${item.auditDate} | ${item.role}]</span>
-              <p class="font-semibold text-slate-800 mt-0.5">${(item.pointText || '').slice(0, 110)}...</p>
+              <span class="font-bold text-amber-900">[मागील ऑडिट: ${item.auditDate} | ${item.role}]</span>
+              <p class="font-semibold text-slate-800 mt-0.5">${(item.pointText || '').slice(0, 120)}...</p>
             </div>
             <span class="px-2 py-0.5 bg-rose-100 text-rose-800 font-bold rounded text-[10px] flex-shrink-0">${item.status}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-slate-50 p-2 rounded border text-[11px]">
-            <div><b>Planned Action:</b> ${item.plannedAction || '-'}</div>
-            <div><b>Responsibility:</b> ${item.responsibility || '-'} (Target: ${item.targetDate || '-'})</div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+            <span class="text-[11px] font-bold text-slate-600">Actual Status:</span>
             <select id="prev-status-${idx}" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 font-bold text-xs">
-              <option value="OPEN" ${item.status === 'OPEN' ? 'selected' : ''}>OPEN</option>
-              <option value="IN PROGRESS" ${item.status === 'IN PROGRESS' ? 'selected' : ''}>IN PROGRESS</option>
-              <option value="CLOSED" ${item.status === 'CLOSED' ? 'selected' : ''}>CLOSED (पूर्ण झाले)</option>
+              <option value="OPEN" ${item.status === 'OPEN' ? 'selected' : ''}>OPEN (अपूर्ण)</option>
+              <option value="IN PROGRESS" ${item.status === 'IN PROGRESS' ? 'selected' : ''}>IN PROGRESS (सुरू आहे)</option>
+              <option value="CLOSED" ${item.status === 'CLOSED' ? 'selected' : ''}>CLOSED (पूर्ण व पडताळणी OK)</option>
             </select>
-            <input type="text" id="prev-remark-${idx}" value="${item.reviewRemark || ''}" placeholder="प्रत्यक्ष पडताळणी शेरा (Actual Review Remark)..." class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
+            <input type="text" id="prev-remark-${idx}" value="${item.reviewRemark || ''}" placeholder="प्रत्यक्ष पडताळणी शेरा (Review Remark)..." class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
             <button onclick="updatePriorActionStatus('${item.auditId}', '${item.pointId}', ${idx})" class="bg-blue-700 hover:bg-blue-800 text-white px-3 py-1 rounded font-bold text-xs shadow">
               अपडेट करा
             </button>
@@ -1061,7 +1101,7 @@
         return a;
       });
 
-      showToast(`Action Plan स्थिती '${newStatus}' अपडेट झाली!`);
+      showToast(`पडताळणी स्थिती '${newStatus}' अपडेट झाली!`);
       checkPreviousLineOpenActions();
       refreshAnalyticsAndMatrix();
     };
@@ -1076,13 +1116,7 @@
 
       items.forEach((item, index) => {
         const currentScore = appState.scores[item.id] !== undefined ? appState.scores[item.id] : null;
-        const ap = appState.actionPlans[item.id] || {
-          plannedAction: '',
-          responsibility: appState.meta.auditee || '',
-          targetDate: appState.meta.date || '',
-          reviewRemark: '',
-          status: 'OPEN'
-        };
+        const obsRemark = appState.auditorRemarks[item.id] || '';
         const currentPhoto = appState.photos[item.id] || null;
 
         const card = document.createElement('div');
@@ -1094,33 +1128,6 @@
                <i class="ph-bold ph-warning"></i><span>CRITICAL POINT (० आल्यास -५% कपात)</span>
              </span>`
           : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">सामान्य चेकपॉईंट</span>`;
-
-        const actionPlanHtml = currentScore === 0 ? `
-          <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 space-y-2 mt-2">
-            <div class="text-xs font-bold text-rose-900 flex items-center space-x-1">
-              <i class="ph-bold ph-wrench"></i>
-              <span>त्रुटी निवारण कृती आराखडा (Action Plan Required for Score 0)</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-700">Planned Action (नियोजित कृती):</label>
-                <input type="text" value="${ap.plannedAction}" onchange="updateActionPlan('${item.id}', 'plannedAction', this.value)" placeholder="काय सुधारणा करणार आहात ते लिहा..." class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-700">Responsibility (जबाबदार व्यक्ती):</label>
-                <input type="text" value="${ap.responsibility}" onchange="updateActionPlan('${item.id}', 'responsibility', this.value)" placeholder="सुपरवायझर / ऑपरेटर नाव" class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-700">Target Date (लक्ष्य दिनांक):</label>
-                <input type="date" value="${ap.targetDate}" onchange="updateActionPlan('${item.id}', 'targetDate', this.value)" class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-700">Review Remark (पडताळणी शेरा):</label>
-                <input type="text" value="${ap.reviewRemark}" onchange="updateActionPlan('${item.id}', 'reviewRemark', this.value)" placeholder="ऑडिटर शेरा..." class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
-              </div>
-            </div>
-          </div>
-        ` : '';
 
         card.innerHTML = `
           <div class="flex items-start justify-between space-x-2">
@@ -1147,6 +1154,7 @@
             </span>
           </div>
 
+          <!-- Score Buttons: 1, 0, or NA -->
           <div class="grid grid-cols-3 gap-2 text-xs font-bold pt-1">
             <button onclick="setScore('${item.id}', 1)" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'bg-slate-50 text-emerald-800 border-slate-200 hover:bg-emerald-50'}">
               <i class="ph-bold ph-check"></i>
@@ -1161,15 +1169,15 @@
             </button>
           </div>
 
-          <div class="flex justify-end pt-1 text-xs">
-            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg flex items-center space-x-1 font-semibold">
+          <!-- Internal Note + Camera -->
+          <div class="flex items-center space-x-2 pt-1 text-xs">
+            <input type="text" placeholder="ऑडिटरची अंतर्गत नोंद (ऐच्छिक)..." value="${obsRemark}" onchange="setAuditorRemark('${item.id}', this.value)" class="flex-1 bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
               <i class="ph-bold ph-camera"></i>
-              <span>${currentPhoto ? 'फोटो जोडला OK' : 'पुरावा फोटो जोडा'}</span>
+              <span>${currentPhoto ? 'फोटो OK' : 'फोटो'}</span>
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
             </label>
           </div>
-
-          ${actionPlanHtml}
         `;
 
         container.appendChild(card);
@@ -1180,26 +1188,11 @@
 
     window.setScore = function(id, val) {
       appState.scores[id] = val;
-      if (val === 0 && !appState.actionPlans[id]) {
-        const item = (CHECKLIST_DATABASE[appState.currentRole] || []).find(i => i.id === id);
-        appState.actionPlans[id] = {
-          pointText: item ? item.text : '',
-          isCritical: item ? item.critical : false,
-          plannedAction: '',
-          responsibility: appState.meta.auditee || '',
-          targetDate: appState.meta.date || '',
-          reviewRemark: '',
-          status: 'OPEN'
-        };
-      }
       renderChecklistCards();
     };
 
-    window.updateActionPlan = function(id, field, val) {
-      if (!appState.actionPlans[id]) {
-        appState.actionPlans[id] = { status: 'OPEN' };
-      }
-      appState.actionPlans[id][field] = val;
+    window.setAuditorRemark = function(id, val) {
+      appState.auditorRemarks[id] = val;
     };
 
     window.attachPhoto = function(id, input) {
@@ -1331,6 +1324,7 @@
       appState.meta.date = target.date || new Date().toISOString().split('T')[0];
       appState.currentRole = target.role || 'Operator';
       appState.scores = { ...target.scores };
+      appState.auditorRemarks = { ...(target.auditorRemarks || {}) };
       appState.actionPlans = JSON.parse(JSON.stringify(target.actionPlans || {}));
 
       document.getElementById('meta-plant').value = appState.meta.plant;
@@ -1386,6 +1380,7 @@
       if (btnOpenEmail && emailModal) {
         btnOpenEmail.addEventListener('click', () => {
           populateEmailModal();
+          downloadCurrentActionPlanExcel(false);
           emailModal.classList.remove('hidden');
         });
       }
@@ -1394,9 +1389,9 @@
       }
 
       const btnMailto = document.getElementById('btn-send-email-mailto');
-      const btnShare = document.getElementById('btn-send-email-share');
+      const btnShareExcel = document.getElementById('btn-share-excel-direct');
       if (btnMailto) btnMailto.addEventListener('click', triggerMailto);
-      if (btnShare) btnShare.addEventListener('click', triggerWebShare);
+      if (btnShareExcel) btnShareExcel.addEventListener('click', shareActionPlanExcelFileDirectly);
 
       const btnConfigEmails = document.getElementById('btn-config-emails');
       const modalSettings = document.getElementById('modal-plant-settings');
@@ -1486,6 +1481,7 @@
       const randRef = 'JD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(10 + Math.random() * 90);
       appState.meta.ref = randRef;
       appState.scores = {};
+      appState.auditorRemarks = {};
       appState.actionPlans = {};
       appState.photos = {};
       appState.editingRecordId = null;
@@ -1514,10 +1510,10 @@
           cleanActionPlans[it.id] = {
             pointText: it.text,
             isCritical: it.critical,
-            plannedAction: existing.plannedAction || 'Action plan pending',
-            responsibility: existing.responsibility || appState.meta.auditee || 'Supervisor',
-            targetDate: existing.targetDate || appState.meta.date,
-            reviewRemark: existing.reviewRemark || 'Open',
+            plannedAction: existing.plannedAction || '',
+            responsibility: existing.responsibility || '',
+            targetDate: existing.targetDate || '',
+            reviewRemark: existing.reviewRemark || '',
             status: existing.status || 'OPEN'
           };
         }
@@ -1538,6 +1534,7 @@
         criticalFails: criticalFails,
         deductionPct: deductionPct,
         scores: appState.scores,
+        auditorRemarks: appState.auditorRemarks,
         actionPlans: cleanActionPlans,
         scoringVersion: 'v2_binary',
         updatedAt: new Date().toISOString()
@@ -1567,6 +1564,7 @@
       document.getElementById('save-btn-text').textContent = 'क्लाउडवर सेव्ह करा';
       appState.editingRecordId = null;
 
+      populateMachineDatalist();
       updateLineFilterOptions();
       refreshAnalyticsAndMatrix();
     }
@@ -1601,6 +1599,7 @@
         appState.cloudAudits = appState.cloudAudits.filter(r => r.id !== id && r.ref !== id);
 
         showToast("रिपोर्ट हटवला!");
+        populateMachineDatalist();
         updateLineFilterOptions();
         refreshAnalyticsAndMatrix();
       } catch (err) {
@@ -1624,6 +1623,7 @@
             appState.cloudAudits = list;
             const statusEl = document.getElementById('cloud-status-text');
             if (statusEl) statusEl.textContent = 'क्लाउड कनेक्टेड';
+            populateMachineDatalist();
             updateLineFilterOptions();
             checkPreviousLineOpenActions();
             refreshAnalyticsAndMatrix();
@@ -1633,37 +1633,107 @@
       }
     }
 
-    // --- 14. EMAIL COMPOSER WITH STRUCTURED 5-COLUMN ACTION PLAN ---
+    // --- 14. BUILD CLEAN 6-COLUMN ACTION PLAN WORKBOOK (ONLY ZERO-SCORE POINT TEXT, NO OBSERVATIONS, ALL OTHER COLUMNS BLANK) ---
+    function buildActionPlanWorkbook() {
+      const items = CHECKLIST_DATABASE[appState.currentRole] || [];
+      const openPoints = items.filter(it => appState.scores[it.id] === 0);
+
+      // Exact 6-Column Header Requested: Sr No | Open Point | Planned Action | Responsibility | Target date | Review remark
+      const sheetData = [
+        ['JD COMPLIANCE AUDIT - ACTION PLAN SHEET (TO BE FILLED BY AUDITEE)'],
+        ['Plant / Shop:', appState.meta.plant, 'Line / Machine:', appState.meta.line, 'Audit Date:', appState.meta.date],
+        ['Post / Role:', appState.currentRole, 'Auditee:', appState.meta.auditee || '-', 'Auditor:', appState.meta.auditor || '-'],
+        [],
+        ['Sr No', 'Open Point', 'Planned Action', 'Responsibility', 'Target date', 'Review remark']
+      ];
+
+      if (openPoints.length === 0) {
+        sheetData.push([1, 'No Open Points (All checkpoints compliant)', '', '', '', '']);
+      } else {
+        openPoints.forEach((it, idx) => {
+          const critPrefix = it.critical ? '[CRITICAL - 5% कपात] ' : '';
+          sheetData.push([
+            idx + 1,
+            critPrefix + it.text.replace(/\n/g, ' '), // ONLY the zero-score checkpoint text (No auditor observation)
+            '', // Planned Action -> Blank for Auditee
+            '', // Responsibility -> Blank for Auditee
+            '', // Target date -> Blank for Auditee
+            ''  // Review remark -> Blank
+          ]);
+        });
+      }
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(sheetData);
+
+      ws['!cols'] = [
+        { wch: 8 },  // Sr No
+        { wch: 60 }, // Open Point
+        { wch: 30 }, // Planned Action
+        { wch: 22 }, // Responsibility
+        { wch: 15 }, // Target date
+        { wch: 28 }  // Review remark
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Action Plan');
+      const safeLine = (appState.meta.line || 'Line').replace(/[^a-zA-Z0-9]/g, '_');
+      const fileName = `Action_Plan_${safeLine}_${appState.meta.date}.xlsx`;
+      return { wb, fileName };
+    }
+
+    window.downloadCurrentActionPlanExcel = function(showMsg = true) {
+      if (typeof XLSX === 'undefined') return;
+      const { wb, fileName } = buildActionPlanWorkbook();
+      XLSX.writeFile(wb, fileName);
+      if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
+    };
+
+    // --- 15. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API (MOBILE) OR FALLBACK ---
+    async function shareActionPlanExcelFileDirectly() {
+      if (typeof XLSX === 'undefined') return;
+      const { wb, fileName } = buildActionPlanWorkbook();
+      const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      const file = new File([wbout], fileName, {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+
+      const subject = document.getElementById('email-modal-subject').value;
+      const body = document.getElementById('email-modal-body').value;
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: subject,
+            text: body
+          });
+          showToast('ईमेल ॲपवर Excel फाईलसह पाठवले!');
+          return;
+        } catch (err) {
+          console.log('Share cancelled or fallback:', err);
+        }
+      }
+
+      XLSX.writeFile(wb, fileName);
+      alert(`तुमच्या संगणकावर '${fileName}' डाऊनलोड झाली आहे. आता ईमेल विंडो उघडल्यावर कृपया ही फाईल जोडून (Attach करून) पाठवा.`);
+      triggerMailto();
+    }
+
+    // --- 16. EMAIL COMPOSER ---
     function populateEmailModal() {
       const plant = appState.meta.plant;
       const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
       const { earned, applicableCount, deductionPct, finalPct, criticalFails } = calculateScore();
+      const safeLine = (appState.meta.line || 'Line').replace(/[^a-zA-Z0-9]/g, '_');
+      const fileName = `Action_Plan_${safeLine}_${appState.meta.date}.xlsx`;
 
       document.getElementById('email-modal-plant').value = `${plant} (Line: ${appState.meta.line})`;
       document.getElementById('email-modal-to').value = targetEmail;
-      document.getElementById('email-modal-subject').value = `[Audit & Action Plan] ${plant} - ${appState.meta.line} (${appState.currentRole}) - ${finalPct}%`;
-
-      const items = CHECKLIST_DATABASE[appState.currentRole] || [];
-      let actionPlanBlocks = [];
-      let idx = 1;
-
-      items.forEach(it => {
-        if (appState.scores[it.id] === 0) {
-          const ap = appState.actionPlans[it.id] || {};
-          actionPlanBlocks.push(
-`${idx}. ओपन पॉईंट डिटेल्स (Open Point): ${it.critical ? '[CRITICAL - 5% कपात] ' : ''}${it.text.replace(/\n/g, ' ')}
-   • Planned Action: ${ap.plannedAction || 'त्वरित कार्यवाही करणे'}
-   • Responsibility: ${ap.responsibility || appState.meta.auditee || 'Line Supervisor'}
-   • Target Date: ${ap.targetDate || appState.meta.date}
-   • Review Remark: ${ap.reviewRemark || 'Open'}`
-          );
-          idx++;
-        }
-      });
+      document.getElementById('email-modal-subject').value = `[JD Audit & Action Plan] ${plant} - ${appState.meta.line} (${appState.currentRole}) - ${finalPct}%`;
 
       const bodyText = 
 `महोदय,\n
-खालीलप्रमाणे दैनिक जॉब डिस्क्रिप्शन ऑडिट तपासणी पूर्ण झाली आहे:
+खालीलप्रमाणे दैनिक जॉब डिस्क्रिप्शन ऑडिट तपासणी पूर्ण झाली आहे. सोबत जोडलेल्या Excel शीटमध्ये (${fileName}) फक्त '०' गुण मिळालेले पॉईंट्स (Open Points) दिले आहेत. कृपया त्यापुढील रकाने (Planned Action, Responsibility, Target date) भरून परत ईमेल करावेत.
 
 • प्लॅन्ट / शॉप: ${plant}
 • लाईन / मशिन: ${appState.meta.line}
@@ -1673,19 +1743,13 @@
 • ऑडिटरचे नाव: ${appState.meta.auditor || 'N/A'}
 • दिनांक: ${appState.meta.date}
 
---- स्कोअर सारांश (१/० व क्रिटिकल ५% कपात नियम) ---
+--- स्कोअर सारांश ---
 • मिळालेले गुण: ${earned} / ${applicableCount}
 • क्रिटिकल फेल पॉईंट्स: ${criticalFails} (कपात: -${deductionPct}%)
 • अंतिम कंप्लायन्स स्कोअर: ${finalPct}%
-• निष्कर्ष: ${Number(finalPct) >= 85 ? 'PASSED (समाधानकारक)' : 'ACTION REQUIRED (सुधारणा आवश्यक)'}
-
-${actionPlanBlocks.length > 0 
-  ? `\n=========================================\nदोष निवारण कृती आराखडा (ACTION PLAN FOR SCORE 0)\n=========================================\n` + actionPlanBlocks.join('\n\n') 
-  : '\nसर्व चेकपॉईंट्स योग्यरित्या पाळले गेले आहेत (कोणताही ओपन पॉईंट नाही).'}
 
 धन्यवाद,
-${appState.meta.auditor || 'Quality Assurance Team'}
-JD AuditPro Mobile System`;
+${appState.meta.auditor || 'Quality Assurance Team'}`;
 
       document.getElementById('email-modal-body').value = bodyText;
     }
@@ -1697,18 +1761,7 @@ JD AuditPro Mobile System`;
       window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
     }
 
-    function triggerWebShare() {
-      const sub = document.getElementById('email-modal-subject').value;
-      const body = document.getElementById('email-modal-body').value;
-      if (navigator.share) {
-        navigator.share({ title: sub, text: body }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(body);
-        showToast('अहवाल क्लिपबोर्डवर कॉपी केला!');
-      }
-    }
-
-    // --- 15. ANALYTICS, SCORE TREND GRAPH & TABLES ---
+    // --- 17. ANALYTICS, SCORE TREND GRAPH & TABLES ---
     let chartTrend = null;
     let chartPlant = null;
     let chartLine = null;
@@ -1905,19 +1958,22 @@ JD AuditPro Mobile System`;
       });
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्समध्ये कोणताही ओपन Action Plan नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्समध्ये कोणताही ओपन पॉईंट नाही.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = '';
-      rows.forEach(ap => {
+      rows.forEach((ap, index) => {
         const st = (ap.status || 'OPEN').toUpperCase();
         const badgeClass = st === 'CLOSED' ? 'bg-emerald-100 text-emerald-800' : (st === 'IN PROGRESS' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 border-b";
         tr.innerHTML = `
+          <td class="p-2.5 text-center font-bold">${index + 1}</td>
           <td class="p-2.5 font-bold text-slate-800">${ap.plantLine}</td>
-          <td class="p-2.5 text-slate-700 max-w-[200px]">${ap.isCritical ? '<b class="text-rose-700">[CRIT]</b> ' : ''}${(ap.pointText || '').slice(0, 80)}...</td>
+          <td class="p-2.5 text-slate-700 max-w-[200px]">
+            ${ap.isCritical ? '<b class="text-rose-700">[CRIT]</b> ' : ''}${(ap.pointText || '').slice(0, 80)}...
+          </td>
           <td class="p-2.5 text-blue-900 font-medium">${ap.plannedAction || '-'}</td>
           <td class="p-2.5 font-semibold">${ap.responsibility || '-'}</td>
           <td class="p-2.5 whitespace-nowrap">${ap.targetDate || '-'}</td>
@@ -2035,7 +2091,7 @@ JD AuditPro Mobile System`;
       }
     }
 
-    // --- 16. EXCEL EXPORT WITH SCORE TREND & ACTION PLAN TRACKER ---
+    // --- 18. EXCEL EXPORT WITH SCORE TREND & 6-COLUMN ACTION PLAN TRACKER ---
     function exportToExcelWithTrend() {
       if (typeof XLSX === 'undefined') {
         alert('SheetJS लायब्ररी लोड झालेली नाही.');
@@ -2118,26 +2174,22 @@ JD AuditPro Mobile System`;
       });
 
       const sheet3Capa = [
-        ['JD AUDITPRO - OPEN POINTS & ACTION PLAN TRACKER'],
-        ['Audit Ref', 'दिनांक', 'प्लॅन्ट / शॉप', 'मशिन / लाईन', 'पोस्ट', 'ओपन पॉईंट डिटेल्स', 'Critical?', 'Planned Action', 'Responsibility', 'Target Date', 'Review Remark', 'Actual Status']
+        ['JD AUDITPRO - MASTER ACTION PLAN TRACKER'],
+        ['Sr No', 'Open Point', 'Planned Action', 'Responsibility', 'Target date', 'Review remark']
       ];
 
+      let sr = 1;
       records.forEach(r => {
         const plans = r.actionPlans || {};
         Object.values(plans).forEach(ap => {
+          const pointHeader = `[${r.plant} | ${r.line} | ${r.role} | ${r.date}] ${ap.isCritical ? '(CRITICAL -5%) ' : ''}`;
           sheet3Capa.push([
-            r.ref || r.id || '',
-            r.date || '',
-            r.plant || '',
-            r.line || '',
-            r.role || '',
-            ap.pointText || '',
-            ap.isCritical ? 'YES (-5%)' : 'NO',
+            sr++,
+            pointHeader + (ap.pointText || '').replace(/\n/g, ' '),
             ap.plannedAction || '',
             ap.responsibility || '',
             ap.targetDate || '',
-            ap.reviewRemark || '',
-            ap.status || 'OPEN'
+            ap.reviewRemark || ''
           ]);
         });
       });
@@ -2146,6 +2198,15 @@ JD AuditPro Mobile System`;
       const ws1 = XLSX.utils.aoa_to_sheet(sheet1Data);
       const ws2 = XLSX.utils.aoa_to_sheet(sheet2Trend);
       const ws3 = XLSX.utils.aoa_to_sheet(sheet3Capa);
+
+      ws3['!cols'] = [
+        { wch: 8 },
+        { wch: 65 },
+        { wch: 28 },
+        { wch: 22 },
+        { wch: 15 },
+        { wch: 30 }
+      ];
 
       XLSX.utils.book_append_sheet(wb, ws1, 'Executive Summary');
       XLSX.utils.book_append_sheet(wb, ws2, 'Score Trend Data');
