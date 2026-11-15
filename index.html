@@ -44,7 +44,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold leading-tight">JD AuditPro Mobile</h1>
-          <p id="header-ref-display" class="text-xs text-blue-200">REF: JD-20261115-01</p>
+          <p id="header-ref-display" class="text-xs text-blue-200">REF: JD-NEW</p>
         </div>
       </div>
       <div class="flex items-center space-x-2">
@@ -87,7 +87,7 @@
     <!-- VIEW 1: DAILY AUDIT -->
     <div id="view-daily-audit" class="space-y-4">
       
-      <!-- Meta Card -->
+      <!-- Meta Card (Starts Blank on New Audit) -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center cursor-pointer" id="toggle-meta-btn">
           <div class="flex items-center space-x-2">
@@ -95,14 +95,15 @@
             <h2 class="font-bold text-sm text-slate-800">ऑडिट माहिती व तपशील</h2>
           </div>
           <div class="flex items-center space-x-2">
-            <span id="meta-summary-display" class="text-xs font-medium text-slate-500 truncate max-w-[220px]">Building No ०२ | HT 382 | Shift I</span>
+            <span id="meta-summary-display" class="text-xs font-medium text-slate-500 truncate max-w-[220px]">माहिती भरा...</span>
             <i class="ph-bold ph-caret-down text-slate-400"></i>
           </div>
         </div>
         <div id="meta-form-body" class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट / शॉप निवडा</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट / शॉप निवडा *</label>
             <select id="meta-plant" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
+              <option value="">-- प्लॅन्ट / शॉप निवडा --</option>
               <option value="Building No ०२ (VW / TML / JLR ) शॉप">Building No ०२ (VW / TML / JLR ) शॉप</option>
               <option value="Building No ०३ (Cummins / AL) शॉप">Building No ०३ (Cummins / AL) शॉप</option>
               <option value="Building No ०४ (Stellantis) शॉप">Building No ०४ (Stellantis) शॉप</option>
@@ -117,23 +118,14 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन नं. (यादीतून निवडा किंवा लिहा)</label>
-            <input type="text" id="meta-line" list="known-machines-list" value="HT 382" placeholder="निवडा किंवा टाईप करा..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-bold text-blue-900 uppercase">
-            <datalist id="known-machines-list">
-              <option value="HT 382"></option>
-              <option value="HT 383"></option>
-              <option value="HT 384"></option>
-              <option value="HT 385"></option>
-              <option value="CWT 409"></option>
-              <option value="CT 667"></option>
-              <option value="CT 668"></option>
-              <option value="STL 101"></option>
-              <option value="FCA 204"></option>
-            </datalist>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन नं. *</label>
+            <input type="text" id="meta-line" list="known-machines-list" value="" placeholder="निवडा किंवा टाईप करा..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-bold text-blue-900 uppercase">
+            <datalist id="known-machines-list"></datalist>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">शिफ्ट (Shift)</label>
             <select id="meta-shift" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+              <option value="">-- शिफ्ट निवडा --</option>
               <option value="Shift I">Shift I</option>
               <option value="Shift II">Shift II</option>
               <option value="Shift III">Shift III</option>
@@ -142,11 +134,11 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">कर्मचारी / सुपरवायझर नाव (Auditee)</label>
-            <input type="text" id="meta-auditee" placeholder="उदा. Ramesh K. / Vikas P." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+            <input type="text" id="meta-auditee" value="" placeholder="नाव प्रविष्ट करा..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">ऑडिटरचे नाव (Auditor Name)</label>
-            <input type="text" id="meta-auditor" placeholder="उदा. Sachin Pachore" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+            <input type="text" id="meta-auditor" value="" placeholder="ऑडिटरचे नाव..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
           </div>
           <div class="sm:col-span-3">
             <label class="block text-xs font-semibold text-slate-600 mb-1">ऑडिट दिनांक</label>
@@ -155,22 +147,9 @@
         </div>
       </section>
 
-      <!-- PREVIOUS OPEN ACTION PLANS FOR THIS LINE (VERIFICATION IN NEXT AUDIT) -->
-      <section id="previous-line-actions-section" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3.5 shadow-sm space-y-2.5">
-        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
-          <h3 class="text-xs sm:text-sm font-bold text-amber-950 flex items-center space-x-1.5">
-            <i class="ph-bold ph-clipboard-check text-amber-700 text-lg"></i>
-            <span>या मशिन/लाईनवरील मागील ओपन पॉईंट्स पडताळणी (Next Audit Verification)</span>
-          </h3>
-          <span id="prev-action-count-badge" class="text-[11px] bg-amber-600 text-white font-bold px-2 py-0.5 rounded-full">० प्रलंबित</span>
-        </div>
-        <p class="text-[11px] text-amber-900">मागील ऑडिटमध्ये ईमेल केलेल्या Action Plan नुसार Auditee ने केलेली कार्यवाही तपासून खाली **Actual Status** व **Review Remark** अपडेट करा:</p>
-        <div id="previous-line-actions-list" class="space-y-2"></div>
-      </section>
-
       <!-- Role Selection Tabs -->
       <section class="bg-white p-2 rounded-xl shadow-sm border border-slate-200">
-        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 px-1">तपासणीचे पद (Role)</label>
+        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 px-1">तपासणीचे पद निवडा (Post / Role)</label>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-semibold" id="role-selector-container">
           <button data-role="Operator" class="role-btn py-2 px-2.5 rounded-lg border text-center transition bg-blue-700 text-white border-blue-700 shadow-sm">
             ऑपरेटर (१४)
@@ -185,6 +164,19 @@
             सुपरवायझर (क्वालिटी) (१३)
           </button>
         </div>
+      </section>
+
+      <!-- PREVIOUS OPEN ACTION PLANS FOR THIS EXACT LINE AND SELECTED POST -->
+      <section id="previous-line-actions-section" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3.5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+          <h3 class="text-xs sm:text-sm font-bold text-amber-950 flex items-center space-x-1.5">
+            <i class="ph-bold ph-clipboard-check text-amber-700 text-lg"></i>
+            <span id="prev-action-heading">या पदाचे मागील ओपन पॉईंट्स पडताळणी (Post-wise Verification)</span>
+          </h3>
+          <span id="prev-action-count-badge" class="text-[11px] bg-amber-600 text-white font-bold px-2 py-0.5 rounded-full">० प्रलंबित</span>
+        </div>
+        <p class="text-[11px] text-amber-900">फक्त निवडलेल्या पदाचे (Post) मागील प्रलंबित मुद्दे खाली दिसत आहेत. प्रत्यक्ष स्थिती तपासून <b>Actual Status</b> अपडेट करा:</p>
+        <div id="previous-line-actions-list" class="space-y-2"></div>
       </section>
 
       <!-- Live Score Bar with Critical Deduction Display -->
@@ -271,13 +263,11 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
-          <!-- 1. Month Filter -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">महिना निवडा</label>
             <input type="month" id="filter-month" value="2026-11" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
           </div>
 
-          <!-- 2. Plant Filter -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">१. प्लॅन्ट निवडा (Plant-wise)</label>
             <select id="filter-plant" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
@@ -296,7 +286,6 @@
             </select>
           </div>
 
-          <!-- 3. Machine / Line Filter -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">२. मशिन / लाईन (Line-wise)</label>
             <select id="filter-line" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
@@ -304,7 +293,6 @@
             </select>
           </div>
 
-          <!-- 4. Role / Post Filter -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">३. तपासणीचे पद / पोस्ट (Post-wise)</label>
             <select id="filter-role" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
@@ -317,7 +305,6 @@
           </div>
         </div>
 
-        <!-- Action Row: Excel & Email Settings -->
         <div class="pt-2 border-t flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
             <span class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1.5 rounded-lg" id="total-cloud-records-count">
@@ -431,7 +418,7 @@
         </div>
       </section>
 
-      <!-- 3. DETAILED AUDIT LOGS TABLE (WITH APPROVAL EDIT & DELETE) -->
+      <!-- 3. DETAILED AUDIT LOGS TABLE -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
           <h3 class="text-sm font-bold text-slate-800">३. सर्व ऑडिट नोंदी (Edit with Approval & Logs)</h3>
@@ -469,7 +456,7 @@
             <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
               <tr>
                 <th class="p-2.5">Sr No</th>
-                <th class="p-2.5">प्लॅन्ट व लाईन</th>
+                <th class="p-2.5">प्लॅन्ट व लाईन (Post)</th>
                 <th class="p-2.5">Open Point</th>
                 <th class="p-2.5">Planned Action</th>
                 <th class="p-2.5">Responsibility</th>
@@ -508,7 +495,7 @@
               Excel डाऊनलोड करा
             </button>
           </div>
-          <p class="text-[11px] text-emerald-800">या Excel फाईलमध्ये फक्त '०' गुण मिळालेला मूळ पॉईंट (Open Point) आहे; ऑडिटरचे Observation नाही आणि बाकीचे सर्व रकाने Auditee ने भरण्यासाठी रिकामे (Blank) आहेत.</p>
+          <p class="text-[11px] text-emerald-800">या Excel फाईलमध्ये फक्त '०' गुण मिळालेला मूळ पॉईंट (Open Point) आहे; बाकी सर्व रकाने Auditee ने भरण्यासाठी रिकामे (Blank) आहेत.</p>
         </div>
 
         <div>
@@ -701,13 +688,17 @@
       ]
     };
 
-    // --- 3. GLOBAL APPLICATION STATE ---
+    // --- 3. GLOBAL APPLICATION STATE (STARTS CLEAN / BLANK FOR NEW AUDIT) ---
+    function generateNewRefId() {
+      return 'JD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(100 + Math.random() * 900);
+    }
+
     let appState = {
       meta: {
-        ref: 'JD-20261115-01',
-        plant: 'Building No ०२ (VW / TML / JLR ) शॉप',
-        line: 'HT 382',
-        shift: 'Shift I',
+        ref: generateNewRefId(),
+        plant: '',
+        line: '',
+        shift: '',
         auditee: '',
         auditor: '',
         date: new Date().toISOString().split('T')[0]
@@ -715,6 +706,7 @@
       currentRole: 'Operator',
       scores: {},
       auditorRemarks: {},
+      openRemarkInputs: {}, // Controls whether remark input box is revealed for a specific checkpoint
       actionPlans: {},
       photos: {}, 
       editingRecordId: null,
@@ -876,15 +868,22 @@
       if (dateEl) dateEl.value = appState.meta.date;
     }
 
+    // Populate Known Machine / Line Names dynamically (filtered by selected plant if chosen)
     function populateMachineDatalist() {
       const datalist = document.getElementById('known-machines-list');
       if (!datalist) return;
 
+      const selectedPlant = appState.meta.plant;
       const defaultMachines = ['HT 382', 'HT 383', 'HT 384', 'HT 385', 'CWT 409', 'CT 667', 'CT 668', 'STL 101', 'FCA 204', 'WAVE 01', 'AVN 12', 'FORD 55', 'P36 L1', 'PRG 03', 'TNG 01'];
-      const allAudits = getAllNormalizedRecords();
-      const historicalMachines = allAudits.map(r => (r.line || '').trim().toUpperCase()).filter(Boolean);
+      
+      let allAudits = getAllNormalizedRecords();
+      if (selectedPlant) {
+        allAudits = allAudits.filter(r => r.plant === selectedPlant);
+      }
 
-      const combinedUnique = Array.from(new Set([...defaultMachines, ...historicalMachines])).sort();
+      const historicalMachines = allAudits.map(r => (r.line || '').trim().toUpperCase()).filter(Boolean);
+      const combinedUnique = Array.from(new Set([...historicalMachines, ...defaultMachines])).sort();
+
       datalist.innerHTML = '';
       combinedUnique.forEach(m => {
         const opt = document.createElement('option');
@@ -909,6 +908,7 @@
         if (auditorEl) appState.meta.auditor = auditorEl.value.trim();
         if (dateEl) appState.meta.date = dateEl.value;
         updateMetaBadges();
+        populateMachineDatalist();
         checkPreviousLineOpenActions();
       };
 
@@ -922,7 +922,11 @@
     function updateMetaBadges() {
       const summaryEl = document.getElementById('meta-summary-display');
       if (summaryEl) {
-        summaryEl.textContent = `${appState.meta.plant} | ${appState.meta.line || 'Line'} | ${appState.meta.shift}`;
+        if (!appState.meta.plant && !appState.meta.line) {
+          summaryEl.textContent = 'नवीन ऑडिट - माहिती भरा';
+        } else {
+          summaryEl.textContent = `${appState.meta.plant || 'प्लॅन्ट'} | ${appState.meta.line || 'लाईन'} | ${appState.meta.shift || 'शिफ्ट'}`;
+        }
       }
       const refEl = document.getElementById('header-ref-display');
       if (refEl) {
@@ -952,7 +956,10 @@
           btn.classList.add('bg-blue-700', 'text-white', 'border-blue-700', 'shadow-sm');
           btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
           appState.currentRole = btn.dataset.role;
+          
+          // Re-render checklist AND strictly filter previous open points for THIS role only
           renderChecklistCards();
+          checkPreviousLineOpenActions();
         });
       });
     }
@@ -992,16 +999,26 @@
       }
     }
 
-    // --- 7. VERIFY PREVIOUS OPEN ACTION PLANS IN NEXT AUDIT ---
+    // --- 7. STRICT POST-WISE PREVIOUS OPEN ACTION PLANS VERIFICATION ---
     function checkPreviousLineOpenActions() {
       const section = document.getElementById('previous-line-actions-section');
       const listContainer = document.getElementById('previous-line-actions-list');
       const countBadge = document.getElementById('prev-action-count-badge');
+      const headingEl = document.getElementById('prev-action-heading');
       if (!section || !listContainer) return;
 
       const plant = appState.meta.plant;
       const line = (appState.meta.line || '').trim().toUpperCase();
-      if (!line) {
+      const activeRole = appState.currentRole;
+
+      const roleLabels = {
+        Operator: 'ऑपरेटर (Operator)',
+        Inspector: 'इन्स्पेक्टर (Inspector)',
+        SupProduction: 'प्रोडक्शन सुपरवायझर (Sup. Prod.)',
+        SupQuality: 'क्वालिटी सुपरवायझर (Sup. QA)'
+      };
+
+      if (!plant || !line) {
         section.classList.add('hidden');
         return;
       }
@@ -1009,8 +1026,13 @@
       const allAudits = getAllNormalizedRecords();
       let openItems = [];
 
+      // Strictly filter by Plant, Line AND matching Post/Role!
       allAudits.forEach(audit => {
-        if (audit.plant === plant && (audit.line || '').trim().toUpperCase() === line) {
+        if (
+          audit.plant === plant &&
+          (audit.line || '').trim().toUpperCase() === line &&
+          audit.role === activeRole
+        ) {
           const plans = audit.actionPlans || {};
           Object.keys(plans).forEach(ptId => {
             const ap = plans[ptId];
@@ -1033,6 +1055,9 @@
       }
 
       section.classList.remove('hidden');
+      if (headingEl) {
+        headingEl.textContent = `${roleLabels[activeRole] || activeRole} - मागील ओपन पॉईंट्स पडताळणी`;
+      }
       countBadge.textContent = `${openItems.length} प्रलंबित`;
       listContainer.innerHTML = '';
 
@@ -1042,8 +1067,8 @@
         div.innerHTML = `
           <div class="flex justify-between items-start gap-2">
             <div>
-              <span class="font-bold text-amber-900">[मागील ऑडिट: ${item.auditDate} | ${item.role}]</span>
-              <p class="font-semibold text-slate-800 mt-0.5">${(item.pointText || '').slice(0, 120)}...</p>
+              <span class="font-bold text-amber-900">[दिनांक: ${item.auditDate} | पोस्ट: ${roleLabels[item.role] || item.role}]</span>
+              <p class="font-semibold text-slate-800 mt-0.5">${(item.pointText || '').slice(0, 140)}...</p>
             </div>
             <span class="px-2 py-0.5 bg-rose-100 text-rose-800 font-bold rounded text-[10px] flex-shrink-0">${item.status}</span>
           </div>
@@ -1106,7 +1131,7 @@
       refreshAnalyticsAndMatrix();
     };
 
-    // --- 8. RENDER CHECKLIST CARDS ---
+    // --- 8. RENDER CHECKLIST CARDS (REVEAL REMARK/TYPING ONLY WHEN CONCERN POINT IS SELECTED) ---
     function renderChecklistCards() {
       const container = document.getElementById('checklist-cards-container');
       if (!container) return;
@@ -1118,6 +1143,7 @@
         const currentScore = appState.scores[item.id] !== undefined ? appState.scores[item.id] : null;
         const obsRemark = appState.auditorRemarks[item.id] || '';
         const currentPhoto = appState.photos[item.id] || null;
+        const isRemarkBoxVisible = currentScore === 0 || appState.openRemarkInputs[item.id] === true;
 
         const card = document.createElement('div');
         card.className = `bg-white rounded-xl p-3.5 shadow-sm border ${item.critical ? 'border-l-4 border-l-rose-600 border-slate-200' : 'border-slate-200'} space-y-2.5`;
@@ -1128,6 +1154,25 @@
                <i class="ph-bold ph-warning"></i><span>CRITICAL POINT (० आल्यास -५% कपात)</span>
              </span>`
           : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">सामान्य चेकपॉईंट</span>`;
+
+        // Typing / dropdown remark box only shown when Concern Point (Score 0) is selected or user clicks to add note
+        const remarkSectionHtml = isRemarkBoxVisible ? `
+          <div class="flex items-center space-x-2 pt-1.5 text-xs animate-in fade-in duration-150">
+            <input type="text" list="quick-remarks-list" placeholder="त्रुटी / शेरा निवडा किंवा टाईप करा..." value="${obsRemark}" onchange="setAuditorRemark('${item.id}', this.value)" class="flex-1 bg-rose-50/40 border border-rose-300 rounded-lg p-2 font-medium">
+            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
+              <i class="ph-bold ph-camera"></i>
+              <span>${currentPhoto ? 'फोटो OK' : 'फोटो'}</span>
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
+            </label>
+          </div>
+        ` : `
+          <div class="flex justify-end pt-0.5">
+            <button onclick="toggleConcernInput('${item.id}')" class="text-[11px] text-slate-500 hover:text-blue-700 font-medium flex items-center space-x-1">
+              <i class="ph-bold ph-note-pencil"></i>
+              <span>+ शेरा / फोटो जोडा</span>
+            </button>
+          </div>
+        `;
 
         card.innerHTML = `
           <div class="flex items-start justify-between space-x-2">
@@ -1169,25 +1214,39 @@
             </button>
           </div>
 
-          <!-- Internal Note + Camera -->
-          <div class="flex items-center space-x-2 pt-1 text-xs">
-            <input type="text" placeholder="ऑडिटरची अंतर्गत नोंद (ऐच्छिक)..." value="${obsRemark}" onchange="setAuditorRemark('${item.id}', this.value)" class="flex-1 bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
-            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
-              <i class="ph-bold ph-camera"></i>
-              <span>${currentPhoto ? 'फोटो OK' : 'फोटो'}</span>
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
-            </label>
-          </div>
+          ${remarkSectionHtml}
         `;
 
         container.appendChild(card);
       });
 
+      // Add shared datalist for quick remark suggestions
+      if (!document.getElementById('quick-remarks-list')) {
+        const dl = document.createElement('datalist');
+        dl.id = 'quick-remarks-list';
+        dl.innerHTML = `
+          <option value="रेकॉर्ड अद्ययावत नाही (Record incomplete)"></option>
+          <option value="सुपरवायझरची स्वाक्षरी प्रलंबित (Sign-off pending)"></option>
+          <option value="Pokayoke पडताळणी शीट अपूर्ण"></option>
+          <option value="फर्स्ट पीस अप्रूव्हल नोंद नाही"></option>
+          <option value="5S व स्वच्छता मानकांनुसार नाही"></option>
+        `;
+        document.body.appendChild(dl);
+      }
+
       calculateAndRenderScore();
     }
 
+    window.toggleConcernInput = function(id) {
+      appState.openRemarkInputs[id] = true;
+      renderChecklistCards();
+    };
+
     window.setScore = function(id, val) {
       appState.scores[id] = val;
+      if (val === 0) {
+        appState.openRemarkInputs[id] = true;
+      }
       renderChecklistCards();
     };
 
@@ -1316,15 +1375,16 @@
 
       appState.editingRecordId = target.id || target.ref;
       appState.meta.ref = target.ref || 'JD-REVISED';
-      appState.meta.plant = target.plant || 'Building No ०२ (VW / TML / JLR ) शॉप';
-      appState.meta.line = target.line || 'HT 382';
-      appState.meta.shift = target.shift || 'Shift I';
+      appState.meta.plant = target.plant || '';
+      appState.meta.line = target.line || '';
+      appState.meta.shift = target.shift || '';
       appState.meta.auditee = target.auditee || '';
       appState.meta.auditor = target.auditor || '';
       appState.meta.date = target.date || new Date().toISOString().split('T')[0];
       appState.currentRole = target.role || 'Operator';
       appState.scores = { ...target.scores };
       appState.auditorRemarks = { ...(target.auditorRemarks || {}) };
+      appState.openRemarkInputs = {};
       appState.actionPlans = JSON.parse(JSON.stringify(target.actionPlans || {}));
 
       document.getElementById('meta-plant').value = appState.meta.plant;
@@ -1350,6 +1410,7 @@
 
       updateMetaBadges();
       renderChecklistCards();
+      checkPreviousLineOpenActions();
       showToast('अहवाल संपादनासाठी उघडला आहे!');
     };
 
@@ -1363,7 +1424,7 @@
       const btnNewHeader = document.getElementById('btn-header-new-audit');
       const btnReset = document.getElementById('btn-reset-current');
       const triggerNew = () => {
-        if (confirm('नवीन ऑडिट सुरू करायचे आहे का? चालू न सेव्ह केलेला डेटा क्लिअर होईल.')) {
+        if (confirm('नवीन ऑडिट फाईल उघडायची आहे का? सर्व रकाने रिकामे (Blank) होतील.')) {
           resetCurrentAuditForm();
         }
       };
@@ -1379,6 +1440,10 @@
 
       if (btnOpenEmail && emailModal) {
         btnOpenEmail.addEventListener('click', () => {
+          if (!appState.meta.plant || !appState.meta.line) {
+            alert('कृपया आधी प्लॅन्ट आणि मशिन / लाईन नं. निवडा.');
+            return;
+          }
           populateEmailModal();
           downloadCurrentActionPlanExcel(false);
           emailModal.classList.remove('hidden');
@@ -1477,25 +1542,56 @@
       }
     }
 
+    // RESET ENTIRE FORM TO COMPLETELY BLANK STATE FOR NEW AUDIT
     function resetCurrentAuditForm() {
-      const randRef = 'JD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(10 + Math.random() * 90);
-      appState.meta.ref = randRef;
+      appState.meta.ref = generateNewRefId();
+      appState.meta.plant = '';
+      appState.meta.line = '';
+      appState.meta.shift = '';
+      appState.meta.auditee = '';
+      appState.meta.auditor = '';
+      appState.meta.date = new Date().toISOString().split('T')[0];
+
       appState.scores = {};
       appState.auditorRemarks = {};
+      appState.openRemarkInputs = {};
       appState.actionPlans = {};
       appState.photos = {};
       appState.editingRecordId = null;
+
+      // Clear DOM input fields completely
+      document.getElementById('meta-plant').value = '';
+      document.getElementById('meta-line').value = '';
+      document.getElementById('meta-shift').value = '';
+      document.getElementById('meta-auditee').value = '';
+      document.getElementById('meta-auditor').value = '';
+      document.getElementById('meta-date').value = appState.meta.date;
+      document.getElementById('meta-form-body').classList.remove('hidden');
+
       if (padAuditor) padAuditor.clear();
       if (padAuditee) padAuditee.clear();
       document.getElementById('edit-mode-alert').classList.add('hidden');
       document.getElementById('save-btn-text').textContent = 'क्लाउडवर सेव्ह करा';
+
       updateMetaBadges();
       renderChecklistCards();
       checkPreviousLineOpenActions();
+      showToast('नवीन रिकामी ऑडिट फाईल तयार आहे!');
     }
 
     // --- 13. SAVE & DELETE CLOUD SYNC ---
     async function saveAuditToCloud() {
+      if (!appState.meta.plant) {
+        alert('कृपया आधी प्लॅन्ट / शॉप निवडा.');
+        document.getElementById('meta-plant').focus();
+        return;
+      }
+      if (!appState.meta.line) {
+        alert('कृपया मशिन / लाईन नं. प्रविष्ट करा.');
+        document.getElementById('meta-line').focus();
+        return;
+      }
+
       const { earned, applicableCount, deductionPct, finalPct, criticalFails } = calculateScore();
       if (applicableCount === 0) {
         alert('कृपया किमान काही चेकपॉईंट्स तपासा आणि गुण (1 किंवा 0) द्या.');
@@ -1523,8 +1619,8 @@
         ref: appState.meta.ref,
         date: appState.meta.date,
         plant: appState.meta.plant,
-        line: appState.meta.line || 'Line 1',
-        shift: appState.meta.shift,
+        line: appState.meta.line,
+        shift: appState.meta.shift || 'General',
         role: appState.currentRole,
         auditee: appState.meta.auditee || 'Worker',
         auditor: appState.meta.auditor || 'Auditor',
@@ -1633,12 +1729,11 @@
       }
     }
 
-    // --- 14. BUILD CLEAN 6-COLUMN ACTION PLAN WORKBOOK (ONLY ZERO-SCORE POINT TEXT, NO OBSERVATIONS, ALL OTHER COLUMNS BLANK) ---
+    // --- 14. BUILD CLEAN 6-COLUMN ACTION PLAN WORKBOOK (ONLY ZERO-SCORE POINT TEXT, ALL OTHER COLUMNS BLANK) ---
     function buildActionPlanWorkbook() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       const openPoints = items.filter(it => appState.scores[it.id] === 0);
 
-      // Exact 6-Column Header Requested: Sr No | Open Point | Planned Action | Responsibility | Target date | Review remark
       const sheetData = [
         ['JD COMPLIANCE AUDIT - ACTION PLAN SHEET (TO BE FILLED BY AUDITEE)'],
         ['Plant / Shop:', appState.meta.plant, 'Line / Machine:', appState.meta.line, 'Audit Date:', appState.meta.date],
@@ -1654,11 +1749,11 @@
           const critPrefix = it.critical ? '[CRITICAL - 5% कपात] ' : '';
           sheetData.push([
             idx + 1,
-            critPrefix + it.text.replace(/\n/g, ' '), // ONLY the zero-score checkpoint text (No auditor observation)
-            '', // Planned Action -> Blank for Auditee
-            '', // Responsibility -> Blank for Auditee
-            '', // Target date -> Blank for Auditee
-            ''  // Review remark -> Blank
+            critPrefix + it.text.replace(/\n/g, ' '),
+            '',
+            '',
+            '',
+            ''
           ]);
         });
       }
@@ -1667,12 +1762,12 @@
       const ws = XLSX.utils.aoa_to_sheet(sheetData);
 
       ws['!cols'] = [
-        { wch: 8 },  // Sr No
-        { wch: 60 }, // Open Point
-        { wch: 30 }, // Planned Action
-        { wch: 22 }, // Responsibility
-        { wch: 15 }, // Target date
-        { wch: 28 }  // Review remark
+        { wch: 8 },
+        { wch: 60 },
+        { wch: 30 },
+        { wch: 22 },
+        { wch: 15 },
+        { wch: 28 }
       ];
 
       XLSX.utils.book_append_sheet(wb, ws, 'Action Plan');
@@ -1688,7 +1783,7 @@
       if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
     };
 
-    // --- 15. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API (MOBILE) OR FALLBACK ---
+    // --- 15. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
     async function shareActionPlanExcelFileDirectly() {
       if (typeof XLSX === 'undefined') return;
       const { wb, fileName } = buildActionPlanWorkbook();
@@ -1737,7 +1832,7 @@
 
 • प्लॅन्ट / शॉप: ${plant}
 • लाईन / मशिन: ${appState.meta.line}
-• शिफ्ट: ${appState.meta.shift}
+• शिफ्ट: ${appState.meta.shift || 'General'}
 • तपासणीचे पद (Post): ${appState.currentRole}
 • कर्मचारी / सुपरवायझर (Auditee): ${appState.meta.auditee || 'N/A'}
 • ऑडिटरचे नाव: ${appState.meta.auditor || 'N/A'}
@@ -1953,7 +2048,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       records.forEach(r => {
         const plans = r.actionPlans || {};
         Object.values(plans).forEach(ap => {
-          rows.push({ plantLine: `${r.plant} (${r.line})`, ...ap });
+          rows.push({ plantLine: `${r.plant} (${r.line}) [${r.role}]`, ...ap });
         });
       });
 
