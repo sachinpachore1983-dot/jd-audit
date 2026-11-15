@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>JD AuditPro - दैनिक ऑडिट व मॉनिटरिंग सिस्टीम</title>
+  <title>JD AuditPro - क्रिटिकल ऑडिट व CAPA सिस्टीम</title>
   
   <meta name="theme-color" content="#1e40af">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,7 +44,7 @@
         </div>
         <div>
           <h1 class="text-base font-bold leading-tight">JD AuditPro Mobile</h1>
-          <p id="header-ref-display" class="text-xs text-blue-200">REF: JD-20261106-01</p>
+          <p id="header-ref-display" class="text-xs text-blue-200">REF: JD-20261115-01</p>
         </div>
       </div>
       <div class="flex items-center space-x-2">
@@ -67,16 +67,16 @@
       </button>
       <button id="nav-tab-summary" class="flex-1 py-2.5 text-center font-semibold text-blue-200 hover:text-white border-b-2 border-transparent flex items-center justify-center space-x-1.5 transition">
         <i class="ph-bold ph-chart-bar"></i>
-        <span>मासिक सारांश व ग्राफ्स</span>
+        <span>मासिक सारांश व ट्रेंड</span>
       </button>
     </div>
   </header>
 
-  <!-- Edit Mode Banner (Hidden by default) -->
+  <!-- Edit Mode Banner -->
   <div id="edit-mode-alert" class="hidden bg-amber-500 text-white px-4 py-2 text-xs font-bold text-center flex items-center justify-between shadow">
     <span class="flex items-center space-x-1">
       <i class="ph-bold ph-warning"></i>
-      <span>तुम्ही जुना अहवाल संपादन (Edit) करत आहात. बदल झाल्यावर 'अपडेट सेव्ह करा' वर क्लिक करा.</span>
+      <span>तुम्ही मंजुरीने जुना अहवाल संपादन (Edit) करत आहात. बदल झाल्यावर 'दुरुस्ती अपडेट सेव्ह करा' दाबा.</span>
     </span>
     <button onclick="cancelEditMode()" class="bg-amber-700 px-2 py-0.5 rounded text-[11px] font-bold">रद्द करा</button>
   </div>
@@ -144,6 +144,19 @@
         </div>
       </section>
 
+      <!-- PREVIOUS OPEN ACTION PLANS FOR THIS LINE (AUTO-FETCHED) -->
+      <section id="previous-line-actions-section" class="hidden bg-rose-50 border-2 border-rose-200 rounded-xl p-3.5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+          <h3 class="text-xs sm:text-sm font-bold text-rose-900 flex items-center space-x-1.5">
+            <i class="ph-bold ph-warning-octagon text-rose-600 text-lg animate-bounce"></i>
+            <span>या लाईनवरील मागील प्रलंबित कृती आराखडा (Previous Open Action Plans)</span>
+          </h3>
+          <span id="prev-action-count-badge" class="text-[11px] bg-rose-600 text-white font-bold px-2 py-0.5 rounded-full">० प्रलंबित</span>
+        </div>
+        <p class="text-[11px] text-rose-800">सदर मशिन/लाईनवर मागील ऑडिटमध्ये आढळलेल्या त्रुटींची प्रत्यक्ष स्थिती (Actual Status) तपासून खाली अपडेट करा:</p>
+        <div id="previous-line-actions-list" class="space-y-2"></div>
+      </section>
+
       <!-- Role Selection Tabs -->
       <section class="bg-white p-2 rounded-xl shadow-sm border border-slate-200">
         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 px-1">तपासणीचे पद (Role)</label>
@@ -163,26 +176,27 @@
         </div>
       </section>
 
-      <!-- Live Score Bar -->
-      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 flex items-center justify-between">
+      <!-- Live Score Bar with Critical Deduction Display -->
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs text-slate-500 font-medium">चालू कंप्लायन्स स्कोअर:</span>
-          <div class="flex items-baseline space-x-1.5">
+          <span class="text-xs text-slate-500 font-medium">अंतिम कंप्लायन्स स्कोअर (कपात वजा करून):</span>
+          <div class="flex items-baseline space-x-2">
             <span id="current-score-pct" class="text-2xl font-black text-blue-700">0%</span>
-            <span id="current-score-fraction" class="text-xs text-slate-500 font-semibold">(० / २८ गुण)</span>
+            <span id="current-score-fraction" class="text-xs text-slate-500 font-semibold">(० / १४ गुण)</span>
+            <span id="critical-deduction-badge" class="hidden text-[11px] bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded border border-rose-300">
+              -0% क्रिटिकल कपात
+            </span>
           </div>
         </div>
         <div class="flex space-x-2 text-xs font-bold">
-          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800" id="badge-count-2">२: ०</span>
-          <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800" id="badge-count-1">१: ०</span>
-          <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800" id="badge-count-0">०: ०</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800" id="badge-count-1">१ (OK): ०</span>
+          <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800" id="badge-count-0">० (NC): ०</span>
+          <span class="px-2.5 py-1 rounded-md bg-red-600 text-white" id="badge-count-crit">क्रिटिकल फेल: ०</span>
         </div>
       </section>
 
       <!-- Checklist Cards Container -->
-      <section id="checklist-cards-container" class="space-y-3">
-        <!-- Rendered dynamically -->
-      </section>
+      <section id="checklist-cards-container" class="space-y-3"></section>
 
       <!-- Signatures Card -->
       <section class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 space-y-4">
@@ -216,7 +230,7 @@
         </button>
         <button id="btn-open-email-modal" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm shadow flex items-center justify-center space-x-1.5 transition">
           <i class="ph-bold ph-envelope-simple text-lg"></i>
-          <span>ईमेल अहवाल (Mail)</span>
+          <span>ईमेल + Action Plan</span>
         </button>
         <button id="btn-export-pdf" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-sm shadow flex items-center justify-center space-x-1.5 transition">
           <i class="ph-bold ph-file-pdf text-lg"></i>
@@ -229,7 +243,7 @@
       </section>
     </div>
 
-    <!-- VIEW 2: DYNAMIC FILTERABLE SUMMARY, ROLE/LINE/PLANT ANALYTICS & EXCEL -->
+    <!-- VIEW 2: SUMMARY, TREND GRAPHS, EXCEL & PASSCODE ADMIN -->
     <div id="view-monthly-summary" class="hidden space-y-4">
       
       <!-- Multi-level Filter Selection Bar -->
@@ -237,9 +251,12 @@
         <div class="flex items-center justify-between border-b pb-2">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="ph-bold ph-funnel text-blue-700 text-base"></i>
-            <span>मल्टि-फिल्टर निवड (Selection Filters)</span>
+            <span>मल्टि-फिल्टर निवड (Plant, Line & Post-wise Trend)</span>
           </h3>
-          <span class="text-[11px] text-slate-500 font-medium">निवडीनुसार खालील ग्राफ्स, तक्ते व एक्सेल बदलतात</span>
+          <button onclick="openResetPasswordModal()" class="text-[11px] bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded-lg font-bold flex items-center space-x-1 shadow-sm">
+            <i class="ph-bold ph-key"></i>
+            <span>पासवर्ड रीसेट (Admin Only)</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
@@ -276,11 +293,11 @@
             </select>
           </div>
 
-          <!-- 4. Role Filter -->
+          <!-- 4. Role / Post Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">३. तपासणीचे पद (Role-wise)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">३. तपासणीचे पद / पोस्ट (Post-wise)</label>
             <select id="filter-role" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
-              <option value="All">सर्व पदे (All Roles)</option>
+              <option value="All">सर्व पदे (All Posts)</option>
               <option value="Operator">ऑपरेटर (Operator)</option>
               <option value="Inspector">क्वालिटी इन्स्पेक्टर (Inspector)</option>
               <option value="SupProduction">सुपरवायझर - प्रोडक्शन (Sup. Prod)</option>
@@ -303,34 +320,76 @@
 
           <button id="btn-download-excel" class="py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
             <i class="ph-bold ph-file-xls text-base"></i>
-            <span>तपशीलवार Excel डाऊनलोड (Detailed Report)</span>
+            <span>Excel रिपोर्ट व Score Trend डाऊनलोड</span>
           </button>
         </div>
       </section>
 
-      <!-- 1. ROLE-WISE SUMMARY TABLE -->
+      <!-- SCORE TREND LINE CHART (PLANT / LINE / POST WISE) -->
+      <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
+            <i class="ph-bold ph-trend-up text-blue-700 text-base"></i>
+            <span>ऑडिट स्कोअर ट्रेंड (Date-wise Compliance Score Trend %)</span>
+          </h3>
+          <span class="text-[11px] text-slate-500 font-semibold">लक्ष्य (Target): 85%</span>
+        </div>
+        <div class="h-56">
+          <canvas id="chart-trend"></canvas>
+        </div>
+      </section>
+
+      <!-- 3 BAR CHARTS (PLANT, LINE, POST) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+            <i class="ph-bold ph-factory text-blue-600"></i>
+            <span>प्लॅन्टनिहाय सरासरी %</span>
+          </h4>
+          <div class="h-44">
+            <canvas id="chart-plant"></canvas>
+          </div>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+            <i class="ph-bold ph-cpu text-blue-600"></i>
+            <span>मशिन / लाईननिहाय सरासरी %</span>
+          </h4>
+          <div class="h-44">
+            <canvas id="chart-line"></canvas>
+          </div>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+            <i class="ph-bold ph-user-check text-blue-600"></i>
+            <span>पोस्टनिहाय (Post-wise) सरासरी %</span>
+          </h4>
+          <div class="h-44">
+            <canvas id="chart-role"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. ROLE / POST-WISE SUMMARY TABLE -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-3 bg-blue-50 border-b border-blue-100 flex justify-between items-center">
           <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
             <i class="ph-bold ph-identification-badge text-blue-700 text-base"></i>
-            <span>१. पदानुसार ऑडिट सारांश (Role-Wise Audit Summary)</span>
+            <span>१. पोस्टनिहाय ऑडिट सारांश (Post-Wise Audit Summary)</span>
           </h3>
-          <span class="text-xs bg-blue-200 text-blue-900 font-bold px-2.5 py-0.5 rounded-full">Filtered Status</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
               <tr>
-                <th class="p-3">तपासणीचे पद (Role)</th>
+                <th class="p-3">तपासणीचे पद (Post)</th>
                 <th class="p-3 text-center">एकूण ऑडिट संख्या</th>
-                <th class="p-3 text-center">मिळालेले / कमाल गुण</th>
-                <th class="p-3 text-center">सरासरी कंप्लायन्स %</th>
+                <th class="p-3 text-center">क्रिटिकल फेल (5% कपात)</th>
+                <th class="p-3 text-center">सरासरी अंतिम स्कोअर %</th>
                 <th class="p-3 text-center">सद्यस्थिती (Status)</th>
               </tr>
             </thead>
-            <tbody id="role-summary-tbody" class="divide-y divide-slate-200 font-medium">
-              <!-- Dynamically Populated -->
-            </tbody>
+            <tbody id="role-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
           </table>
         </div>
       </section>
@@ -348,88 +407,23 @@
             <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
               <tr>
                 <th class="p-2.5">सुपरवायझर / कर्मचारी नाव</th>
-                <th class="p-2.5">तपासणीचे पद (Role)</th>
+                <th class="p-2.5">पोस्ट (Post)</th>
                 <th class="p-2.5">प्लॅन्ट / शॉप</th>
                 <th class="p-2.5">मशिन / लाईन</th>
                 <th class="p-2.5 text-center">ऑडिट संख्या</th>
-                <th class="p-2.5 text-center">सरासरी कंप्लायन्स %</th>
-                <th class="p-2.5 text-center">सद्यस्थिती (Status)</th>
+                <th class="p-2.5 text-center">सरासरी स्कोअर %</th>
+                <th class="p-2.5 text-center">सद्यस्थिती</th>
               </tr>
             </thead>
-            <tbody id="person-summary-tbody" class="divide-y divide-slate-200 font-medium">
-              <!-- Dynamically Populated -->
-            </tbody>
+            <tbody id="person-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 3. DYNAMIC GRAPHICAL ANALYTICS CHARTS -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <!-- Plant-wise Chart -->
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-factory text-blue-600"></i>
-            <span>प्लॅन्टनिहाय कंप्लायन्स %</span>
-          </h4>
-          <div class="h-48">
-            <canvas id="chart-plant"></canvas>
-          </div>
-        </div>
-        <!-- Line-wise Chart -->
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-cpu text-blue-600"></i>
-            <span>मशिन / लाईननिहाय कंप्लायन्स %</span>
-          </h4>
-          <div class="h-48">
-            <canvas id="chart-line"></canvas>
-          </div>
-        </div>
-        <!-- Role-wise Chart -->
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-user-check text-blue-600"></i>
-            <span>पदानुसार कंप्लायन्स %</span>
-          </h4>
-          <div class="h-48">
-            <canvas id="chart-role"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. LINE-WISE MATRIX SUMMARY TABLE -->
+      <!-- 3. DETAILED AUDIT LOGS TABLE (WITH APPROVAL EDIT & DELETE) -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-1.5">
-            <i class="ph-bold ph-table text-blue-700"></i>
-            <span>३. मशिननिहाय व भूमिकानिहाय सारांश मॅट्रिक्स (Line Matrix)</span>
-          </h3>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
-              <tr>
-                <th class="p-2.5">प्लॅन्ट</th>
-                <th class="p-2.5">मशिन / लाईन</th>
-                <th class="p-2.5 text-center">ऑपरेटर %</th>
-                <th class="p-2.5 text-center">इन्स्पेक्टर %</th>
-                <th class="p-2.5 text-center">सुप. प्रोडक्शन %</th>
-                <th class="p-2.5 text-center">सुप. क्वालिटी %</th>
-                <th class="p-2.5 text-center">एकूण सरासरी %</th>
-                <th class="p-2.5 text-center">शेरा</th>
-              </tr>
-            </thead>
-            <tbody id="summary-matrix-tbody" class="divide-y divide-slate-200 font-medium">
-              <!-- Dynamically Populated -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 5. DETAILED AUDIT LOGS TABLE (WITH EDIT & DELETE) -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-800">४. दैनिक तपशीलवार नोंदी (Edit & Action)</h3>
+          <h3 class="text-sm font-bold text-slate-800">३. सर्व ऑडिट नोंदी (Edit with Approval & Logs)</h3>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
@@ -438,47 +432,41 @@
                 <th class="p-2.5">तारीख</th>
                 <th class="p-2.5">प्लॅन्ट</th>
                 <th class="p-2.5">मशिन</th>
-                <th class="p-2.5">पद</th>
-                <th class="p-2.5">कर्मचारी / सुपरवायझर</th>
-                <th class="p-2.5">ऑडिटर</th>
-                <th class="p-2.5 text-center">गुण</th>
-                <th class="p-2.5 text-center">टक्केवारी</th>
-                <th class="p-2.5">शेरा</th>
+                <th class="p-2.5">पोस्ट</th>
+                <th class="p-2.5">कर्मचारी नाव</th>
+                <th class="p-2.5 text-center">गुण (1/0)</th>
+                <th class="p-2.5 text-center">क्रिटिकल फेल</th>
+                <th class="p-2.5 text-center">अंतिम स्कोअर %</th>
                 <th class="p-2.5 text-center">क्रिया (Actions)</th>
               </tr>
             </thead>
-            <tbody id="history-logs-tbody" class="divide-y divide-slate-200 font-medium">
-              <!-- Populated by Cloud Sync -->
-            </tbody>
+            <tbody id="history-logs-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 6. NC & CAPA TRACKER TABLE -->
+      <!-- 4. MASTER ACTION PLAN & CAPA TRACKER -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-3 bg-rose-50 border-b border-rose-100 flex justify-between items-center">
           <h3 class="text-sm font-bold text-rose-900 flex items-center space-x-2">
             <i class="ph-bold ph-warning-circle text-rose-700 text-base"></i>
-            <span>५. दोष निवारण व सुधारात्मक कृती ट्रॅकर (NC & CAPA Action Tracker)</span>
+            <span>४. मास्टर दोष निवारण व Action Plan ट्रॅकर</span>
           </h3>
-          <span class="text-xs bg-rose-200 text-rose-900 font-bold px-2 py-0.5 rounded-full">Score &lt; 85% किंवा NC</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
             <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
               <tr>
-                <th class="p-2.5">Ref ID</th>
                 <th class="p-2.5">प्लॅन्ट व लाईन</th>
-                <th class="p-2.5">पद</th>
-                <th class="p-2.5">जबाबदार व्यक्ती</th>
-                <th class="p-2.5">आढळलेली त्रुटी / NC शेरा</th>
-                <th class="p-2.5 text-center">स्कोअर</th>
-                <th class="p-2.5 text-center">सद्यस्थिती</th>
+                <th class="p-2.5">ओपन पॉईंट डिटेल्स</th>
+                <th class="p-2.5">Planned Action</th>
+                <th class="p-2.5">Responsibility</th>
+                <th class="p-2.5">Target Date</th>
+                <th class="p-2.5">Review Remark</th>
+                <th class="p-2.5 text-center">Actual Status</th>
               </tr>
             </thead>
-            <tbody id="capa-tracker-tbody" class="divide-y divide-slate-200 font-medium">
-              <!-- Dynamically Populated -->
-            </tbody>
+            <tbody id="capa-tracker-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
           </table>
         </div>
       </section>
@@ -487,13 +475,13 @@
 
   </main>
 
-  <!-- Email Modal -->
+  <!-- Email & Action Plan Modal -->
   <div id="modal-email" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150">
       <div class="p-4 bg-blue-900 text-white flex justify-between items-center">
         <div class="flex items-center space-x-2">
           <i class="ph-bold ph-envelope text-xl"></i>
-          <h3 class="font-bold text-sm">ऑडिट अहवाल ईमेल पाठवा</h3>
+          <h3 class="font-bold text-sm">ऑडिट अहवाल व Action Plan ईमेल पाठवा</h3>
         </div>
         <button id="btn-close-email-modal" class="text-white hover:text-slate-300 text-xl font-bold">&times;</button>
       </div>
@@ -511,8 +499,8 @@
           <input type="text" id="email-modal-subject" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">ईमेल मुख्य मजकूर (Body Preview)</label>
-          <textarea id="email-modal-body" rows="6" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">ईमेल मुख्य मजकूर व Action Plan तक्ता</label>
+          <textarea id="email-modal-body" rows="8" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
         </div>
       </div>
       <div class="p-3 bg-slate-100 border-t flex justify-end space-x-2">
@@ -523,6 +511,35 @@
         <button id="btn-send-email-share" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold text-xs flex items-center space-x-1">
           <i class="ph-bold ph-share-network"></i>
           <span>Share</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Password Reset Modal -->
+  <div id="modal-reset-password" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-4 bg-slate-900 text-white flex justify-between items-center">
+        <h3 class="font-bold text-sm flex items-center space-x-2">
+          <i class="ph-bold ph-shield-check text-amber-400"></i>
+          <span>एडिट पासवर्ड रीसेट (Admin Only)</span>
+        </h3>
+        <button onclick="document.getElementById('modal-reset-password').classList.add('hidden')" class="text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-sm">
+        <p class="text-xs text-slate-500">केवळ सिस्टीम मालक (Sachin Pachore) मास्टर की वापरून ऑडिट एडिट पासवर्ड रीसेट करू शकतात.</p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">तुमची मास्टर सिक्युरिटी की (Master Key):</label>
+          <input type="password" id="admin-master-key-input" placeholder="ADMIN@MMPL" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">नवीन एडिट पासवर्ड सेट करा (New Edit Password):</label>
+          <input type="text" id="new-edit-password-input" placeholder="उदा. MMPL@2027" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-bold">
+        </div>
+      </div>
+      <div class="p-3 bg-slate-100 border-t flex justify-end">
+        <button onclick="saveNewEditPassword()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs shadow">
+          पासवर्ड रीसेट करा
         </button>
       </div>
     </div>
@@ -539,57 +556,21 @@
         <button id="btn-close-settings-modal" class="text-white hover:text-slate-300 text-xl font-bold">&times;</button>
       </div>
       <div class="p-4 space-y-3 text-sm overflow-y-auto flex-1">
-        <p class="text-xs text-slate-500 mb-2">प्रत्येक प्लॅन्टसाठी एकदा ईमेल आयडी सेट करा. त्या प्लॅन्टचे ऑडिट झाल्यावर संबंधित ईमेल आपोआप भरला जाईल.</p>
-        
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Building No ०२ (VW / TML / JLR ) शॉप</label>
-          <input type="email" id="setting-b2" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Building No ०३ (Cummins / AL) शॉप</label>
-          <input type="email" id="setting-b3" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Building No ०४ (Stellantis) शॉप</label>
-          <input type="email" id="setting-b4" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Building No ०५ (Cummins / TIEI / FCA / AL ) शॉप</label>
-          <input type="email" id="setting-b5" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Wave Shop</label>
-          <input type="email" id="setting-wave" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Avanti Shop</label>
-          <input type="email" id="setting-avanti" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Old Ford Shop</label>
-          <input type="email" id="setting-ford" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Plot No ३६</label>
-          <input type="email" id="setting-plot36" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Pragati Shop</label>
-          <input type="email" id="setting-pragati" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Tanaga Shop</label>
-          <input type="email" id="setting-tanaga" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Other</label>
-          <input type="email" id="setting-other" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs">
-        </div>
+        <p class="text-xs text-slate-500 mb-2">प्रत्येक प्लॅन्टसाठी एकदा ईमेल आयडी सेट करा.</p>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Building No ०२ (VW / TML / JLR ) शॉप</label><input type="email" id="setting-b2" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Building No ०३ (Cummins / AL) शॉप</label><input type="email" id="setting-b3" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Building No ०४ (Stellantis) शॉप</label><input type="email" id="setting-b4" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Building No ०५ (Cummins / TIEI / FCA / AL ) शॉप</label><input type="email" id="setting-b5" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Wave Shop</label><input type="email" id="setting-wave" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Avanti Shop</label><input type="email" id="setting-avanti" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Old Ford Shop</label><input type="email" id="setting-ford" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Plot No ३६</label><input type="email" id="setting-plot36" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Pragati Shop</label><input type="email" id="setting-pragati" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Tanaga Shop</label><input type="email" id="setting-tanaga" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
+        <div><label class="block text-[11px] font-semibold text-slate-600">Other</label><input type="email" id="setting-other" class="w-full bg-slate-50 border rounded-lg p-1.5 text-xs"></div>
       </div>
       <div class="p-3 bg-slate-100 border-t flex justify-end flex-shrink-0">
-        <button id="btn-save-email-settings" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow">
-          सेटिंग्ज सेव्ह करा
-        </button>
+        <button id="btn-save-email-settings" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow">सेटिंग्ज सेव्ह करा</button>
       </div>
     </div>
   </div>
@@ -617,8 +598,8 @@
     let auth = null;
     let isFirebaseOnline = false;
 
-    // Master Passcode for Editing Existing Approved Audits
-    const MANAGER_APPROVAL_PIN = "MMPL@2026";
+    const OWNER_MASTER_KEY = "ADMIN@MMPL";
+    let currentApprovalPasscode = localStorage.getItem('jd_edit_passcode') || "MMPL@2026";
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -632,73 +613,73 @@
       console.warn('Firebase Initialization Offline:', e);
     }
 
-    // --- 2. EXACT VERBATIM CHECKLIST FROM JOB DESCRIPTION.XLSX ---
+    // --- 2. EXACT VERBATIM CHECKLIST WITH RED-HIGHLIGHTED CRITICAL POINTS ---
     const CHECKLIST_DATABASE = {
       Operator: [
-        { id: 'op_1', text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
-        { id: 'op_2', text: 'शिफ्ट स्टार्ट करण्यापूर्वी कंट्रोल प्लॅन प्रमाणे सगळे प्रोसेस पॅरामीटर्स चेक करणे आणि सर्व प्रोसेस पॅरामीटर्स ओक असतील तरच प्रोडक्शन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग स्टार्टअप चेक शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'प्रत्येक शिफ्टला', rec: 'स्टार्टअप चेक शीट' },
-        { id: 'op_3', text: 'स्टार्टअप शीट भरल्या नंतर - मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट चेक करावे, सर्व पॅरामीटर्स ओक असतील तरच प्रोडक्शन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'प्रत्येक शिफ्टला', rec: 'मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट' },
-        { id: 'op_4', text: 'Pokayoke व्हेरिफिकेशन करण्यासाठी quality इन्स्पेक्टर ला मदत करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन शीट' },
-        { id: 'op_5', text: 'स्टार्ट अप , मशीन लेवल - I मेंटेनन्स चे चेक आणि Pokayoke व्हेरिफिकेशन ओके झाल्या नंतरच पहिला जॉब मारावा. पहिला जॉब मारल्या नंतर तो ओके असल्याची खात्री करून, तो जॉब quality इन्स्पेक्टरला फर्स्ट पिस प्रमाणित (Approval ) करण्यासाठी द्यावा.\nQuality इन्स्पेक्टर ने जर प्रॉडक्टशन साठी approval दिल्या नंतर, प्रोडक्शन चालू करावे.\nजर इन्स्पेक्टरने approval दिला नाही तर तो जॉब रिजेक्ट करावा व इन्स्पेक्टर ने सांगितलेले correction करून नवीन जॉब मारावा व इंस्पेक्टरचे approval घेऊनच प्रोडक्शन सुरु करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
-        { id: 'op_6', text: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर परत चालू करण्या पूर्वी परत एकदा स्टार्ट उप आणि फर्स्ट पीस approval करून घ्यावे.', freq: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर', rec: 'स्टार्टअप चेक शीट / फर्स्ट पिस रिपोर्ट' },
-        { id: 'op_7', text: 'मशीन वर टूल चेंज अलार्म आल्या वर ठरलेले प्रोसेस प्रमाणे टूल चेंज करणे व टूल चेंज नंतरचा पहिला जॉब चेक करणे.\nजर जॉब ओके असेल तर मशीन चालू ठेवणे जर जॉब रिजेक्ट असेल तर त्यावर लाल रंग लावून जॉब रिजेकशन बिन मध्ये टाकावा व परत नवीन जॉब घेऊन तो ओके करावा.', freq: 'टूल चेंज प्रमाणे', rec: 'फर्स्ट पिस रिपोर्ट' },
-        { id: 'op_8', text: 'इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर जॉब मध्ये correction करून, इन्स्पेक्टर चे approval घ्यावे नाही तर तो पर्यंत प्रोडक्शन बंद ठेवावे.', freq: 'इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर', rec: 'इनप्रोसेस रिपोर्ट' },
-        { id: 'op_9', text: 'जर मशीन बंद पडले किंवा मशीन मधून ऍबनॉर्मल आवाज किंवा व्हायब्रेशन येत असल्यास मेन्टेनन्स ऑपरेटर ला कळवावे.', freq: 'ब्रेक डाउन नंतर', rec: 'ब्रेक डाउन स्लिप' },
-        { id: 'op_10', text: 'दिलेल्या रिपोर्ट प्रमाणे जॉब मारावे, शिफ्ट संपल्यावर प्रोडक्शन रिपोर्ट भरावा.', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन रिपोर्ट' },
-        { id: 'op_11', text: 'जर प्रोडक्शन लाईन वर नवीन जॉब लावायचा असेल तर प्रोडक्शन स्टार्ट करण्यापूर्वी कंट्रोल प्लॅन प्रमाणे सगळे प्रोसेस पॅरामीटर्स चेक करणे आणि सर्व प्रोसेस पॅरामीटर्स ओक असतील तरच मशीन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग स्टार्टअप चेक किंवा सेटउप चेंज शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'सेटउप चेंज करतेवेळी', rec: 'स्टार्टअप चेक किंवा सेटउप चेंज शीट' },
-        { id: 'op_12', text: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर, भरलेली ट्रॉली ठरलेल्या जागी ठेवावी व रिकामी ट्रॉली बोरिंग / स्क्रॅप कन्वेयर खाली लावावी.', freq: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर', rec: '----' },
-        { id: 'op_13', text: 'मशीन मध्ये कूलंट भरावे लागत असेल तर ते भरणे.', freq: 'लागत असेल तर', rec: '----' },
-        { id: 'op_14', text: 'शिफ्ट संपल्यावर मशीन आतून स्वच्छ करणे व वापरलेले टूल्स, पाणा , ऍलन की इत्यादी ठरवलेल्या ठिकाणी ठेवणे.\nरेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' }
+        { id: 'op_1', critical: false, text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
+        { id: 'op_2', critical: true, text: 'शिफ्ट स्टार्ट करण्यापूर्वी कंट्रोल प्लॅन प्रमाणे सगळे प्रोसेस पॅरामीटर्स चेक करणे आणि सर्व प्रोसेस पॅरामीटर्स ओक असतील तरच प्रोडक्शन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग स्टार्टअप चेक शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'प्रत्येक शिफ्टला', rec: 'स्टार्टअप चेक शीट' },
+        { id: 'op_3', critical: true, text: 'स्टार्टअप शीट भरल्या नंतर - मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट चेक करावे, सर्व पॅरामीटर्स ओक असतील तरच प्रोडक्शन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'प्रत्येक शिफ्टला', rec: 'मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट' },
+        { id: 'op_4', critical: true, text: 'Pokayoke व्हेरिफिकेशन करण्यासाठी quality इन्स्पेक्टर ला मदत करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन शीट' },
+        { id: 'op_5', critical: true, text: 'स्टार्ट अप , मशीन लेवल - I मेंटेनन्स चे चेक आणि Pokayoke व्हेरिफिकेशन ओके झाल्या नंतरच पहिला जॉब मारावा. पहिला जॉब मारल्या नंतर तो ओके असल्याची खात्री करून, तो जॉब quality इन्स्पेक्टरला फर्स्ट पिस प्रमाणित (Approval ) करण्यासाठी द्यावा.\nQuality इन्स्पेक्टर ने जर प्रॉडक्टशन साठी approval दिल्या नंतर, प्रोडक्शन चालू करावे.\nजर इन्स्पेक्टरने approval दिला नाही तर तो जॉब रिजेक्ट करावा व इन्स्पेक्टर ने सांगितलेले correction करून नवीन जॉब मारावा व इंस्पेक्टरचे approval घेऊनच प्रोडक्शन सुरु करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
+        { id: 'op_6', critical: true, text: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर परत चालू करण्या पूर्वी परत एकदा स्टार्ट उप आणि फर्स्ट पीस approval करून घ्यावे.', freq: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर', rec: 'स्टार्टअप चेक शीट / फर्स्ट पिस रिपोर्ट' },
+        { id: 'op_7', critical: true, text: 'मशीन वर टूल चेंज अलार्म आल्या वर ठरलेले प्रोसेस प्रमाणे टूल चेंज करणे व टूल चेंज नंतरचा पहिला जॉब चेक करणे.\nजर जॉब ओके असेल तर मशीन चालू ठेवणे जर जॉब रिजेक्ट असेल तर त्यावर लाल रंग लावून जॉब रिजेकशन बिन मध्ये टाकावा व परत नवीन जॉब घेऊन तो ओके करावा.', freq: 'टूल चेंज प्रमाणे', rec: 'फर्स्ट पिस रिपोर्ट' },
+        { id: 'op_8', critical: true, text: 'इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर जॉब मध्ये correction करून, इन्स्पेक्टर चे approval घ्यावे नाही तर तो पर्यंत प्रोडक्शन बंद ठेवावे.', freq: 'इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर', rec: 'इनप्रोसेस रिपोर्ट' },
+        { id: 'op_9', critical: false, text: 'जर मशीन बंद पडले किंवा मशीन मधून ऍबनॉर्मल आवाज किंवा व्हायब्रेशन येत असल्यास मेन्टेनन्स ऑपरेटर ला कळवावे.', freq: 'ब्रेक डाउन नंतर', rec: 'ब्रेक डाउन स्लिप' },
+        { id: 'op_10', critical: false, text: 'दिलेल्या रिपोर्ट प्रमाणे जॉब मारावे, शिफ्ट संपल्यावर प्रोडक्शन रिपोर्ट भरावा.', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन रिपोर्ट' },
+        { id: 'op_11', critical: true, text: 'जर प्रोडक्शन लाईन वर नवीन जॉब लावायचा असेल तर प्रोडक्शन स्टार्ट करण्यापूर्वी कंट्रोल प्लॅन प्रमाणे सगळे प्रोसेस पॅरामीटर्स चेक करणे आणि सर्व प्रोसेस पॅरामीटर्स ओक असतील तरच मशीन चालू करणे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून, सुपरवायझर ला सांगावे.\nसर्व रिडींग स्टार्टअप चेक किंवा सेटउप चेंज शीट मध्ये लिहावे व त्यावर सुपरवायझरचे साइन घ्यावी.', freq: 'सेटउप चेंज करतेवेळी', rec: 'स्टार्टअप चेक किंवा सेटउप चेंज शीट' },
+        { id: 'op_12', critical: false, text: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर, भरलेली ट्रॉली ठरलेल्या जागी ठेवावी व रिकामी ट्रॉली बोरिंग / स्क्रॅप कन्वेयर खाली लावावी.', freq: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर', rec: '----' },
+        { id: 'op_13', critical: false, text: 'मशीन मध्ये कूलंट भरावे लागत असेल तर ते भरणे.', freq: 'लागत असेल तर', rec: '----' },
+        { id: 'op_14', critical: false, text: 'शिफ्ट संपल्यावर मशीन आतून स्वच्छ करणे व वापरलेले टूल्स, पाणा , ऍलन की इत्यादी ठरवलेल्या ठिकाणी ठेवणे.\nरेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' }
       ],
       Inspector: [
-        { id: 'in_1', text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
-        { id: 'in_2', text: 'ऑपरेटर कढून पहिला जॉब (फर्स्ट पिस Approval ) आल्या नंतर तो कंट्रोल प्लॅन प्रमाणे चेक करावा जर जॉब ओके असेल तर ऑपरेटरला पुढचे जॉब मारायला सांगणे.\nजर जॉब नॉट ओके असेल तर कोणत्या पॅरामीटर्स साठी नॉट ओके आहे ते ऑपरेटरला सांगुन जॉब करेक्ट करून घ्यावा.\nजॉब ओके झाल्यावरच ऑपरेटरला पुढचे जॉब मारायला सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
-        { id: 'in_3', text: 'प्रॊडक्टशन चालू झाल्या नंतर कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे दिलेल्या वेळे नंतर किंवा ठरून दिलेल्या जॉब नंतर, प्रोडक्शन झालेला जॉब चेक करावा जर जॉब ओके असेल तर ऑपरेटरला पुढचे जॉब मारायला सांगणे.\nजर जॉब नॉट ओके असेल तर कोणत्या पॅरामीटर्स साठी नॉट ओके आहे ते ऑपरेटरला सांगुन जॉब करेक्ट करून घ्यावा.\nजॉब ओके झाल्यावरच ऑपरेटरला पुढचे जॉब मारायला सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: 'इनप्रोसेस रिपोर्ट' },
-        { id: 'in_4', text: 'कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे सर्व कंट्रोल्स अमलात आणने जसे १००% इन्स्पेक्शन, SPC, कंट्रोल चार्ट इत्यादी व त्याचे रेकॉर्डस् जतन करणे.', freq: 'गरज लागेल तेंव्हा', rec: 'इनप्रोसेस रिपोर्ट / SPC / Control chart' },
-        { id: 'in_5', text: 'कंट्रोल प्लॅन वरती दर्शवल्या प्रमाणे pokayoke व्हेरिफिकेशन करावे व pokayoke व्हेरिफिकेशन रेकॉर्ड भरावे.\nजर pokayoke वर्किंग करत नसेल तर मशीन बंद करून, pokayoke लिस्ट मध्ये दिलेला रिएक्शन प्लॅन प्रमाणे कृती (action plan) करूनच मशीन चालू करावे.\nPokayoke बंद असेलचा रिपोर्ट क्वालिटी सुपरवायझर आणि प्रोडक्शन सुपरवायझर ला कळवावा.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन शीट' },
-        { id: 'in_6', text: 'जर जॉबचा पॅरामीटर चेक करायला किंवा pokayoke व्हेरिफिकेशन करायला किंवा मशीनचे वर्किंग चेक करायला मास्टर सॅम्पल्स लागत असतील तर ते वापरने व वापरा नंतते ठरवून दिलेल्या जागी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: 'मास्टर सॅम्पल्स व्हेरिफिकेशन रेकॉर्ड' },
-        { id: 'in_7', text: 'प्रॊडक्टशन मध्ये किंवा फर्स्ट पिस किंवा इनप्रोसेस इन्स्पेक्शन करताना जर नॉट ओके जॉब आढळल्यास त्या जॉब वर लाल कलर लावून तो जॉब रिजेक्शन बिन मध्ये ठेवावा.\nजर एखादा जॉब क्रिटिकल (SC / CC / Major इत्यादी ) पॅरामीटर साठी रिजेक्ट झाला किंवा दररोजच्या लिमिट पेक्षा जास्त रिजेक्शन ट्रेंड आढळल्यास प्रॊडक्टशन बंद करण्यास सांगून क्वालिटी सुपरवायझर आणि प्रोडक्शन सुपरवायझर ला रिपोर्ट कळवावे.', freq: 'गरज लागेल तेंव्हा', rec: 'इनप्रोसेस रिपोर्ट' },
-        { id: 'in_8', text: 'गेजस किंवा मेझरिंग इक्विपमेंट्स काळज़ी पूर्वक हाताळवे व ठरवून दिलेल्या पद्धतीने जतन / स्टोरेज करावे.\nदररोजच्या वापरातील गेजस किंवा मेझरिंग इक्विपमेंट्सचे कॅलिब्रेशन आहे का नाही ते पाहणे व नसल्यास किंवा ड्यू डेट झाली असल्यास ते क्वालिटी सुपरवायझर ला रिपोर्ट कळवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
-        { id: 'in_9', text: 'शिफ्ट संपल्यावर इन्स्पेक्शन टेबल स्वच्छ करणे व वापरलेले गेजस किंवा मेझरिंग इक्विपमेंट्स इत्यादी ठरवलेल्या ठिकाणी ठेवणे.\nरेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
-        { id: 'in_10', text: 'इनप्रोसेस / फिनिश / इनकमिंग / रिजेक्ट / होल्ड इत्यादी जॉब चे आयडेंटिफिकेशन टॅग लावणे.', freq: 'गरज लागेल तेंव्हा', rec: '----' }
+        { id: 'in_1', critical: false, text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
+        { id: 'in_2', critical: true, text: 'ऑपरेटर कढून पहिला जॉब (फर्स्ट पिस Approval ) आल्या नंतर तो कंट्रोल प्लॅन प्रमाणे चेक करावा जर जॉब ओके असेल तर ऑपरेटरला पुढचे जॉब मारायला सांगणे.\nजर जॉब नॉट ओके असेल तर कोणत्या पॅरामीटर्स साठी नॉट ओके आहे ते ऑपरेटरला सांगुन जॉब करेक्ट करून घ्यावा.\nजॉब ओके झाल्यावरच ऑपरेटरला पुढचे जॉब मारायला सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
+        { id: 'in_3', critical: true, text: 'प्रॊडक्टशन चालू झाल्या नंतर कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे दिलेल्या वेळे नंतर किंवा ठरून दिलेल्या जॉब नंतर, प्रोडक्शन झालेला जॉब चेक करावा जर जॉब ओके असेल तर ऑपरेटरला पुढचे जॉब मारायला सांगणे.\nजर जॉब नॉट ओके असेल तर कोणत्या पॅरामीटर्स साठी नॉट ओके आहे ते ऑपरेटरला सांगुन जॉब करेक्ट करून घ्यावा.\nजॉब ओके झाल्यावरच ऑपरेटरला पुढचे जॉब मारायला सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: 'इनप्रोसेस रिपोर्ट' },
+        { id: 'in_4', critical: true, text: 'कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे सर्व कंट्रोल्स अमलात आणने जसे १००% इन्स्पेक्शन, SPC, कंट्रोल चार्ट इत्यादी व त्याचे रेकॉर्डस् जतन करणे.', freq: 'गरज लागेल तेंव्हा', rec: 'इनप्रोसेस रिपोर्ट / SPC / Control chart' },
+        { id: 'in_5', critical: true, text: 'कंट्रोल प्लॅन वरती दर्शवल्या प्रमाणे pokayoke व्हेरिफिकेशन करावे व pokayoke व्हेरिफिकेशन रेकॉर्ड भरावे.\nजर pokayoke वर्किंग करत नसेल तर मशीन बंद करून, pokayoke लिस्ट मध्ये दिलेला रिएक्शन प्लॅन प्रमाणे कृती (action plan) करूनच मशीन चालू करावे.\nPokayoke बंद असेलचा रिपोर्ट क्वालिटी सुपरवायझर आणि प्रोडक्शन सुपरवायझर ला कळवावा.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन शीट' },
+        { id: 'in_6', critical: false, text: 'जर जॉबचा पॅरामीटर चेक करायला किंवा pokayoke व्हेरिफिकेशन करायला किंवा मशीनचे वर्किंग चेक करायला मास्टर सॅम्पल्स लागत असतील तर ते वापरने व वापरा नंतते ठरवून दिलेल्या जागी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: 'मास्टर सॅम्पल्स व्हेरिफिकेशन रेकॉर्ड' },
+        { id: 'in_7', critical: true, text: 'प्रॊडक्टशन मध्ये किंवा फर्स्ट पिस किंवा इनप्रोसेस इन्स्पेक्शन करताना जर नॉट ओके जॉब आढळल्यास त्या जॉब वर लाल कलर लावून तो जॉब रिजेक्शन बिन मध्ये ठेवावा.\nजर एखादा जॉब क्रिटिकल (SC / CC / Major इत्यादी ) पॅरामीटर साठी रिजेक्ट झाला किंवा दररोजच्या लिमिट पेक्षा जास्त रिजेक्शन ट्रेंड आढळल्यास प्रॊडक्टशन बंद करण्यास सांगून क्वालिटी सुपरवायझर आणि प्रोडक्शन सुपरवायझर ला रिपोर्ट कळवावे.', freq: 'गरज लागेल तेंव्हा', rec: 'इनप्रोसेस रिपोर्ट' },
+        { id: 'in_8', critical: false, text: 'गेजस किंवा मेझरिंग इक्विपमेंट्स काळज़ी पूर्वक हाताळवे व ठरवून दिलेल्या पद्धतीने जतन / स्टोरेज करावे.\nदररोजच्या वापरातील गेजस किंवा मेझरिंग इक्विपमेंट्सचे कॅलिब्रेशन आहे का नाही ते पाहणे व नसल्यास किंवा ड्यू डेट झाली असल्यास ते क्वालिटी सुपरवायझर ला रिपोर्ट कळवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
+        { id: 'in_9', critical: false, text: 'शिफ्ट संपल्यावर इन्स्पेक्शन टेबल स्वच्छ करणे व वापरलेले गेजस किंवा मेझरिंग इक्विपमेंट्स इत्यादी ठरवलेल्या ठिकाणी ठेवणे.\nरेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
+        { id: 'in_10', critical: false, text: 'इनप्रोसेस / फिनिश / इनकमिंग / रिजेक्ट / होल्ड इत्यादी जॉब चे आयडेंटिफिकेशन टॅग लावणे.', freq: 'गरज लागेल तेंव्हा', rec: '----' }
       ],
       SupProduction: [
-        { id: 'sp_1', text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते संबंधीत ऑपरेटर / इनस्पेक्टर यांना सांगुन अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
-        { id: 'sp_2', text: 'ठरवून दिल्या प्रमाणे ऑपरेटर - स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval करून त्याचे रेकॉर्ड जतन करतात का ते पहाणे.\nस्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval कंट्रोल प्लॅन मध्ये दिलेल्या frequency प्रमाणे होते का हे पहाणे व त्या प्रमाणे करून घेणे. स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval रिपोर्ट चेक करून approve करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप चेक शीट' },
-        { id: 'sp_3', text: 'ऑपरेटर - फर्स्ट पिस approval मिळाल्या नंतरच प्रॊडक्टशन चालू करत्यात का ते पहावे व फर्स्ट पिस approval नंतरच प्रॊडक्टशन चालू करावे.\nमशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर परत चालू करण्या पूर्वी ऑपरेटर - क्वालिटी approval मिळाल्या नंतरच प्रॊडक्टशन चालू करतात का ते पहावे व क्वालिटी approval नंतरच प्रॊडक्टशन चालू करावे', freq: 'प्रत्येक शिफ्टला', rec: 'मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट' },
-        { id: 'sp_4', text: 'ऑपरेटर - कंट्रोल प्लॅन वर दिलेली टूल चेंज फ्रिक्वेन्सी फॉलो करतात का ते पहावे व कंट्रोल प्लॅन प्रमाणे टूल चेंज फ्रिक्वेन्सी फॉलो करावी.', freq: 'प्रत्येक शिफ्टला', rec: 'टूल चेंज अलार्म' },
-        { id: 'sp_5', text: 'ऑपरेटर - इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर जॉब मध्ये correction करतात का ते पहावे व correction केल्यावर इन्स्पेक्टर चे approval घेऊनच काम सुरु ठेवत्यात का ते पहावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
-        { id: 'sp_6', text: 'मशिन बंद पडल्यावर किंवा मशीन मधून ऍबनॉर्मल आवाज किंवा व्हायब्रेशन येत असल्यास मेन्टेनन्स ऑपरेटरला सांगून मशिन लवकरात लवकर चालू करावे.\nमशिन बंद पडलेला रिपोर्ट प्रोडक्शन मॅनेजरला कळवावा.', freq: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर', rec: 'स्टार्टअप चेक शीट / फर्स्ट पिस रिपोर्ट / मशीन ब्रेक डाउन स्लिप' },
-        { id: 'sp_7', text: 'दिलेल्या रिपोर्ट प्रमाणे ऑपरेटर जॉब मारतात का ते पहावे जर ऑपरेटरला काही प्रॉब्लेम असेल तर आढळलेला प्रॉब्लेम प्रोडक्शन मॅनेजरला सांगावा व त्यांनी सांगितल्या प्रमाणे तात्पुरती कृती (Containment action) / कायमस्वरूपी कृती (Permenant action) अंमलबजावणी करावी.\nशिफ्ट संपल्यावर प्रोडक्शन रिपोर्ट चेक करावा व approve करावा.', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन रिपोर्ट' },
-        { id: 'sp_8', text: 'प्रोडक्शन लाईन वर नवीन जॉब लावताना, ऑपरेटर स्टार्टअप चेक किंवा सेटउप चेंज फॉलो करतात का ते पहावे व स्टार्टअप चेक किंवा सेटउप चेंज approval नंतरच प्रोडक्शन स्टार्ट करावे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून दयावा .', freq: 'सेटउप चेंज करतेवेळी', rec: 'स्टार्टअप चेक किंवा सेटउप चेंज शीट' },
-        { id: 'sp_9', text: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर, बोरिंग किंवा स्क्रॅप उचलणाऱ्या डिपार्टमेंटला संपर्क साधुन बोरिंग किंवा स्क्रॅपच्या ट्रॉल्या रिकाम्या करून घ्याव्यात.', freq: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर', rec: '----' },
-        { id: 'sp_10', text: 'मशिन मधून जर कूलंट किंवा ऑइल लिकेज होत असेल तर मेन्टेनन्स डिपार्टमेंटला सांगून मशिन ओके करून घ्यावे.\nठरलेल्या प्रमाणे मशिन स्वच्छ करणाऱ्या टिम कढून मशिन स्वच्छ करुन घ्यावे.\nहाऊस किपिंग करणाऱ्या टिम कढून मशिन सभोतालचा परिसर / शॉप फ्लोअर स्वच्छ करुन घ्यावे.', freq: 'दररोज', rec: "मशीन ब्रेक डाउन स्लिप / 5 'S' ऑडिट चेक शीट" },
-        { id: 'sp_11', text: '4 M चेंज मॅनेजमेंट रुल प्रमाणे, ज्यावेळी ऐखादा 4 M चेंज मॅनेजमेंट होइल त्यावेळी त्या चेंज संबंधित ज्या सूचना दिल्या आहेत त्या अंमलात आणुन, संबंधित डॉक्युमेंट अपडेट करावे.', freq: 'गरज लागेल तेंव्हा', rec: '4M रेकॉर्ड शिट / संबंधित डॉक्युमेंट' },
-        { id: 'sp_12', text: 'जर रिवर्कला परवानगी दिली असेल तर रिवर्क वर्क इन्स्ट्रक्शन्स प्रमाणे ठरवून दिलेल्या प्रॊडक्टशन ऑपरेटर कडून रिवर्क करून घ्यावे. नंतर रिवर्क केलेले जॉब रिवर्क इन्स्पेक्शन साठी क्वालिटी सुपरवायझरला दयावेत.', freq: 'प्रत्येक शिफ्टला', rec: 'रिवर्क इन्स्पेक्शन रिपोर्ट' },
-        { id: 'sp_13', text: 'मशनिंग सेल / लाईन वर पिवळे पट्टे मारणे. सर्व मटेरियल (बिन / पॅलेट इत्यादी ) पिवळ्या पट्याच्या आत ठेवणे.', freq: 'गरज लागेल तेंव्हा', rec: '----' },
-        { id: 'sp_14', text: 'प्रोडक्शन प्लॅन प्रमाणे जॉब मारणे व इन्स्पेक्शन साठी क्वालिटी डिपार्टमेंटला दयावेत', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन प्लॅन / डिस्पॅच प्लॅन' }
+        { id: 'sp_1', critical: false, text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते संबंधीत ऑपरेटर / इनस्पेक्टर यांना सांगुन अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
+        { id: 'sp_2', critical: true, text: 'ठरवून दिल्या प्रमाणे ऑपरेटर - स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval करून त्याचे रेकॉर्ड जतन करतात का ते पहाणे.\nस्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval कंट्रोल प्लॅन मध्ये दिलेल्या frequency प्रमाणे होते का हे पहाणे व त्या प्रमाणे करून घेणे. स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप approval रिपोर्ट चेक करून approve करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'स्टार्टअप, मशीन लेवल - I मेंटेनन्स आणि सेटअप चेक शीट' },
+        { id: 'sp_3', critical: true, text: 'ऑपरेटर - फर्स्ट पिस approval मिळाल्या नंतरच प्रॊडक्टशन चालू करत्यात का ते पहावे व फर्स्ट पिस approval नंतरच प्रॊडक्टशन चालू करावे.\nमशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर परत चालू करण्या पूर्वी ऑपरेटर - क्वालिटी approval मिळाल्या नंतरच प्रॊडक्टशन चालू करतात का ते पहावे व क्वालिटी approval नंतरच प्रॊडक्टशन चालू करावे', freq: 'प्रत्येक शिफ्टला', rec: 'मशीन लेवल - I मेंटेनन्स चे चेक पॉईंट शीट' },
+        { id: 'sp_4', critical: true, text: 'ऑपरेटर - कंट्रोल प्लॅन वर दिलेली टूल चेंज फ्रिक्वेन्सी फॉलो करतात का ते पहावे व कंट्रोल प्लॅन प्रमाणे टूल चेंज फ्रिक्वेन्सी फॉलो करावी.', freq: 'प्रत्येक शिफ्टला', rec: 'टूल चेंज अलार्म' },
+        { id: 'sp_5', critical: true, text: 'ऑपरेटर - इनप्रोसेस इन्स्पेक्टरने सांगितल्या वर जॉब मध्ये correction करतात का ते पहावे व correction केल्यावर इन्स्पेक्टर चे approval घेऊनच काम सुरु ठेवत्यात का ते पहावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस रिपोर्ट' },
+        { id: 'sp_6', critical: false, text: 'मशिन बंद पडल्यावर किंवा मशीन मधून ऍबनॉर्मल आवाज किंवा व्हायब्रेशन येत असल्यास मेन्टेनन्स ऑपरेटरला सांगून मशिन लवकरात लवकर चालू करावे.\nमशिन बंद पडलेला रिपोर्ट प्रोडक्शन मॅनेजरला कळवावा.', freq: 'मशीन ब्रेक डाउन किंवा पॉवर ऑफ नंतर', rec: 'स्टार्टअप चेक शीट / फर्स्ट पिस रिपोर्ट / मशीन ब्रेक डाउन स्लिप' },
+        { id: 'sp_7', critical: false, text: 'दिलेल्या रिपोर्ट प्रमाणे ऑपरेटर जॉब मारतात का ते पहावे जर ऑपरेटरला काही प्रॉब्लेम असेल तर आढळलेला प्रॉब्लेम प्रोडक्शन मॅनेजरला सांगावा व त्यांनी सांगितल्या प्रमाणे तात्पुरती कृती (Containment action) / कायमस्वरूपी कृती (Permenant action) अंमलबजावणी करावी.\nशिफ्ट संपल्यावर प्रोडक्शन रिपोर्ट चेक करावा व approve करावा.', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन रिपोर्ट' },
+        { id: 'sp_8', critical: true, text: 'प्रोडक्शन लाईन वर नवीन जॉब लावताना, ऑपरेटर स्टार्टअप चेक किंवा सेटउप चेंज फॉलो करतात का ते पहावे व स्टार्टअप चेक किंवा सेटउप चेंज approval नंतरच प्रोडक्शन स्टार्ट करावे.\nजर एकदा पॅरामीटर टॉलरन्सच्या बाहेर असेल तर तो रीसेट करून दयावा .', freq: 'सेटउप चेंज करतेवेळी', rec: 'स्टार्टअप चेक किंवा सेटउप चेंज शीट' },
+        { id: 'sp_9', critical: false, text: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर, बोरिंग किंवा स्क्रॅप उचलणाऱ्या डिपार्टमेंटला संपर्क साधुन बोरिंग किंवा स्क्रॅपच्या ट्रॉल्या रिकाम्या करून घ्याव्यात.', freq: 'बोरिंग किंवा स्क्रॅप ची ट्रॉली भरल्या नंतर', rec: '----' },
+        { id: 'sp_10', critical: false, text: 'मशिन मधून जर कूलंट किंवा ऑइल लिकेज होत असेल तर मेन्टेनन्स डिपार्टमेंटला सांगून मशिन ओके करून घ्यावे.\nठरलेल्या प्रमाणे मशिन स्वच्छ करणाऱ्या टिम कढून मशिन स्वच्छ करुन घ्यावे.\nहाऊस किपिंग करणाऱ्या टिम कढून मशिन सभोतालचा परिसर / शॉप फ्लोअर स्वच्छ करुन घ्यावे.', freq: 'दररोज', rec: "मशीन ब्रेक डाउन स्लिप / 5 'S' ऑडिट चेक शीट" },
+        { id: 'sp_11', critical: true, text: '4 M चेंज मॅनेजमेंट रुल प्रमाणे, ज्यावेळी ऐखादा 4 M चेंज मॅनेजमेंट होइल त्यावेळी त्या चेंज संबंधित ज्या सूचना दिल्या आहेत त्या अंमलात आणुन, संबंधित डॉक्युमेंट अपडेट करावे.', freq: 'गरज लागेल तेंव्हा', rec: '4M रेकॉर्ड शिट / संबंधित डॉक्युमेंट' },
+        { id: 'sp_12', critical: true, text: 'जर रिवर्कला परवानगी दिली असेल तर रिवर्क वर्क इन्स्ट्रक्शन्स प्रमाणे ठरवून दिलेल्या प्रॊडक्टशन ऑपरेटर कडून रिवर्क करून घ्यावे. नंतर रिवर्क केलेले जॉब रिवर्क इन्स्पेक्शन साठी क्वालिटी सुपरवायझरला दयावेत.', freq: 'प्रत्येक शिफ्टला', rec: 'रिवर्क इन्स्पेक्शन रिपोर्ट' },
+        { id: 'sp_13', critical: false, text: 'मशनिंग सेल / लाईन वर पिवळे पट्टे मारणे. सर्व मटेरियल (बिन / पॅलेट इत्यादी ) पिवळ्या पट्याच्या आत ठेवणे.', freq: 'गरज लागेल तेंव्हा', rec: '----' },
+        { id: 'sp_14', critical: false, text: 'प्रोडक्शन प्लॅन प्रमाणे जॉब मारणे व इन्स्पेक्शन साठी क्वालिटी डिपार्टमेंटला दयावेत', freq: 'प्रत्येक शिफ्टला', rec: 'प्रोडक्शन प्लॅन / डिस्पॅच प्लॅन' }
       ],
       SupQuality: [
-        { id: 'sq_1', text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते संबंधीत ऑपरेटर / इनस्पेक्टर यांना सांगुन अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
-        { id: 'sq_2', text: 'ठरवून दिल्या प्रमाणे इन्स्पेक्टर - इंनप्रोसेस / इनकमिंग / फायनल इन्स्पेक्शन करून, रेकॉर्ड जतन करतात का ते पहाणे.\nफर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन कंट्रोल प्लॅन मध्ये दिलेल्या frequency प्रमाणे होते का हे पहाणे व त्या प्रमाणे करून घेणे. फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन रिपोर्ट चेक करून approve करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन' },
-        { id: 'sq_3', text: 'शिफ्ट प्रमाणे रिजेक्शन डिटेल्स गोळा करणे, रिजेक्शन quantity व्हेरिफिकेशन करणे.\nरिजेक्शन analysis करून, कृती आराखडा तयार करणे.\nफॉन्ड्री क्वालिटी सुपरवायझर / इन्स्पेक्टर बरोबर समन्वय साधुन रिजेक्टेड जॉबचे विल्हेवाट लावावी.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट' },
-        { id: 'sq_4', text: 'कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे सर्व कंट्रोल्स ( SPC स्टडी / कंट्रोल चार्ट / १००% इन्स्पेक्शन इत्यादी ) अमलात आहेत का नाही ते पाहणे व ते अमलात आणने.\nजर काही तक्रार किंवा क्वालिटी प्रॉब्लेम आल्यास, कंट्रोल प्लॅन वर सांगितल्या प्रमाणे (reaction plan) कृती करणे. SPC स्टडी / कंट्रोल चार्ट / १००% इन्स्पेक्शन रिपोर्ट इत्यादी चेक करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन' },
-        { id: 'sq_5', text: 'जर pokayoke वर्किंग करत नसेल तर मशीन बंद करून, pokayoke लिस्ट मध्ये दिलेला रिएक्शन प्लॅन प्रमाणे कृती (action plan) करूनच मशीन चालू करावे. Pokayoke प्रॉब्लेम संबंधित डिपार्टमेंटला सांगून pokayoke चालू करून घ्यावा.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन' },
-        { id: 'sq_6', text: 'जॉबच्या किंवा मशीन साठी लागणारे मास्टर सॅम्पल्स नीट जतन करावे व त्याची योग्यती स्वच्छता राखावी.\nठराविक कालावधी नंतर मास्टर सॅम्पल्स चेक करावे व गरज असल्यास ते बदलावे .\nमास्टर सॅम्पला आयडेंटिफिकेशन साठी (पिवळा कलर) लाऊन त्या वर मास्टर सॅम्पलचे डिटेल्स लिहावे.', freq: 'प्रत्येक आठवड्याला', rec: 'मास्टर पार्ट लिस्ट' },
-        { id: 'sq_7', text: 'जर एखादा जॉब क्रिटिकल (SC / CC / Major इत्यादी ) पॅरामीटर साठी रिजेक्ट झाला किंवा दररोजच्या लिमिट पेक्षा जास्त रिजेक्शन ट्रेंड आढळल्यास प्रॊडक्टशन बंद करण्यास सांगून, तात्पुरती कृती (Containment action) अंमलबजावणी करूनच प्रॊडक्टशन सुरु करावे.\nआढळलेला प्रॉब्लेम क्वालिटी मॅनेजरला सांगावा व त्यांनी सांगितल्या प्रमाणे कायमस्वरूपी कृती (Permenant action) अंमलबजावणी करावी.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट / 8D रिपोर्ट' },
-        { id: 'sq_8', text: 'इन्स्पेक्टर किंवा ऑपरेटर यांची प्रोडक्ट क्वालिटी, गेजस किंवा मेझरिंग इक्विपमेंट्स इत्यादी बद्दल काही तक्रार असेल तर त्याचे निवारण करणे.\nगेजस किंवा मेझरिंग इक्विपमेंट्स कॅलिब्रेशन प्लॅन प्रमाणे, स्टॅण्डर्ड रूमला कॅलिब्रेशन साठी दयावित.', freq: 'प्रत्येक शिफ्टला', rec: 'कॅलिब्रेशन प्लॅन' },
-        { id: 'sq_9', text: 'शिफ्ट संपल्या नंतर इन्स्पेक्टर ने इन्स्पेक्शन टेबल स्वच्छ केले आहे का ते पाहणे व केले नसल्यास करून घ्यावे. वापरलेले गेजस किंवा मेझरिंग इक्विपमेंट्स, रेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवली आहेत का ते पहाणे नसल्यास ठेवण्यास सांगावे. इनप्रोसेस / फिनिश / इनकमिंग / रिजेक्ट / होल्ड इत्यादी जॉबला आयडेंटिफिकेशन टॅग लावले आहे का ते पहाणे व नसल्यास लावण्यास सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
-        { id: 'sq_10', text: '4 M चेंज मॅनेजमेंट रुल प्रमाणे, ज्यावेळी ऐखादा 4 M चेंज मॅनेजमेंट होइल त्यावेळी त्या चेंज संबंधित ज्या सूचना दिल्या आहेत त्या अंमलात आणुन, संबंधित डॉक्युमेंट अपडेट करावे.', freq: 'गरज लागेल तेंव्हा', rec: '4M record sheet / relevant document' },
-        { id: 'sq_11', text: 'कस्टमर कंप्लेंट / इन हाऊस कंप्लेंट / सप्लायर कंप्लेंट या वर ठरवलेली ॲक्शन अमलात आणने व त्याची सस्टेनन्स चेक करणे.\nजर काही तक्रार असेल तर क्वालिटी मॅनेजरला रिपोर्ट करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट / 8D रिपोर्ट' },
-        { id: 'sq_12', text: 'जर रिवर्कला परवानगी दिली असेल तर रिवर्क वर्क इन्स्ट्रक्शन्स प्रमाणे ठरवून दिलेल्या प्रॊडक्टशन ऑपरेटर / सुपरवायझर कडून रिवर्क करून घ्यावे.\nरिवर्ककेल्या नंतर ठरवून दिलेल्या रिवर्क इन्स्पेक्टर कडून जॉब चेक करून, ओके जॉब आयडेंटिफिकेशन करून डिस्पॅच करावा', freq: 'प्रत्येक शिफ्टला', rec: 'रिवर्क इन्स्पेक्शन रिपोर्ट' },
-        { id: 'sq_13', text: 'डिस्पॅच डिपार्टमेंट कडून आलेल्या प्लॅन प्रमाणे जॉब चेक करून ओके जॉब डिस्पॅच करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'डिस्पॅच प्लॅन' }
+        { id: 'sq_1', critical: false, text: 'शिफ्टच्या सुरवातीला शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड चेक करणे. त्यावर जर काही सूचना असतील तर ते संबंधीत ऑपरेटर / इनस्पेक्टर यांना सांगुन अमलात आणने .', freq: 'प्रत्येक शिफ्टला', rec: 'शिफ्ट कॅम्युनिकेशन लॉग बुक किंवा डेली मिटींग बोर्ड' },
+        { id: 'sq_2', critical: true, text: 'ठरवून दिल्या प्रमाणे इन्स्पेक्टर - इंनप्रोसेस / इनकमिंग / फायनल इन्स्पेक्शन करून, रेकॉर्ड जतन करतात का ते पहाणे.\nफर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन कंट्रोल प्लॅन मध्ये दिलेल्या frequency प्रमाणे होते का हे पहाणे व त्या प्रमाणे करून घेणे. फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन रिपोर्ट चेक करून approve करावे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन' },
+        { id: 'sq_3', critical: true, text: 'शिफ्ट प्रमाणे रिजेक्शन डिटेल्स गोळा करणे, रिजेक्शन quantity व्हेरिफिकेशन करणे.\nरिजेक्शन analysis करून, कृती आराखडा तयार करणे.\nफॉन्ड्री क्वालिटी सुपरवायझर / इन्स्पेक्टर बरोबर समन्वय साधुन रिजेक्टेड जॉबचे विल्हेवाट लावावी.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट' },
+        { id: 'sq_4', critical: true, text: 'कंट्रोल प्लॅन वर दर्शवल्या प्रमाणे सर्व कंट्रोल्स ( SPC स्टडी / कंट्रोल चार्ट / १००% इन्स्पेक्शन इत्यादी ) अमलात आहेत का नाही ते पाहणे व ते अमलात आणने.\nजर काही तक्रार किंवा क्वालिटी प्रॉब्लेम आल्यास, कंट्रोल प्लॅन वर सांगितल्या प्रमाणे (reaction plan) कृती करणे. SPC स्टडी / कंट्रोल चार्ट / १००% इन्स्पेक्शन रिपोर्ट इत्यादी चेक करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'फर्स्ट पिस / इनप्रोसेस रिपोर्ट / Pokayoke व्हेरिफिकेशन' },
+        { id: 'sq_5', critical: true, text: 'जर pokayoke वर्किंग करत नसेल तर मशीन बंद करून, pokayoke लिस्ट मध्ये दिलेला रिएक्शन प्लॅन प्रमाणे कृती (action plan) करूनच मशीन चालू करावे. Pokayoke प्रॉब्लेम संबंधित डिपार्टमेंटला सांगून pokayoke चालू करून घ्यावा.', freq: 'प्रत्येक शिफ्टला', rec: 'Pokayoke व्हेरिफिकेशन' },
+        { id: 'sq_6', critical: false, text: 'जॉबच्या किंवा मशीन साठी लागणारे मास्टर सॅम्पल्स नीट जतन करावे व त्याची योग्यती स्वच्छता राखावी.\nठराविक कालावधी नंतर मास्टर सॅम्पल्स चेक करावे व गरज असल्यास ते बदलावे .\nमास्टर सॅम्पला आयडेंटिफिकेशन साठी (पिवळा कलर) लाऊन त्या वर मास्टर सॅम्पलचे डिटेल्स लिहावे.', freq: 'प्रत्येक आठवड्याला', rec: 'मास्टर पार्ट लिस्ट' },
+        { id: 'sq_7', critical: true, text: 'जर एखादा जॉब क्रिटिकल (SC / CC / Major इत्यादी ) पॅरामीटर साठी रिजेक्ट झाला किंवा दररोजच्या लिमिट पेक्षा जास्त रिजेक्शन ट्रेंड आढळल्यास प्रॊडक्टशन बंद करण्यास सांगून, तात्पुरती कृती (Containment action) अंमलबजावणी करूनच प्रॊडक्टशन सुरु करावे.\nआढळलेला प्रॉब्लेम क्वालिटी मॅनेजरला सांगावा व त्यांनी सांगितल्या प्रमाणे कायमस्वरूपी कृती (Permenant action) अंमलबजावणी करावी.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट / 8D रिपोर्ट' },
+        { id: 'sq_8', critical: false, text: 'इन्स्पेक्टर किंवा ऑपरेटर यांची प्रोडक्ट क्वालिटी, गेजस किंवा मेझरिंग इक्विपमेंट्स इत्यादी बद्दल काही तक्रार असेल तर त्याचे निवारण करणे.\nगेजस किंवा मेझरिंग इक्विपमेंट्स कॅलिब्रेशन प्लॅन प्रमाणे, स्टॅण्डर्ड रूमला कॅलिब्रेशन साठी दयावित.', freq: 'प्रत्येक शिफ्टला', rec: 'कॅलिब्रेशन प्लॅन' },
+        { id: 'sq_9', critical: false, text: 'शिफ्ट संपल्या नंतर इन्स्पेक्टर ने इन्स्पेक्शन टेबल स्वच्छ केले आहे का ते पाहणे व केले नसल्यास करून घ्यावे. वापरलेले गेजस किंवा मेझरिंग इक्विपमेंट्स, रेपोर्टच्या फाइल्स ठरवलेल्या ठिकाणी ठेवली आहेत का ते पहाणे नसल्यास ठेवण्यास सांगावे. इनप्रोसेस / फिनिश / इनकमिंग / रिजेक्ट / होल्ड इत्यादी जॉबला आयडेंटिफिकेशन टॅग लावले आहे का ते पहाणे व नसल्यास लावण्यास सांगावे.', freq: 'प्रत्येक शिफ्टला', rec: '----' },
+        { id: 'sq_10', critical: true, text: '4 M चेंज मॅनेजमेंट रुल प्रमाणे, ज्यावेळी ऐखादा 4 M चेंज मॅनेजमेंट होइल त्यावेळी त्या चेंज संबंधित ज्या सूचना दिल्या आहेत त्या अंमलात आणुन, संबंधित डॉक्युमेंट अपडेट करावे.', freq: 'गरज लागेल तेंव्हा', rec: '4M रेकॉर्ड शिट / संबंधित डॉक्युमेंट' },
+        { id: 'sq_11', critical: true, text: 'कस्टमर कंप्लेंट / इन हाऊस कंप्लेंट / सप्लायर कंप्लेंट या वर ठरवलेली ॲक्शन अमलात आणने व त्याची सस्टेनन्स चेक करणे.\nजर काही तक्रार असेल तर क्वालिटी मॅनेजरला रिपोर्ट करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'रिजेक्शन रिपोर्ट / 8D रिपोर्ट' },
+        { id: 'sq_12', critical: true, text: 'जर रिवर्कला परवानगी दिली असेल तर रिवर्क वर्क इन्स्ट्रक्शन्स प्रमाणे ठरवून दिलेल्या प्रॊडक्टशन ऑपरेटर / सुपरवायझर कडून रिवर्क करून घ्यावे.\nरिवर्ककेल्या नंतर ठरवून दिलेल्या रिवर्क इन्स्पेक्टर कडून जॉब चेक करून, ओके जॉब आयडेंटिफिकेशन करून डिस्पॅच करावा', freq: 'प्रत्येक शिफ्टला', rec: 'रिवर्क इन्स्पेक्शन रिपोर्ट' },
+        { id: 'sq_13', critical: false, text: 'डिस्पॅच डिपार्टमेंट कडून आलेल्या प्लॅन प्रमाणे जॉब चेक करून ओके जॉब डिस्पॅच करणे.', freq: 'प्रत्येक शिफ्टला', rec: 'डिस्पॅच प्लॅन' }
       ]
     };
 
     // --- 3. GLOBAL APPLICATION STATE ---
     let appState = {
       meta: {
-        ref: 'JD-20261106-01',
+        ref: 'JD-20261115-01',
         plant: 'Building No ०२ (VW / TML / JLR ) शॉप',
         line: 'HT 382',
         shift: 'Shift I',
@@ -707,10 +688,10 @@
         date: new Date().toISOString().split('T')[0]
       },
       currentRole: 'Operator',
-      scores: {}, 
-      remarks: {}, 
+      scores: {},
+      actionPlans: {},
       photos: {}, 
-      editingRecordId: null, // Track currently edited record
+      editingRecordId: null,
       plantEmails: {
         'Building No ०२ (VW / TML / JLR ) शॉप': 'b2.qa@company.com',
         'Building No ०३ (Cummins / AL) शॉप': 'b3.qa@company.com',
@@ -727,7 +708,72 @@
       cloudAudits: []
     };
 
-    // --- 4. SIGNATURE CANVAS HELPER ---
+    // --- 4. LEGACY MIGRATION ENGINE ---
+    function normalizeAndRecalculateAudit(rawAudit) {
+      const role = rawAudit.role || 'Operator';
+      const checklist = CHECKLIST_DATABASE[role] || [];
+      const rawScores = rawAudit.scores || {};
+      
+      let newScores = {};
+      let earned = 0;
+      let applicableCount = 0;
+      let criticalFailCount = 0;
+
+      checklist.forEach(item => {
+        let sc = rawScores[item.id];
+        if (sc === 'NA' || sc === null || sc === undefined) {
+          newScores[item.id] = 'NA';
+        } else {
+          let binaryScore = (sc === 2 || (sc === 1 && rawAudit.scoringVersion === 'v2_binary')) ? 1 : 0;
+          newScores[item.id] = binaryScore;
+          applicableCount++;
+          if (binaryScore === 1) {
+            earned += 1;
+          } else {
+            if (item.critical) criticalFailCount++;
+          }
+        }
+      });
+
+      if (applicableCount === 0 && rawAudit.max > 0) {
+        applicableCount = checklist.length;
+        earned = Math.round(((rawAudit.score || 0) / 100) * applicableCount);
+      }
+
+      let rawPct = applicableCount > 0 ? (earned / applicableCount) * 100 : 0;
+      let deduction = criticalFailCount * 5;
+      let finalScore = Math.max(0, rawPct - deduction).toFixed(1);
+
+      let actionPlans = rawAudit.actionPlans || {};
+      const oldRemarks = rawAudit.remarks || {};
+      checklist.forEach(item => {
+        if (newScores[item.id] === 0 && !actionPlans[item.id]) {
+          actionPlans[item.id] = {
+            pointText: item.text,
+            isCritical: item.critical,
+            plannedAction: oldRemarks[item.id] || 'Corrective action required as per SOP',
+            responsibility: rawAudit.auditee || 'Line Supervisor',
+            targetDate: rawAudit.date || '',
+            reviewRemark: 'Pending verification',
+            status: 'OPEN'
+          };
+        }
+      });
+
+      return {
+        ...rawAudit,
+        scores: newScores,
+        earned: earned,
+        max: applicableCount,
+        criticalFails: criticalFailCount,
+        deductionPct: deduction,
+        score: parseFloat(finalScore),
+        actionPlans: actionPlans,
+        scoringVersion: 'v2_binary'
+      };
+    }
+
+    // --- 5. SIGNATURE CANVAS HELPER ---
     class DigitalSignaturePad {
       constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -771,7 +817,7 @@
     let padAuditor = null;
     let padAuditee = null;
 
-    // --- 5. INITIALIZATION & STORAGE ---
+    // --- 6. INITIALIZATION & STORAGE ---
     document.addEventListener('DOMContentLoaded', () => {
       loadSettings();
       bindMetaInputs();
@@ -781,6 +827,7 @@
       initSignatures();
       bindActionButtons();
       listenToFirebaseCloud();
+      checkPreviousLineOpenActions();
       refreshAnalyticsAndMatrix();
     });
 
@@ -819,6 +866,7 @@
         if (auditorEl) appState.meta.auditor = auditorEl.value.trim();
         if (dateEl) appState.meta.date = dateEl.value;
         updateMetaBadges();
+        checkPreviousLineOpenActions();
       };
 
       [plantEl, lineEl, shiftEl, auditeeEl, auditorEl, dateEl].forEach(el => {
@@ -901,7 +949,124 @@
       }
     }
 
-    // --- 6. RENDER CHECKLIST CARDS ---
+    // --- 7. CHECK PREVIOUS OPEN ACTION PLANS FOR SELECTED LINE ---
+    function checkPreviousLineOpenActions() {
+      const section = document.getElementById('previous-line-actions-section');
+      const listContainer = document.getElementById('previous-line-actions-list');
+      const countBadge = document.getElementById('prev-action-count-badge');
+      if (!section || !listContainer) return;
+
+      const plant = appState.meta.plant;
+      const line = (appState.meta.line || '').trim().toUpperCase();
+      if (!line) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      const allAudits = getAllNormalizedRecords();
+      let openItems = [];
+
+      allAudits.forEach(audit => {
+        if (audit.plant === plant && (audit.line || '').trim().toUpperCase() === line) {
+          const plans = audit.actionPlans || {};
+          Object.keys(plans).forEach(ptId => {
+            const ap = plans[ptId];
+            if (ap && ap.status !== 'CLOSED') {
+              openItems.push({
+                auditId: audit.id || audit.ref,
+                auditDate: audit.date,
+                role: audit.role,
+                pointId: ptId,
+                ...ap
+              });
+            }
+          });
+        }
+      });
+
+      if (openItems.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      countBadge.textContent = `${openItems.length} प्रलंबित`;
+      listContainer.innerHTML = '';
+
+      openItems.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = "bg-white p-2.5 rounded-lg border border-rose-200 text-xs space-y-2";
+        div.innerHTML = `
+          <div class="flex justify-between items-start gap-2">
+            <div>
+              <span class="font-bold text-rose-800">[${item.auditDate} | ${item.role}]</span>
+              <p class="font-semibold text-slate-800 mt-0.5">${(item.pointText || '').slice(0, 110)}...</p>
+            </div>
+            <span class="px-2 py-0.5 bg-rose-100 text-rose-800 font-bold rounded text-[10px] flex-shrink-0">${item.status}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-slate-50 p-2 rounded border text-[11px]">
+            <div><b>Planned Action:</b> ${item.plannedAction || '-'}</div>
+            <div><b>Responsibility:</b> ${item.responsibility || '-'} (Target: ${item.targetDate || '-'})</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <select id="prev-status-${idx}" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 font-bold text-xs">
+              <option value="OPEN" ${item.status === 'OPEN' ? 'selected' : ''}>OPEN</option>
+              <option value="IN PROGRESS" ${item.status === 'IN PROGRESS' ? 'selected' : ''}>IN PROGRESS</option>
+              <option value="CLOSED" ${item.status === 'CLOSED' ? 'selected' : ''}>CLOSED (पूर्ण झाले)</option>
+            </select>
+            <input type="text" id="prev-remark-${idx}" value="${item.reviewRemark || ''}" placeholder="प्रत्यक्ष पडताळणी शेरा (Actual Review Remark)..." class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
+            <button onclick="updatePriorActionStatus('${item.auditId}', '${item.pointId}', ${idx})" class="bg-blue-700 hover:bg-blue-800 text-white px-3 py-1 rounded font-bold text-xs shadow">
+              अपडेट करा
+            </button>
+          </div>
+        `;
+        listContainer.appendChild(div);
+      });
+    }
+
+    window.updatePriorActionStatus = async function(auditId, pointId, idx) {
+      const newStatus = document.getElementById(`prev-status-${idx}`).value;
+      const newRemark = document.getElementById(`prev-remark-${idx}`).value.trim();
+
+      if (isFirebaseOnline && db && auditId) {
+        try {
+          const docRef = db.collection('daily_audits').doc(auditId);
+          const docSnap = await docRef.get();
+          if (docSnap.exists) {
+            let data = docSnap.data();
+            if (!data.actionPlans) data.actionPlans = {};
+            if (!data.actionPlans[pointId]) data.actionPlans[pointId] = {};
+            data.actionPlans[pointId].status = newStatus;
+            data.actionPlans[pointId].reviewRemark = newRemark;
+            await docRef.set({ actionPlans: data.actionPlans }, { merge: true });
+          }
+        } catch (e) { console.warn(e); }
+      }
+
+      let local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
+      local = local.map(a => {
+        if ((a.id === auditId || a.ref === auditId) && a.actionPlans && a.actionPlans[pointId]) {
+          a.actionPlans[pointId].status = newStatus;
+          a.actionPlans[pointId].reviewRemark = newRemark;
+        }
+        return a;
+      });
+      localStorage.setItem('jd_local_audits', JSON.stringify(local));
+
+      appState.cloudAudits = appState.cloudAudits.map(a => {
+        if ((a.id === auditId || a.ref === auditId) && a.actionPlans && a.actionPlans[pointId]) {
+          a.actionPlans[pointId].status = newStatus;
+          a.actionPlans[pointId].reviewRemark = newRemark;
+        }
+        return a;
+      });
+
+      showToast(`Action Plan स्थिती '${newStatus}' अपडेट झाली!`);
+      checkPreviousLineOpenActions();
+      refreshAnalyticsAndMatrix();
+    };
+
+    // --- 8. RENDER CHECKLIST CARDS ---
     function renderChecklistCards() {
       const container = document.getElementById('checklist-cards-container');
       if (!container) return;
@@ -911,20 +1076,62 @@
 
       items.forEach((item, index) => {
         const currentScore = appState.scores[item.id] !== undefined ? appState.scores[item.id] : null;
-        const currentRemark = appState.remarks[item.id] || '';
+        const ap = appState.actionPlans[item.id] || {
+          plannedAction: '',
+          responsibility: appState.meta.auditee || '',
+          targetDate: appState.meta.date || '',
+          reviewRemark: '',
+          status: 'OPEN'
+        };
         const currentPhoto = appState.photos[item.id] || null;
 
         const card = document.createElement('div');
-        card.className = "bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5";
+        card.className = `bg-white rounded-xl p-3.5 shadow-sm border ${item.critical ? 'border-l-4 border-l-rose-600 border-slate-200' : 'border-slate-200'} space-y-2.5`;
         card.id = `card-${item.id}`;
+
+        const critBadge = item.critical 
+          ? `<span class="inline-flex items-center space-x-1 px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-black uppercase tracking-wide">
+               <i class="ph-bold ph-warning"></i><span>CRITICAL POINT (० आल्यास -५% कपात)</span>
+             </span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">सामान्य चेकपॉईंट</span>`;
+
+        const actionPlanHtml = currentScore === 0 ? `
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 space-y-2 mt-2">
+            <div class="text-xs font-bold text-rose-900 flex items-center space-x-1">
+              <i class="ph-bold ph-wrench"></i>
+              <span>त्रुटी निवारण कृती आराखडा (Action Plan Required for Score 0)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-700">Planned Action (नियोजित कृती):</label>
+                <input type="text" value="${ap.plannedAction}" onchange="updateActionPlan('${item.id}', 'plannedAction', this.value)" placeholder="काय सुधारणा करणार आहात ते लिहा..." class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700">Responsibility (जबाबदार व्यक्ती):</label>
+                <input type="text" value="${ap.responsibility}" onchange="updateActionPlan('${item.id}', 'responsibility', this.value)" placeholder="सुपरवायझर / ऑपरेटर नाव" class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700">Target Date (लक्ष्य दिनांक):</label>
+                <input type="date" value="${ap.targetDate}" onchange="updateActionPlan('${item.id}', 'targetDate', this.value)" class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-700">Review Remark (पडताळणी शेरा):</label>
+                <input type="text" value="${ap.reviewRemark}" onchange="updateActionPlan('${item.id}', 'reviewRemark', this.value)" placeholder="ऑडिटर शेरा..." class="w-full bg-white border border-rose-300 rounded p-1.5 font-medium">
+              </div>
+            </div>
+          </div>
+        ` : '';
 
         card.innerHTML = `
           <div class="flex items-start justify-between space-x-2">
-            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
+            <span class="w-6 h-6 rounded-full ${item.critical ? 'bg-rose-600 text-white' : 'bg-blue-100 text-blue-800'} flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
               ${index + 1}
             </span>
-            <div class="flex-1 text-xs sm:text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed">
-              ${item.text}
+            <div class="flex-1 space-y-1">
+              <div>${critBadge}</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed">
+                ${item.text}
+              </div>
             </div>
           </div>
 
@@ -940,34 +1147,29 @@
             </span>
           </div>
 
-          <!-- Score Buttons -->
-          <div class="grid grid-cols-4 gap-1.5 text-xs font-bold pt-1">
-            <button onclick="setScore('${item.id}', 2)" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'bg-slate-50 text-emerald-800 border-slate-200 hover:bg-emerald-50'}">
+          <div class="grid grid-cols-3 gap-2 text-xs font-bold pt-1">
+            <button onclick="setScore('${item.id}', 1)" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 1 ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'bg-slate-50 text-emerald-800 border-slate-200 hover:bg-emerald-50'}">
               <i class="ph-bold ph-check"></i>
-              <span>२ (पूर्ण)</span>
-            </button>
-            <button onclick="setScore('${item.id}', 1)" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 1 ? 'bg-amber-500 text-white border-amber-500 shadow' : 'bg-slate-50 text-amber-800 border-slate-200 hover:bg-amber-50'}">
-              <i class="ph-bold ph-minus"></i>
-              <span>१ (अंशतः)</span>
+              <span>१ (पूर्ण - OK)</span>
             </button>
             <button onclick="setScore('${item.id}', 0)" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 0 ? 'bg-rose-600 text-white border-rose-600 shadow' : 'bg-slate-50 text-rose-800 border-slate-200 hover:bg-rose-50'}">
               <i class="ph-bold ph-x"></i>
-              <span>० (नाही)</span>
+              <span>० (नाही - NC)</span>
             </button>
             <button onclick="setScore('${item.id}', 'NA')" class="touch-target py-2 rounded-lg border flex items-center justify-center space-x-1 transition ${currentScore === 'NA' ? 'bg-slate-700 text-white border-slate-700 shadow' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
-              <span>NA</span>
+              <span>NA (लागू नाही)</span>
             </button>
           </div>
 
-          <!-- Remark and Camera Input -->
-          <div class="flex items-center space-x-2 pt-1 text-xs">
-            <input type="text" placeholder="काही शेरा / सुधारात्मक कृती (NC)..." value="${currentRemark}" onchange="setRemark('${item.id}', this.value)" class="flex-1 bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
-            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
+          <div class="flex justify-end pt-1 text-xs">
+            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg flex items-center space-x-1 font-semibold">
               <i class="ph-bold ph-camera"></i>
-              <span>${currentPhoto ? 'फोटो OK' : 'फोटो'}</span>
+              <span>${currentPhoto ? 'फोटो जोडला OK' : 'पुरावा फोटो जोडा'}</span>
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
             </label>
           </div>
+
+          ${actionPlanHtml}
         `;
 
         container.appendChild(card);
@@ -978,11 +1180,26 @@
 
     window.setScore = function(id, val) {
       appState.scores[id] = val;
+      if (val === 0 && !appState.actionPlans[id]) {
+        const item = (CHECKLIST_DATABASE[appState.currentRole] || []).find(i => i.id === id);
+        appState.actionPlans[id] = {
+          pointText: item ? item.text : '',
+          isCritical: item ? item.critical : false,
+          plannedAction: '',
+          responsibility: appState.meta.auditee || '',
+          targetDate: appState.meta.date || '',
+          reviewRemark: '',
+          status: 'OPEN'
+        };
+      }
       renderChecklistCards();
     };
 
-    window.setRemark = function(id, val) {
-      appState.remarks[id] = val;
+    window.updateActionPlan = function(id, field, val) {
+      if (!appState.actionPlans[id]) {
+        appState.actionPlans[id] = { status: 'OPEN' };
+      }
+      appState.actionPlans[id][field] = val;
     };
 
     window.attachPhoto = function(id, input) {
@@ -997,43 +1214,157 @@
       }
     };
 
-    // --- 7. SCORING ENGINE ---
+    // --- 9. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
     function calculateScore() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       let earned = 0;
       let applicableCount = 0;
-      let count2 = 0, count1 = 0, count0 = 0;
+      let count1 = 0, count0 = 0, criticalFails = 0;
 
       items.forEach(it => {
         const sc = appState.scores[it.id];
-        if (sc === 2) { earned += 2; applicableCount++; count2++; }
-        else if (sc === 1) { earned += 1; applicableCount++; count1++; }
-        else if (sc === 0) { applicableCount++; count0++; }
+        if (sc === 1) {
+          earned += 1;
+          applicableCount++;
+          count1++;
+        } else if (sc === 0) {
+          applicableCount++;
+          count0++;
+          if (it.critical) {
+            criticalFails++;
+          }
+        }
       });
 
-      const maxPossible = applicableCount * 2;
-      const pct = maxPossible > 0 ? ((earned / maxPossible) * 100).toFixed(1) : 0;
+      const basePct = applicableCount > 0 ? (earned / applicableCount) * 100 : 0;
+      const deductionPct = criticalFails * 5;
+      const finalPct = Math.max(0, basePct - deductionPct).toFixed(1);
 
-      return { earned, maxPossible, pct, count2, count1, count0 };
+      return { earned, applicableCount, basePct, deductionPct, finalPct, count1, count0, criticalFails };
     }
 
     function calculateAndRenderScore() {
-      const { earned, maxPossible, pct, count2, count1, count0 } = calculateScore();
+      const { earned, applicableCount, deductionPct, finalPct, count1, count0, criticalFails } = calculateScore();
       
       const pctEl = document.getElementById('current-score-pct');
       const fracEl = document.getElementById('current-score-fraction');
-      const b2 = document.getElementById('badge-count-2');
+      const dedBadge = document.getElementById('critical-deduction-badge');
       const b1 = document.getElementById('badge-count-1');
       const b0 = document.getElementById('badge-count-0');
+      const bCrit = document.getElementById('badge-count-crit');
 
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (fracEl) fracEl.textContent = `(${earned} / ${maxPossible} गुण)`;
-      if (b2) b2.textContent = `२: ${count2}`;
-      if (b1) b1.textContent = `१: ${count1}`;
-      if (b0) b0.textContent = `०: ${count0}`;
+      if (pctEl) pctEl.textContent = `${finalPct}%`;
+      if (fracEl) fracEl.textContent = `(${earned} / ${applicableCount} गुण)`;
+      
+      if (dedBadge) {
+        if (deductionPct > 0) {
+          dedBadge.textContent = `-${deductionPct}% क्रिटिकल कपात`;
+          dedBadge.classList.remove('hidden');
+        } else {
+          dedBadge.classList.add('hidden');
+        }
+      }
+
+      if (b1) b1.textContent = `१ (OK): ${count1}`;
+      if (b0) b0.textContent = `० (NC): ${count0}`;
+      if (bCrit) bCrit.textContent = `क्रिटिकल फेल: ${criticalFails}`;
     }
 
-    // --- 8. ACTION BUTTONS & DYNAMIC FILTERS BINDING ---
+    // --- 10. ADMIN PASSWORD RESET (OWNER ONLY) ---
+    window.openResetPasswordModal = function() {
+      document.getElementById('admin-master-key-input').value = '';
+      document.getElementById('new-edit-password-input').value = '';
+      document.getElementById('modal-reset-password').classList.remove('hidden');
+    };
+
+    window.saveNewEditPassword = async function() {
+      const masterKey = document.getElementById('admin-master-key-input').value.trim();
+      const newPass = document.getElementById('new-edit-password-input').value.trim();
+
+      if (masterKey !== OWNER_MASTER_KEY) {
+        alert("अवैध मास्टर सिक्युरिटी की! फक्त सिस्टीम मालक (Sachin Pachore) पासवर्ड रीसेट करू शकतात.");
+        return;
+      }
+      if (newPass.length < 4) {
+        alert("कृपया किमान ४ अक्षरी नवीन पासवर्ड प्रविष्ट करा.");
+        return;
+      }
+
+      currentApprovalPasscode = newPass;
+      localStorage.setItem('jd_edit_passcode', newPass);
+
+      if (isFirebaseOnline && db) {
+        try {
+          await db.collection('app_settings').doc('security').set({ editPasscode: newPass }, { merge: true });
+        } catch(e) {}
+      }
+
+      document.getElementById('modal-reset-password').classList.add('hidden');
+      showToast(`नवीन एडिट पासवर्ड '${newPass}' यशस्वी सेट झाला!`);
+    };
+
+    // --- 11. EDIT AUDIT AFTER APPROVAL ---
+    window.requestEditAudit = function(id) {
+      const pass = prompt("व्यवस्थापक मंजुरी आवश्यक!\nकृपया संपादन (Edit) करण्यासाठी Approval Password प्रविष्ट करा:");
+      if (!pass) return;
+
+      if (pass.trim() !== currentApprovalPasscode) {
+        alert("अवैध पासवर्ड! अहवाल संपादन करण्याची परवानगी नाकारली गेली.");
+        return;
+      }
+
+      const all = getAllNormalizedRecords();
+      const target = all.find(r => (r.id === id || r.ref === id));
+
+      if (!target) {
+        alert("अहवाल सापडला नाही.");
+        return;
+      }
+
+      appState.editingRecordId = target.id || target.ref;
+      appState.meta.ref = target.ref || 'JD-REVISED';
+      appState.meta.plant = target.plant || 'Building No ०२ (VW / TML / JLR ) शॉप';
+      appState.meta.line = target.line || 'HT 382';
+      appState.meta.shift = target.shift || 'Shift I';
+      appState.meta.auditee = target.auditee || '';
+      appState.meta.auditor = target.auditor || '';
+      appState.meta.date = target.date || new Date().toISOString().split('T')[0];
+      appState.currentRole = target.role || 'Operator';
+      appState.scores = { ...target.scores };
+      appState.actionPlans = JSON.parse(JSON.stringify(target.actionPlans || {}));
+
+      document.getElementById('meta-plant').value = appState.meta.plant;
+      document.getElementById('meta-line').value = appState.meta.line;
+      document.getElementById('meta-shift').value = appState.meta.shift;
+      document.getElementById('meta-auditee').value = appState.meta.auditee;
+      document.getElementById('meta-auditor').value = appState.meta.auditor;
+      document.getElementById('meta-date').value = appState.meta.date;
+
+      const buttons = document.querySelectorAll('.role-btn');
+      buttons.forEach(b => {
+        b.classList.remove('bg-blue-700', 'text-white', 'border-blue-700', 'shadow-sm');
+        b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        if (b.dataset.role === appState.currentRole) {
+          b.classList.add('bg-blue-700', 'text-white', 'border-blue-700', 'shadow-sm');
+          b.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        }
+      });
+
+      document.getElementById('nav-tab-daily').click();
+      document.getElementById('edit-mode-alert').classList.remove('hidden');
+      document.getElementById('save-btn-text').textContent = 'दुरुस्ती अपडेट सेव्ह करा';
+
+      updateMetaBadges();
+      renderChecklistCards();
+      showToast('अहवाल संपादनासाठी उघडला आहे!');
+    };
+
+    window.cancelEditMode = function() {
+      resetCurrentAuditForm();
+      showToast('संपादन रद्द केले.');
+    };
+
+    // --- 12. ACTION BUTTONS & DYNAMIC FILTERS ---
     function bindActionButtons() {
       const btnNewHeader = document.getElementById('btn-header-new-audit');
       const btnReset = document.getElementById('btn-reset-current');
@@ -1088,9 +1419,7 @@
           modalSettings.classList.remove('hidden');
         });
       }
-      if (btnCloseSettings && modalSettings) {
-        btnCloseSettings.addEventListener('click', () => modalSettings.classList.add('hidden'));
-      }
+      if (btnCloseSettings && modalSettings) btnCloseSettings.addEventListener('click', () => modalSettings.classList.add('hidden'));
       if (btnSaveSettings && modalSettings) {
         btnSaveSettings.addEventListener('click', () => {
           appState.plantEmails['Building No ०२ (VW / TML / JLR ) शॉप'] = document.getElementById('setting-b2').value.trim();
@@ -1104,39 +1433,22 @@
           appState.plantEmails['Pragati Shop'] = document.getElementById('setting-pragati').value.trim();
           appState.plantEmails['Tanaga Shop'] = document.getElementById('setting-tanaga').value.trim();
           appState.plantEmails['Other'] = document.getElementById('setting-other').value.trim();
-
           localStorage.setItem('jd_plant_emails_v2', JSON.stringify(appState.plantEmails));
           modalSettings.classList.add('hidden');
           showToast('ईमेल सेटिंग्ज सेव्ह झाल्या!');
         });
       }
 
-      // Dynamic Filter Event Listeners
-      const filterPlant = document.getElementById('filter-plant');
-      if (filterPlant) {
-        filterPlant.addEventListener('change', () => {
-          updateLineFilterOptions();
+      ['filter-plant', 'filter-line', 'filter-role', 'filter-month'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => {
+          if (id === 'filter-plant') updateLineFilterOptions();
           refreshAnalyticsAndMatrix();
         });
-      }
-
-      const filterLine = document.getElementById('filter-line');
-      if (filterLine) {
-        filterLine.addEventListener('change', () => refreshAnalyticsAndMatrix());
-      }
-
-      const filterRole = document.getElementById('filter-role');
-      if (filterRole) {
-        filterRole.addEventListener('change', () => refreshAnalyticsAndMatrix());
-      }
-
-      const filterMonth = document.getElementById('filter-month');
-      if (filterMonth) {
-        filterMonth.addEventListener('change', () => refreshAnalyticsAndMatrix());
-      }
+      });
 
       const btnExcel = document.getElementById('btn-download-excel');
-      if (btnExcel) btnExcel.addEventListener('click', exportToExcelTwoSheets);
+      if (btnExcel) btnExcel.addEventListener('click', exportToExcelWithTrend);
 
       const btnPdf = document.getElementById('btn-export-pdf');
       if (btnPdf) btnPdf.addEventListener('click', () => window.print());
@@ -1148,8 +1460,7 @@
       if (!lineSelect) return;
 
       const chosenPlant = plantSelect ? plantSelect.value : 'All';
-      const local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
-      let all = [...appState.cloudAudits, ...local];
+      let all = getAllNormalizedRecords();
 
       if (chosenPlant !== 'All') {
         all = all.filter(r => r.plant === chosenPlant);
@@ -1175,7 +1486,7 @@
       const randRef = 'JD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(10 + Math.random() * 90);
       appState.meta.ref = randRef;
       appState.scores = {};
-      appState.remarks = {};
+      appState.actionPlans = {};
       appState.photos = {};
       appState.editingRecordId = null;
       if (padAuditor) padAuditor.clear();
@@ -1184,93 +1495,33 @@
       document.getElementById('save-btn-text').textContent = 'क्लाउडवर सेव्ह करा';
       updateMetaBadges();
       renderChecklistCards();
-      showToast('नवीन ऑडिट शीट तयार आहे!');
+      checkPreviousLineOpenActions();
     }
 
-    window.cancelEditMode = function() {
-      resetCurrentAuditForm();
-      showToast('संपादन रद्द केले.');
-    };
-
-    // --- 9. EDIT AUDIT AFTER APPROVAL ---
-    window.requestEditAudit = function(id) {
-      const pass = prompt("व्यवस्थापक मंजुरी आवश्यक!\nकृपया संपादन (Edit) करण्यासाठी Master Passcode प्रविष्ट करा:");
-      if (!pass) return;
-
-      if (pass.trim() !== MANAGER_APPROVAL_PIN) {
-        alert("अवैध पासवर्ड! अहवाल संपादन करण्याची परवानगी नाकारली गेली.");
-        return;
-      }
-
-      // Locate record
-      const local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
-      let all = [...appState.cloudAudits, ...local];
-      const target = all.find(r => (r.id === id || r.ref === id));
-
-      if (!target) {
-        alert("अहवाल सापडला नाही.");
-        return;
-      }
-
-      // Populate into appState
-      appState.editingRecordId = target.id || target.ref;
-      appState.meta.ref = target.ref || 'JD-REVISED';
-      appState.meta.plant = target.plant || 'Building No ०२ (VW / TML / JLR ) शॉप';
-      appState.meta.line = target.line || 'HT 382';
-      appState.meta.shift = target.shift || 'Shift I';
-      appState.meta.auditee = target.auditee || '';
-      appState.meta.auditor = target.auditor || '';
-      appState.meta.date = target.date || new Date().toISOString().split('T')[0];
-      appState.currentRole = target.role || 'Operator';
-      appState.scores = target.scores || {};
-      appState.remarks = target.remarks || {};
-
-      // Update Form DOM
-      document.getElementById('meta-plant').value = appState.meta.plant;
-      document.getElementById('meta-line').value = appState.meta.line;
-      document.getElementById('meta-shift').value = appState.meta.shift;
-      document.getElementById('meta-auditee').value = appState.meta.auditee;
-      document.getElementById('meta-auditor').value = appState.meta.auditor;
-      document.getElementById('meta-date').value = appState.meta.date;
-
-      // Update Role Tab
-      const buttons = document.querySelectorAll('.role-btn');
-      buttons.forEach(b => {
-        b.classList.remove('bg-blue-700', 'text-white', 'border-blue-700', 'shadow-sm');
-        b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
-        if (b.dataset.role === appState.currentRole) {
-          b.classList.add('bg-blue-700', 'text-white', 'border-blue-700', 'shadow-sm');
-          b.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
-        }
-      });
-
-      // Switch to Daily Tab
-      document.getElementById('nav-tab-daily').click();
-      document.getElementById('edit-mode-alert').classList.remove('hidden');
-      document.getElementById('save-btn-text').textContent = 'दुरुस्ती अपडेट सेव्ह करा';
-
-      updateMetaBadges();
-      renderChecklistCards();
-      showToast('अहवाल संपादनासाठी उघडला आहे!');
-    };
-
-    // --- 10. CLOUD SYNC & DELETE LOGIC ---
+    // --- 13. SAVE & DELETE CLOUD SYNC ---
     async function saveAuditToCloud() {
-      const { earned, maxPossible, pct } = calculateScore();
-      if (maxPossible === 0) {
-        alert('कृपया किमान काही चेकपॉईंट्स तपासा आणि गुण द्या.');
+      const { earned, applicableCount, deductionPct, finalPct, criticalFails } = calculateScore();
+      if (applicableCount === 0) {
+        alert('कृपया किमान काही चेकपॉईंट्स तपासा आणि गुण (1 किंवा 0) द्या.');
         return;
       }
 
-      let ncRemarksList = [];
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
+      let cleanActionPlans = {};
       items.forEach(it => {
-        const sc = appState.scores[it.id];
-        if ((sc === 0 || sc === 1) && appState.remarks[it.id]) {
-          ncRemarksList.push(appState.remarks[it.id]);
+        if (appState.scores[it.id] === 0) {
+          const existing = appState.actionPlans[it.id] || {};
+          cleanActionPlans[it.id] = {
+            pointText: it.text,
+            isCritical: it.critical,
+            plannedAction: existing.plannedAction || 'Action plan pending',
+            responsibility: existing.responsibility || appState.meta.auditee || 'Supervisor',
+            targetDate: existing.targetDate || appState.meta.date,
+            reviewRemark: existing.reviewRemark || 'Open',
+            status: existing.status || 'OPEN'
+          };
         }
       });
-      const finalRemark = ncRemarksList.length > 0 ? ncRemarksList.join('; ') : 'All parameters checked OK';
 
       const auditRecord = {
         ref: appState.meta.ref,
@@ -1281,26 +1532,26 @@
         role: appState.currentRole,
         auditee: appState.meta.auditee || 'Worker',
         auditor: appState.meta.auditor || 'Auditor',
-        score: parseFloat(pct),
+        score: parseFloat(finalPct),
         earned: earned,
-        max: maxPossible,
+        max: applicableCount,
+        criticalFails: criticalFails,
+        deductionPct: deductionPct,
         scores: appState.scores,
-        remarks: appState.remarks,
-        remark: finalRemark,
+        actionPlans: cleanActionPlans,
+        scoringVersion: 'v2_binary',
         updatedAt: new Date().toISOString()
       };
 
       if (isFirebaseOnline && db) {
         try {
           if (appState.editingRecordId) {
-            // Update existing Firestore record
             await db.collection('daily_audits').doc(appState.editingRecordId).set(auditRecord, { merge: true });
-            showToast('क्लाउडवर अहवाल यशस्वी अपडेट झाला!');
+            showToast('अहवाल दुरुस्तीसह क्लाउडवर अपडेट झाला!');
           } else {
-            // New record
             auditRecord.timestamp = new Date().toISOString();
             await db.collection('daily_audits').add(auditRecord);
-            showToast('क्लाउडवर यशस्वी सेव्ह झाले!');
+            showToast('नवीन ऑडिट क्लाउडवर यशस्वी सेव्ह झाले!');
           }
         } catch (err) {
           console.error('Firebase save error:', err);
@@ -1332,15 +1583,15 @@
     }
 
     window.deleteAuditRecord = async function(id) {
-      if (!confirm("तुम्हाला खात्री आहे का? हा ऑडिट रिपोर्ट कायमस्वरूपी हटवायचा आहे?")) {
+      const pass = prompt("हा ऑडिट रिपोर्ट कायमस्वरूपी हटवण्यासाठी Approval Password टाका:");
+      if (pass !== currentApprovalPasscode) {
+        alert("अवैध पासवर्ड!");
         return;
       }
 
       try {
         if (isFirebaseOnline && db && id) {
-          try {
-            await db.collection('daily_audits').doc(id).delete();
-          } catch(e) {}
+          try { await db.collection('daily_audits').doc(id).delete(); } catch(e) {}
         }
 
         let local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
@@ -1349,18 +1600,24 @@
 
         appState.cloudAudits = appState.cloudAudits.filter(r => r.id !== id && r.ref !== id);
 
-        showToast("रिपोर्ट यशस्वी हटवला!");
+        showToast("रिपोर्ट हटवला!");
         updateLineFilterOptions();
         refreshAnalyticsAndMatrix();
       } catch (err) {
-        console.error("Delete error:", err);
         showToast("हटवताना अडचण आली.");
       }
     };
 
     function listenToFirebaseCloud() {
       if (isFirebaseOnline && db) {
-        db.collection('daily_audits').orderBy('timestamp', 'desc').limit(250)
+        db.collection('app_settings').doc('security').get().then(doc => {
+          if (doc.exists && doc.data().editPasscode) {
+            currentApprovalPasscode = doc.data().editPasscode;
+            localStorage.setItem('jd_edit_passcode', currentApprovalPasscode);
+          }
+        }).catch(() => {});
+
+        db.collection('daily_audits').orderBy('timestamp', 'desc').limit(300)
           .onSnapshot(snapshot => {
             let list = [];
             snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
@@ -1368,6 +1625,7 @@
             const statusEl = document.getElementById('cloud-status-text');
             if (statusEl) statusEl.textContent = 'क्लाउड कनेक्टेड';
             updateLineFilterOptions();
+            checkPreviousLineOpenActions();
             refreshAnalyticsAndMatrix();
           }, err => {
             console.warn('Real-time listener notice:', err);
@@ -1375,23 +1633,31 @@
       }
     }
 
-    // --- 11. EMAIL AUTO-MAPPING & COMPOSER ---
+    // --- 14. EMAIL COMPOSER WITH STRUCTURED 5-COLUMN ACTION PLAN ---
     function populateEmailModal() {
       const plant = appState.meta.plant;
       const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
-      const { earned, maxPossible, pct } = calculateScore();
+      const { earned, applicableCount, deductionPct, finalPct, criticalFails } = calculateScore();
 
       document.getElementById('email-modal-plant').value = `${plant} (Line: ${appState.meta.line})`;
       document.getElementById('email-modal-to').value = targetEmail;
-      document.getElementById('email-modal-subject').value = `[Audit Report] ${plant} - ${appState.meta.line} (${appState.currentRole}) - ${pct}% Compliance`;
+      document.getElementById('email-modal-subject').value = `[Audit & Action Plan] ${plant} - ${appState.meta.line} (${appState.currentRole}) - ${finalPct}%`;
 
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
-      let issues = [];
+      let actionPlanBlocks = [];
+      let idx = 1;
+
       items.forEach(it => {
-        const sc = appState.scores[it.id];
-        if (sc === 0 || sc === 1) {
-          const rm = appState.remarks[it.id] ? ` | शेरा: ${appState.remarks[it.id]}` : '';
-          issues.push(`• [गुण: ${sc}] ${it.text.slice(0, 70)}...${rm}`);
+        if (appState.scores[it.id] === 0) {
+          const ap = appState.actionPlans[it.id] || {};
+          actionPlanBlocks.push(
+`${idx}. ओपन पॉईंट डिटेल्स (Open Point): ${it.critical ? '[CRITICAL - 5% कपात] ' : ''}${it.text.replace(/\n/g, ' ')}
+   • Planned Action: ${ap.plannedAction || 'त्वरित कार्यवाही करणे'}
+   • Responsibility: ${ap.responsibility || appState.meta.auditee || 'Line Supervisor'}
+   • Target Date: ${ap.targetDate || appState.meta.date}
+   • Review Remark: ${ap.reviewRemark || 'Open'}`
+          );
+          idx++;
         }
       });
 
@@ -1402,17 +1668,20 @@
 • प्लॅन्ट / शॉप: ${plant}
 • लाईन / मशिन: ${appState.meta.line}
 • शिफ्ट: ${appState.meta.shift}
-• तपासणीचे पद: ${appState.currentRole}
+• तपासणीचे पद (Post): ${appState.currentRole}
 • कर्मचारी / सुपरवायझर (Auditee): ${appState.meta.auditee || 'N/A'}
 • ऑडिटरचे नाव: ${appState.meta.auditor || 'N/A'}
 • दिनांक: ${appState.meta.date}
 
---- स्कोअर सारांश ---
-• मिळालेले गुण: ${earned} / ${maxPossible}
-• कंप्लायन्स टक्केवारी: ${pct}%
-• निष्कर्ष: ${pct >= 85 ? 'PASSED (समाधानकारक)' : 'ACTION REQUIRED (सुधारणा आवश्यक)'}
+--- स्कोअर सारांश (१/० व क्रिटिकल ५% कपात नियम) ---
+• मिळालेले गुण: ${earned} / ${applicableCount}
+• क्रिटिकल फेल पॉईंट्स: ${criticalFails} (कपात: -${deductionPct}%)
+• अंतिम कंप्लायन्स स्कोअर: ${finalPct}%
+• निष्कर्ष: ${Number(finalPct) >= 85 ? 'PASSED (समाधानकारक)' : 'ACTION REQUIRED (सुधारणा आवश्यक)'}
 
-${issues.length > 0 ? `\n--- सुधारणा आवश्यक असलेले मुद्दे (NC List) ---\n` + issues.join('\n') : '\nसर्व चेकपॉईंट्स योग्यरित्या पाळले गेले आहेत.'}
+${actionPlanBlocks.length > 0 
+  ? `\n=========================================\nदोष निवारण कृती आराखडा (ACTION PLAN FOR SCORE 0)\n=========================================\n` + actionPlanBlocks.join('\n\n') 
+  : '\nसर्व चेकपॉईंट्स योग्यरित्या पाळले गेले आहेत (कोणताही ओपन पॉईंट नाही).'}
 
 धन्यवाद,
 ${appState.meta.auditor || 'Quality Assurance Team'}
@@ -1439,14 +1708,24 @@ JD AuditPro Mobile System`;
       }
     }
 
-    // --- 12. DYNAMIC MULTI-FILTERING DATA LOGIC ---
+    // --- 15. ANALYTICS, SCORE TREND GRAPH & TABLES ---
+    let chartTrend = null;
     let chartPlant = null;
     let chartLine = null;
     let chartRole = null;
 
-    function getFilteredRecords() {
+    function getAllNormalizedRecords() {
       const local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
-      let all = [...appState.cloudAudits, ...local];
+      const map = new Map();
+      [...local, ...appState.cloudAudits].forEach(item => {
+        const key = item.id || item.ref;
+        map.set(key, normalizeAndRecalculateAudit(item));
+      });
+      return Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function getFilteredRecords() {
+      let all = getAllNormalizedRecords();
       
       const filterPlant = document.getElementById('filter-plant');
       const filterLine = document.getElementById('filter-line');
@@ -1456,15 +1735,12 @@ JD AuditPro Mobile System`;
       if (filterMonth && filterMonth.value) {
         all = all.filter(r => (r.date || '').startsWith(filterMonth.value));
       }
-
       if (filterPlant && filterPlant.value !== 'All') {
         all = all.filter(r => r.plant === filterPlant.value);
       }
-
       if (filterLine && filterLine.value !== 'All') {
         all = all.filter(r => r.line === filterLine.value);
       }
-
       if (filterRole && filterRole.value !== 'All') {
         all = all.filter(r => r.role === filterRole.value);
       }
@@ -1479,13 +1755,11 @@ JD AuditPro Mobile System`;
 
       renderRoleSummaryTable(records);
       renderPersonSummaryTable(records);
-      renderSummaryMatrix(records);
       renderHistoryTable(records);
       renderCapaTracker(records);
       renderCharts(records);
     }
 
-    // 1. Role-Wise Summary Table (Dynamic)
     function renderRoleSummaryTable(records) {
       const tbody = document.getElementById('role-summary-tbody');
       if (!tbody) return;
@@ -1493,8 +1767,8 @@ JD AuditPro Mobile System`;
       const roles = [
         { key: 'Operator', label: 'ऑपरेटर (Operator)', icon: 'ph-user' },
         { key: 'Inspector', label: 'इन्स्पेक्टर (Quality Inspector)', icon: 'ph-magnifying-glass' },
-        { key: 'SupProduction', label: 'सुपरवायझर - प्रोडक्शन (Production Supervisor)', icon: 'ph-gear' },
-        { key: 'SupQuality', label: 'सुपरवायझर - क्वालिटी (Quality Supervisor)', icon: 'ph-check-circle' }
+        { key: 'SupProduction', label: 'सुपरवायझर - प्रोडक्शन (Production Sup.)', icon: 'ph-gear' },
+        { key: 'SupQuality', label: 'सुपरवायझर - क्वालिटी (Quality Sup.)', icon: 'ph-check-circle' }
       ];
 
       const currentRoleFilter = document.getElementById('filter-role') ? document.getElementById('filter-role').value : 'All';
@@ -1505,13 +1779,11 @@ JD AuditPro Mobile System`;
       visibleRoles.forEach(roleObj => {
         const matching = records.filter(r => r.role === roleObj.key);
         const count = matching.length;
-        const totalEarned = matching.reduce((sum, r) => sum + (Number(r.earned) || 0), 0);
-        const totalMax = matching.reduce((sum, r) => sum + (Number(r.max) || 0), 0);
+        const totalCritFails = matching.reduce((sum, r) => sum + (Number(r.criticalFails) || 0), 0);
         
         let avgPct = 0;
         if (matching.length > 0) {
-          const sumPct = matching.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
-          avgPct = (sumPct / matching.length).toFixed(1);
+          avgPct = (matching.reduce((sum, r) => sum + (Number(r.score) || 0), 0) / matching.length).toFixed(1);
         }
 
         const isPassed = count > 0 && Number(avgPct) >= 85;
@@ -1524,15 +1796,15 @@ JD AuditPro Mobile System`;
             <span>${roleObj.label}</span>
           </td>
           <td class="p-3 text-center font-bold text-slate-700">${count}</td>
-          <td class="p-3 text-center text-slate-600">${count > 0 ? totalEarned + ' / ' + totalMax : '-'}</td>
+          <td class="p-3 text-center font-bold text-rose-700">${count > 0 ? totalCritFails + ' (-' + (totalCritFails*5) + '%)' : '-'}</td>
           <td class="p-3 text-center font-black ${count > 0 ? (isPassed ? 'text-emerald-700 text-sm' : 'text-rose-600 text-sm') : 'text-slate-400'}">
             ${count > 0 ? avgPct + '%' : '-'}
           </td>
           <td class="p-3 text-center">
             ${count > 0 
               ? (isPassed 
-                  ? '<span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">PASSED (समाधानकारक)</span>' 
-                  : '<span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">ACTION REQUIRED (सुधारणा आवश्यक)</span>') 
+                  ? '<span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">PASSED</span>' 
+                  : '<span class="px-2.5 py-1 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">ACTION REQUIRED</span>') 
               : '<span class="text-slate-400 text-xs">ऑडिट नाही</span>'}
           </td>
         `;
@@ -1540,13 +1812,12 @@ JD AuditPro Mobile System`;
       });
     }
 
-    // 2. Supervisor & Person-wise Breakdown Table (Dynamic)
     function renderPersonSummaryTable(records) {
       const tbody = document.getElementById('person-summary-tbody');
       if (!tbody) return;
 
       if (records.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्सनुसार कोणतीही ऑडिट नोंद उपलब्ध नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्सनुसार कोणतीही नोंद उपलब्ध नाही.</td></tr>`;
         return;
       }
 
@@ -1571,7 +1842,7 @@ JD AuditPro Mobile System`;
         tr.innerHTML = `
           <td class="p-2.5 font-bold text-slate-800">${p.name}</td>
           <td class="p-2.5 text-slate-600">${p.role}</td>
-          <td class="p-2.5 text-slate-600 truncate max-w-[150px]">${p.plant}</td>
+          <td class="p-2.5 text-slate-600 truncate max-w-[140px]">${p.plant}</td>
           <td class="p-2.5 font-semibold text-blue-700">${p.line}</td>
           <td class="p-2.5 text-center font-bold">${count}</td>
           <td class="p-2.5 text-center font-black ${isPassed ? 'text-emerald-700' : 'text-rose-600'}">${avg}%</td>
@@ -1585,69 +1856,17 @@ JD AuditPro Mobile System`;
       });
     }
 
-    // 3. Plant & Line Matrix Summary Table (Dynamic)
-    function renderSummaryMatrix(records) {
-      const tbody = document.getElementById('summary-matrix-tbody');
-      if (!tbody) return;
-
-      if (records.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्सनुसार मॅट्रिक्स उपलब्ध नाही.</td></tr>`;
-        return;
-      }
-
-      const map = {};
-      records.forEach(r => {
-        const key = `${r.plant || 'Building No ०२'}__${r.line || 'Line 1'}`;
-        if (!map[key]) {
-          map[key] = { plant: r.plant || 'Building No ०२', line: r.line || 'Line 1', Operator: [], Inspector: [], SupProduction: [], SupQuality: [] };
-        }
-        if (map[key][r.role]) {
-          map[key][r.role].push(r.score);
-        }
-      });
-
-      const avg = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : '-';
-
-      tbody.innerHTML = '';
-      Object.values(map).forEach(row => {
-        const opAvg = avg(row.Operator);
-        const inAvg = avg(row.Inspector);
-        const spAvg = avg(row.SupProduction);
-        const sqAvg = avg(row.SupQuality);
-
-        const valid = [opAvg, inAvg, spAvg, sqAvg].filter(v => v !== '-').map(Number);
-        const overall = valid.length ? (valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1) : '-';
-
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-slate-50 border-b";
-        tr.innerHTML = `
-          <td class="p-2.5 font-bold text-slate-800">${row.plant}</td>
-          <td class="p-2.5 font-bold text-blue-700">${row.line}</td>
-          <td class="p-2.5 text-center">${opAvg !== '-' ? opAvg + '%' : '-'}</td>
-          <td class="p-2.5 text-center">${inAvg !== '-' ? inAvg + '%' : '-'}</td>
-          <td class="p-2.5 text-center">${spAvg !== '-' ? spAvg + '%' : '-'}</td>
-          <td class="p-2.5 text-center">${sqAvg !== '-' ? sqAvg + '%' : '-'}</td>
-          <td class="p-2.5 text-center font-bold text-slate-900">${overall !== '-' ? overall + '%' : '-'}</td>
-          <td class="p-2.5 text-center">
-            ${overall !== '-' ? (Number(overall) >= 85 ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Pass</span>' : '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">Action</span>') : '-'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // 4. Detailed History Table (Dynamic with EDIT button)
     function renderHistoryTable(records) {
       const tbody = document.getElementById('history-logs-tbody');
       if (!tbody) return;
 
       if (records.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="p-4 text-center text-slate-400">कोणतीही ऑडिट नोंद सापडली नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-slate-400">कोणतीही ऑडिट नोंद सापडली नाही.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = '';
-      records.slice(0, 35).forEach(r => {
+      records.slice(0, 40).forEach(r => {
         const recordId = r.id || r.ref;
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
@@ -1657,18 +1876,15 @@ JD AuditPro Mobile System`;
           <td class="p-2.5 font-bold text-blue-800">${r.line || '-'}</td>
           <td class="p-2.5 font-semibold text-slate-800">${r.role || '-'}</td>
           <td class="p-2.5">${r.auditee || '-'}</td>
-          <td class="p-2.5 text-slate-500">${r.auditor || '-'}</td>
-          <td class="p-2.5 text-center">${r.earned || 0}/${r.max || 0}</td>
-          <td class="p-2.5 text-center font-bold ${r.score >= 85 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}%</td>
-          <td class="p-2.5 text-slate-500 max-w-[120px] truncate" title="${r.remark || ''}">${r.remark || '-'}</td>
+          <td class="p-2.5 text-center font-bold">${r.earned || 0}/${r.max || 0}</td>
+          <td class="p-2.5 text-center font-bold text-rose-600">${r.criticalFails || 0} (-${r.deductionPct || 0}%)</td>
+          <td class="p-2.5 text-center font-black ${r.score >= 85 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}%</td>
           <td class="p-2.5 text-center flex items-center justify-center space-x-1">
-            <button onclick="requestEditAudit('${recordId}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded text-xs font-bold transition flex items-center space-x-0.5" title="मंजुरीने एडिट करा">
-              <i class="ph-bold ph-pencil-simple"></i>
-              <span>एडिट</span>
+            <button onclick="requestEditAudit('${recordId}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded text-xs font-bold transition flex items-center space-x-0.5">
+              <i class="ph-bold ph-pencil-simple"></i><span>एडिट</span>
             </button>
-            <button onclick="deleteAuditRecord('${recordId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-xs font-bold transition flex items-center space-x-0.5">
+            <button onclick="deleteAuditRecord('${recordId}')" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded text-xs font-bold transition">
               <i class="ph-bold ph-trash"></i>
-              <span>हटवा</span>
             </button>
           </td>
         `;
@@ -1676,62 +1892,126 @@ JD AuditPro Mobile System`;
       });
     }
 
-    // 5. NC & CAPA Action Tracker (Dynamic)
     function renderCapaTracker(records) {
       const tbody = document.getElementById('capa-tracker-tbody');
       if (!tbody) return;
 
-      const ncRecords = records.filter(r => Number(r.score) < 85 || (r.remark && r.remark !== 'All parameters checked OK' && r.remark !== '-'));
+      let rows = [];
+      records.forEach(r => {
+        const plans = r.actionPlans || {};
+        Object.values(plans).forEach(ap => {
+          rows.push({ plantLine: `${r.plant} (${r.line})`, ...ap });
+        });
+      });
 
-      if (ncRecords.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्समध्ये कोणतीही प्रलंबित त्रुटी (NC) नाही.</td></tr>`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्समध्ये कोणताही ओपन Action Plan नाही.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = '';
-      ncRecords.forEach(r => {
+      rows.forEach(ap => {
+        const st = (ap.status || 'OPEN').toUpperCase();
+        const badgeClass = st === 'CLOSED' ? 'bg-emerald-100 text-emerald-800' : (st === 'IN PROGRESS' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50 border-b";
         tr.innerHTML = `
-          <td class="p-2.5 font-mono text-slate-600 font-bold">${r.ref || r.id || '-'}</td>
-          <td class="p-2.5 font-semibold text-slate-800">${r.plant} (${r.line})</td>
-          <td class="p-2.5 text-slate-600">${r.role}</td>
-          <td class="p-2.5 font-bold text-slate-700">${r.auditee || 'Supervisor'}</td>
-          <td class="p-2.5 text-rose-700 font-medium">${r.remark || 'Parameter out of tolerance'}</td>
-          <td class="p-2.5 text-center font-black text-rose-600">${r.score}%</td>
-          <td class="p-2.5 text-center">
-            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">CAPA OPEN</span>
-          </td>
+          <td class="p-2.5 font-bold text-slate-800">${ap.plantLine}</td>
+          <td class="p-2.5 text-slate-700 max-w-[200px]">${ap.isCritical ? '<b class="text-rose-700">[CRIT]</b> ' : ''}${(ap.pointText || '').slice(0, 80)}...</td>
+          <td class="p-2.5 text-blue-900 font-medium">${ap.plannedAction || '-'}</td>
+          <td class="p-2.5 font-semibold">${ap.responsibility || '-'}</td>
+          <td class="p-2.5 whitespace-nowrap">${ap.targetDate || '-'}</td>
+          <td class="p-2.5 text-slate-600">${ap.reviewRemark || '-'}</td>
+          <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded ${badgeClass} text-[10px] font-bold">${st}</span></td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    // 6. Charts Rendering based strictly on Filtered Records
     function renderCharts(records) {
       if (typeof Chart === 'undefined') return;
 
-      // 1. Plant Chart Data
+      const dateGroups = {};
+      records.forEach(r => {
+        const d = r.date || 'Unknown';
+        if (!dateGroups[d]) dateGroups[d] = [];
+        dateGroups[d].push(Number(r.score) || 0);
+      });
+      const sortedDates = Object.keys(dateGroups).sort();
+      const trendData = sortedDates.map(d => (dateGroups[d].reduce((a,b)=>a+b,0)/dateGroups[d].length).toFixed(1));
+      const targetLine = sortedDates.map(() => 85);
+
+      const ctxTrend = document.getElementById('chart-trend');
+      if (ctxTrend) {
+        if (chartTrend) chartTrend.destroy();
+        chartTrend = new Chart(ctxTrend, {
+          type: 'line',
+          data: {
+            labels: sortedDates.length ? sortedDates : ['No Data'],
+            datasets: [
+              {
+                label: 'Audit Compliance Score %',
+                data: trendData.length ? trendData : [0],
+                borderColor: '#1d4ed8',
+                backgroundColor: 'rgba(29, 78, 216, 0.12)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.3,
+                pointRadius: 4
+              },
+              {
+                label: 'Target (85%)',
+                data: targetLine.length ? targetLine : [85],
+                borderColor: '#dc2626',
+                borderDash: [5, 5],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false
+              }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+        });
+      }
+
       const plantScores = {};
       records.forEach(r => {
         const p = r.plant || 'Other';
         if (!plantScores[p]) plantScores[p] = [];
         plantScores[p].push(Number(r.score) || 0);
       });
-      const plantLabels = Object.keys(plantScores).length ? Object.keys(plantScores) : ['No Plant Data'];
+      const plantLabels = Object.keys(plantScores).length ? Object.keys(plantScores) : ['No Data'];
       const plantData = plantLabels.map(p => plantScores[p] ? (plantScores[p].reduce((a,b)=>a+b,0)/plantScores[p].length).toFixed(1) : 0);
 
-      // 2. Line Chart Data
+      const ctxPlant = document.getElementById('chart-plant');
+      if (ctxPlant) {
+        if (chartPlant) chartPlant.destroy();
+        chartPlant = new Chart(ctxPlant, {
+          type: 'bar',
+          data: { labels: plantLabels.map(l => l.length > 14 ? l.slice(0, 14) + '..' : l), datasets: [{ label: 'प्लॅन्ट %', data: plantData, backgroundColor: '#2563eb' }] },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+        });
+      }
+
       const lineScores = {};
       records.forEach(r => {
         const l = r.line || 'Line 1';
         if (!lineScores[l]) lineScores[l] = [];
         lineScores[l].push(Number(r.score) || 0);
       });
-      const lineLabels = Object.keys(lineScores).length ? Object.keys(lineScores).slice(0, 8) : ['No Line Data'];
+      const lineLabels = Object.keys(lineScores).length ? Object.keys(lineScores).slice(0, 8) : ['No Data'];
       const lineData = lineLabels.map(l => lineScores[l] ? (lineScores[l].reduce((a,b)=>a+b,0)/lineScores[l].length).toFixed(1) : 0);
 
-      // 3. Role Chart Data
+      const ctxLine = document.getElementById('chart-line');
+      if (ctxLine) {
+        if (chartLine) chartLine.destroy();
+        chartLine = new Chart(ctxLine, {
+          type: 'bar',
+          data: { labels: lineLabels, datasets: [{ label: 'मशिन %', data: lineData, backgroundColor: '#10b981' }] },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+        });
+      }
+
       const roleScores = { Operator: [], Inspector: [], SupProduction: [], SupQuality: [] };
       records.forEach(r => {
         if (roleScores[r.role]) roleScores[r.role].push(Number(r.score) || 0);
@@ -1744,42 +2024,19 @@ JD AuditPro Mobile System`;
         roleScores.SupQuality.length ? (roleScores.SupQuality.reduce((a,b)=>a+b,0)/roleScores.SupQuality.length).toFixed(1) : 0
       ];
 
-      // Render or Update Plant Chart
-      const ctxPlant = document.getElementById('chart-plant');
-      if (ctxPlant) {
-        if (chartPlant) chartPlant.destroy();
-        chartPlant = new Chart(ctxPlant, {
-          type: 'bar',
-          data: { labels: plantLabels.map(l => l.length > 14 ? l.slice(0, 14) + '..' : l), datasets: [{ label: 'प्लॅन्ट सरासरी %', data: plantData, backgroundColor: '#2563eb' }] },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
-        });
-      }
-
-      // Render or Update Line Chart
-      const ctxLine = document.getElementById('chart-line');
-      if (ctxLine) {
-        if (chartLine) chartLine.destroy();
-        chartLine = new Chart(ctxLine, {
-          type: 'bar',
-          data: { labels: lineLabels, datasets: [{ label: 'मशिन सरासरी %', data: lineData, backgroundColor: '#10b981' }] },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
-        });
-      }
-
-      // Render or Update Role Chart
       const ctxRole = document.getElementById('chart-role');
       if (ctxRole) {
         if (chartRole) chartRole.destroy();
         chartRole = new Chart(ctxRole, {
           type: 'bar',
-          data: { labels: roleLabels, datasets: [{ label: 'पद सरासरी %', data: roleData, backgroundColor: '#8b5cf6' }] },
+          data: { labels: roleLabels, datasets: [{ label: 'पोस्ट %', data: roleData, backgroundColor: '#8b5cf6' }] },
           options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
         });
       }
     }
 
-    // --- 13. HIGH-DETAIL FILTER-MATCHED EXCEL EXPORT WITH GRAPHS DATA ---
-    function exportToExcelTwoSheets() {
+    // --- 16. EXCEL EXPORT WITH SCORE TREND & ACTION PLAN TRACKER ---
+    function exportToExcelWithTrend() {
       if (typeof XLSX === 'undefined') {
         alert('SheetJS लायब्ररी लोड झालेली नाही.');
         return;
@@ -1796,14 +2053,13 @@ JD AuditPro Mobile System`;
       const chosenRole = document.getElementById('filter-role') ? document.getElementById('filter-role').value : 'All';
       const chosenMonth = document.getElementById('filter-month') ? document.getElementById('filter-month').value : 'All';
 
-      // Sheet 1: Detailed Executive, Role & Graph Datasets
       const sheet1Data = [
-        ['JD AUDITPRO - तपशीलवार कार्यकारी व सारांश अहवाल (EXECUTIVE SUMMARY & GRAPH DATA)'],
+        ['JD AUDITPRO - कार्यकारी व पोस्टनिहाय सारांश अहवाल (1/0 & 5% CRITICAL DEDUCTION SYSTEM)'],
         ['कंपनी: Mahabal Metals Pvt. Ltd.', 'दिनांक:', new Date().toLocaleString()],
-        ['निवडलेले फिल्टर्स:', `महिना: ${chosenMonth} | प्लॅन्ट: ${chosenPlant} | लाईन: ${chosenLine} | पद: ${chosenRole}`],
+        ['निवडलेले फिल्टर्स:', `महिना: ${chosenMonth} | प्लॅन्ट: ${chosenPlant} | लाईन: ${chosenLine} | पोस्ट: ${chosenRole}`],
         [],
-        ['१. पदानुसार कामगिरी सारांश (ROLE-WISE AUDIT PERFORMANCE)'],
-        ['तपासणीचे पद (Role)', 'एकूण ऑडिट संख्या', 'मिळालेले गुण', 'कमाल गुण', 'सरासरी कंप्लायन्स (%)', 'सद्यस्थिती (Status)']
+        ['१. पोस्टनिहाय कामगिरी सारांश (POST-WISE AUDIT PERFORMANCE)'],
+        ['तपासणीची पोस्ट (Post)', 'एकूण ऑडिट संख्या', 'क्रिटिकल फेल संख्या', 'एकूण कपात (%)', 'सरासरी अंतिम स्कोअर (%)', 'सद्यस्थिती (Status)']
       ];
 
       const roles = [
@@ -1813,116 +2069,91 @@ JD AuditPro Mobile System`;
         { key: 'SupQuality', label: 'क्वालिटी सुपरवायझर (Quality Supervisor)' }
       ];
 
-      const visibleRoles = chosenRole === 'All' ? roles : roles.filter(r => r.key === chosenRole);
-
-      visibleRoles.forEach(r => {
+      roles.forEach(r => {
         const matching = records.filter(rec => rec.role === r.key);
         const count = matching.length;
-        const earned = matching.reduce((sum, rec) => sum + (Number(rec.earned) || 0), 0);
-        const max = matching.reduce((sum, rec) => sum + (Number(rec.max) || 0), 0);
+        const critFails = matching.reduce((sum, rec) => sum + (Number(rec.criticalFails) || 0), 0);
         const avg = count > 0 ? (matching.reduce((sum, rec) => sum + (Number(rec.score) || 0), 0) / count).toFixed(1) : 0;
         const status = count > 0 ? (Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED') : 'NO AUDIT';
-        sheet1Data.push([r.label, count, earned, max, count > 0 ? avg + '%' : '-', status]);
+        sheet1Data.push([r.label, count, critFails, `-${critFails * 5}%`, count > 0 ? `${avg}%` : '-', status]);
       });
 
-      // 2. Supervisor / Auditee Breakdown
       sheet1Data.push([]);
-      sheet1Data.push(['२. सुपरवायझर व कर्मचारी नावानिशी कामगिरी (SUPERVISOR & AUDITEE PERFORMANCE)']);
-      sheet1Data.push(['सुपरवायझर / कर्मचारी नाव', 'तपासणीचे पद (Role)', 'प्लॅन्ट / शॉप', 'मशिन / लाईन', 'ऑडिट संख्या', 'सरासरी कंप्लायन्स (%)', 'सद्यस्थिती']);
+      sheet1Data.push(['२. सुपरवायझर व कर्मचारी नावानिशी कामगिरी (SUPERVISOR & AUDITEE BREAKDOWN)']);
+      sheet1Data.push(['सुपरवायझर / कर्मचारी नाव', 'पोस्ट (Post)', 'प्लॅन्ट / शॉप', 'मशिन / लाईन', 'ऑडिट संख्या', 'सरासरी स्कोअर (%)', 'सद्यस्थिती']);
 
       const personMap = {};
       records.forEach(r => {
         const name = r.auditee || 'अज्ञात';
         const key = `${name}__${r.role}`;
-        if (!personMap[key]) {
-          personMap[key] = { name: name, role: r.role, plant: r.plant, line: r.line, scores: [] };
-        }
+        if (!personMap[key]) personMap[key] = { name, role: r.role, plant: r.plant, line: r.line, scores: [] };
         personMap[key].scores.push(Number(r.score) || 0);
       });
 
       Object.values(personMap).forEach(p => {
         const count = p.scores.length;
         const avg = (p.scores.reduce((a, b) => a + b, 0) / count).toFixed(1);
-        const status = Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED';
-        sheet1Data.push([p.name, p.role, p.plant, p.line, count, avg + '%', status]);
+        sheet1Data.push([p.name, p.role, p.plant, p.line, count, `${avg}%`, Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED']);
       });
 
-      // 3. Plant & Line Matrix Summary
-      sheet1Data.push([]);
-      sheet1Data.push(['३. प्लांट व मशिननिहाय मॅट्रिक्स (PLANT & LINE MATRIX)']);
-      sheet1Data.push(['Plant / Shop', 'Line / Machine', 'Operator (%)', 'Inspector (%)', 'Sup. Prod. (%)', 'Sup. QA (%)', 'Overall Average (%)', 'Status']);
-
-      const lineMap = {};
-      records.forEach(r => {
-        const key = `${r.plant || 'Plant'}__${r.line || 'Line 1'}`;
-        if (!lineMap[key]) {
-          lineMap[key] = { plant: r.plant || 'Plant', line: r.line || 'Line 1', Operator: [], Inspector: [], SupProduction: [], SupQuality: [] };
-        }
-        if (lineMap[key][r.role]) lineMap[key][r.role].push(Number(r.score) || 0);
-      });
-
-      const avgFn = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1) : '-';
-
-      Object.values(lineMap).forEach(r => {
-        const op = avgFn(r.Operator);
-        const in_ = avgFn(r.Inspector);
-        const sp = avgFn(r.SupProduction);
-        const sq = avgFn(r.SupQuality);
-        const valid = [op, in_, sp, sq].filter(v => v !== '-').map(Number);
-        const overall = valid.length ? (valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1) : '-';
-        const st = overall !== '-' ? (Number(overall) >= 85 ? 'PASSED' : 'NEEDS ACTION') : '-';
-        sheet1Data.push([r.plant, r.line, op, in_, sp, sq, overall, st]);
-      });
-
-      // 4. Graph Datasets (Ready for Excel Chart Generation)
-      sheet1Data.push([]);
-      sheet1Data.push(['४. ग्राफ निर्मितीसाठी डेटासेट (GRAPH PLOTTING DATASETS)']);
-      sheet1Data.push(['Category / Entity (प्लॅन्ट / लाईन)', 'Average Compliance (%)', 'Target (%)']);
-
-      const plantScores = {};
-      records.forEach(r => {
-        const p = r.plant || 'Other';
-        if (!plantScores[p]) plantScores[p] = [];
-        plantScores[p].push(Number(r.score) || 0);
-      });
-      Object.keys(plantScores).forEach(p => {
-        const pAvg = (plantScores[p].reduce((a,b)=>a+b,0)/plantScores[p].length).toFixed(1);
-        sheet1Data.push([p, pAvg + '%', '85%']);
-      });
-
-      // Sheet 2: All Detailed Daily Logs with NC Details
-      const sheet2Data = [
-        ['Ref ID', 'दिनांक', 'प्लॅन्ट / शॉप', 'मशिन', 'शिफ्ट', 'पद (Role)', 'कर्मचारी / सुपरवायझर नाव', 'ऑडिटरचे नाव', 'मिळालेले गुण', 'कमाल गुण', 'टक्केवारी (%)', 'शेरा / सुधारात्मक कृती (NC)']
+      const sheet2Trend = [
+        ['JD AUDITPRO - SCORE TREND ANALYSIS (PLANT / LINE / POST-WISE)'],
+        ['दिनांक (Date)', 'प्लॅन्ट / शॉप (Plant)', 'मशिन / लाईन (Line)', 'पोस्ट (Post)', 'कर्मचारी नाव', 'मिळालेले गुण (1/0)', 'क्रिटिकल फेल', 'कपात (%)', 'अंतिम स्कोअर (%)', 'Target (%)']
       ];
 
-      records.forEach(r => {
-        sheet2Data.push([
-          r.ref || r.id || '',
+      const chronoRecords = [...records].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      chronoRecords.forEach(r => {
+        sheet2Trend.push([
           r.date || '',
           r.plant || '',
           r.line || '',
-          r.shift || '',
           r.role || '',
           r.auditee || '',
-          r.auditor || '',
-          r.earned || 0,
-          r.max || 0,
+          `${r.earned || 0}/${r.max || 0}`,
+          r.criticalFails || 0,
+          `-${r.deductionPct || 0}%`,
           r.score || 0,
-          r.remark || ''
+          85
         ]);
       });
 
-      // Generate Workbook
+      const sheet3Capa = [
+        ['JD AUDITPRO - OPEN POINTS & ACTION PLAN TRACKER'],
+        ['Audit Ref', 'दिनांक', 'प्लॅन्ट / शॉप', 'मशिन / लाईन', 'पोस्ट', 'ओपन पॉईंट डिटेल्स', 'Critical?', 'Planned Action', 'Responsibility', 'Target Date', 'Review Remark', 'Actual Status']
+      ];
+
+      records.forEach(r => {
+        const plans = r.actionPlans || {};
+        Object.values(plans).forEach(ap => {
+          sheet3Capa.push([
+            r.ref || r.id || '',
+            r.date || '',
+            r.plant || '',
+            r.line || '',
+            r.role || '',
+            ap.pointText || '',
+            ap.isCritical ? 'YES (-5%)' : 'NO',
+            ap.plannedAction || '',
+            ap.responsibility || '',
+            ap.targetDate || '',
+            ap.reviewRemark || '',
+            ap.status || 'OPEN'
+          ]);
+        });
+      });
+
       const wb = XLSX.utils.book_new();
       const ws1 = XLSX.utils.aoa_to_sheet(sheet1Data);
-      const ws2 = XLSX.utils.aoa_to_sheet(sheet2Data);
+      const ws2 = XLSX.utils.aoa_to_sheet(sheet2Trend);
+      const ws3 = XLSX.utils.aoa_to_sheet(sheet3Capa);
 
-      XLSX.utils.book_append_sheet(wb, ws1, 'Summary & Graphs Data');
-      XLSX.utils.book_append_sheet(wb, ws2, 'Detailed Audit Logs');
+      XLSX.utils.book_append_sheet(wb, ws1, 'Executive Summary');
+      XLSX.utils.book_append_sheet(wb, ws2, 'Score Trend Data');
+      XLSX.utils.book_append_sheet(wb, ws3, 'Action Plan Tracker');
 
-      const fileName = `JD_Audit_Report_${chosenPlant.slice(0,10).replace(/[^a-zA-Z0-9]/g,'')}_${new Date().toISOString().split('T')[0]}.xlsx`;
+      const fileName = `JD_Audit_Trend_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
       XLSX.writeFile(wb, fileName);
-      showToast('तपशीलवार एक्सेल अहवाल डाऊनलोड झाला!');
+      showToast('Score Trend व Action Plan सह एक्सेल डाऊनलोड झाला!');
     }
   </script>
 </body>
