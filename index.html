@@ -31,6 +31,17 @@
       -webkit-tap-highlight-color: transparent;
     }
     .touch-target { min-height: 44px; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .mic-recording {
+      animation: pulse-ring 1.2s infinite;
+      background-color: #dc2626 !important;
+      color: white !important;
+      border-color: #b91c1c !important;
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-24">
@@ -95,7 +106,7 @@
             <h2 class="font-bold text-sm text-slate-800">ऑडिट माहिती व तपशील</h2>
           </div>
           <div class="flex items-center space-x-2">
-            <span id="meta-summary-display" class="text-xs font-medium text-slate-500 truncate max-w-[220px]">माहिती भरा...</span>
+            <span id="meta-summary-display" class="text-xs font-medium text-slate-500 truncate max-w-[220px]">नवीन ऑडिट - माहिती भरा</span>
             <i class="ph-bold ph-caret-down text-slate-400"></i>
           </div>
         </div>
@@ -147,9 +158,20 @@
         </div>
       </section>
 
-      <!-- Role Selection Tabs -->
-      <section class="bg-white p-2 rounded-xl shadow-sm border border-slate-200">
-        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 px-1">तपासणीचे पद निवडा (Post / Role)</label>
+      <!-- Role Selection Tabs + Voice Language Selector -->
+      <section class="bg-white p-2.5 rounded-xl shadow-sm border border-slate-200 space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">तपासणीचे पद निवडा (Post / Role)</label>
+          <div class="flex items-center space-x-1.5 text-[11px]">
+            <i class="ph-bold ph-microphone text-blue-700"></i>
+            <span class="text-slate-500 font-medium">ऑडिओ भाषा:</span>
+            <select id="voice-lang-select" class="bg-slate-50 border border-slate-300 rounded px-1.5 py-0.5 font-bold text-slate-700">
+              <option value="mr-IN">मराठी (Marathi)</option>
+              <option value="en-IN">English (India)</option>
+              <option value="hi-IN">हिंदी (Hindi)</option>
+            </select>
+          </div>
+        </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-semibold" id="role-selector-container">
           <button data-role="Operator" class="role-btn py-2 px-2.5 rounded-lg border text-center transition bg-blue-700 text-white border-blue-700 shadow-sm">
             ऑपरेटर (१४)
@@ -246,31 +268,50 @@
       </section>
     </div>
 
-    <!-- VIEW 2: SUMMARY, TREND GRAPHS, EXCEL & PASSCODE ADMIN -->
+    <!-- VIEW 2: SUMMARY WITH START/END DATE PERIOD & CONSOLIDATED PLANT EMAIL -->
     <div id="view-monthly-summary" class="hidden space-y-4">
       
-      <!-- Multi-level Filter Selection Bar -->
+      <!-- Multi-level Period & Filter Selection Bar -->
       <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between border-b pb-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center space-x-1.5">
-            <i class="ph-bold ph-funnel text-blue-700 text-base"></i>
-            <span>मल्टि-फिल्टर निवड (Plant, Line & Post-wise Trend)</span>
+            <i class="ph-bold ph-calendar-check text-blue-700 text-base"></i>
+            <span>कालावधी (Start - End Period) आणि प्लॅन्ट फिल्टर</span>
           </h3>
-          <button onclick="openResetPasswordModal()" class="text-[11px] bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded-lg font-bold flex items-center space-x-1 shadow-sm">
-            <i class="ph-bold ph-key"></i>
-            <span>पासवर्ड रीसेट (Admin Only)</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="applyQuickDatePreset('today')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2 py-1 rounded font-bold transition">
+              आजचे (Today)
+            </button>
+            <button onclick="applyQuickDatePreset('month')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2 py-1 rounded font-bold transition">
+              या महिन्याचे
+            </button>
+            <button onclick="applyQuickDatePreset('all')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2 py-1 rounded font-bold transition">
+              आजपर्यंतचे सर्व
+            </button>
+            <button onclick="openResetPasswordModal()" class="text-[11px] bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 rounded font-bold flex items-center space-x-1 shadow-sm">
+              <i class="ph-bold ph-key"></i>
+              <span>पासवर्ड रीसेट</span>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-sm">
+          <!-- 1. Start Date -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">महिना निवडा</label>
-            <input type="month" id="filter-month" value="2026-11" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">सुरुवातीची तारीख (Start)</label>
+            <input type="date" id="filter-start-date" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-xs">
           </div>
 
+          <!-- 2. End Date -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">१. प्लॅन्ट निवडा (Plant-wise)</label>
-            <select id="filter-plant" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">शेवटची तारीख (End)</label>
+            <input type="date" id="filter-end-date" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-xs">
+          </div>
+
+          <!-- 3. Plant Filter -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट (Plant-wise)</label>
+            <select id="filter-plant" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
               <option value="All">सर्व प्लॅन्ट (All Plants)</option>
               <option value="Building No ०२ (VW / TML / JLR ) शॉप">Building No ०२ (VW / TML / JLR ) शॉप</option>
               <option value="Building No ०३ (Cummins / AL) शॉप">Building No ०३ (Cummins / AL) शॉप</option>
@@ -286,26 +327,29 @@
             </select>
           </div>
 
+          <!-- 4. Machine / Line Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">२. मशिन / लाईन (Line-wise)</label>
-            <select id="filter-line" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
-              <option value="All">सर्व मशिन्स / लाईन्स (All Lines)</option>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन (Line)</label>
+            <select id="filter-line" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
+              <option value="All">सर्व लाईन्स (All)</option>
             </select>
           </div>
 
+          <!-- 5. Role / Post Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">३. तपासणीचे पद / पोस्ट (Post-wise)</label>
-            <select id="filter-role" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">पोस्ट (Post-wise)</label>
+            <select id="filter-role" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
               <option value="All">सर्व पदे (All Posts)</option>
               <option value="Operator">ऑपरेटर (Operator)</option>
-              <option value="Inspector">क्वालिटी इन्स्पेक्टर (Inspector)</option>
-              <option value="SupProduction">सुपरवायझर - प्रोडक्शन (Sup. Prod)</option>
-              <option value="SupQuality">सुपरवायझर - क्वालिटी (Sup. QA)</option>
+              <option value="Inspector">इन्स्पेक्टर (Inspector)</option>
+              <option value="SupProduction">सुपरवायझर (प्रोड.)</option>
+              <option value="SupQuality">सुपरवायझर (क्वालिटी)</option>
             </select>
           </div>
         </div>
 
-        <div class="pt-2 border-t flex flex-wrap items-center justify-between gap-2">
+        <!-- Consolidated Plant Email & Excel Action Bar -->
+        <div class="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
             <span class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1.5 rounded-lg" id="total-cloud-records-count">
               ० नोंदी सापडल्या
@@ -316,10 +360,16 @@
             </button>
           </div>
 
-          <button id="btn-download-excel" class="py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
-            <i class="ph-bold ph-file-xls text-base"></i>
-            <span>Excel रिपोर्ट व Score Trend डाऊनलोड</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-send-consolidated-plant-email" class="py-2 px-3.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
+              <i class="ph-bold ph-paper-plane-tilt text-base"></i>
+              <span>प्लॅन्टचा एकत्रित ईमेल पाठवा (All Roles in 1 Mail)</span>
+            </button>
+            <button id="btn-download-excel" class="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
+              <i class="ph-bold ph-file-xls text-base"></i>
+              <span>Excel व Score Trend डाऊनलोड</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -474,13 +524,13 @@
 
   </main>
 
-  <!-- Email & Action Plan Excel Modal -->
+  <!-- Email & Action Plan Excel Modal (Supports Both Single Audit & Consolidated Plant Email) -->
   <div id="modal-email" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150">
       <div class="p-4 bg-blue-900 text-white flex justify-between items-center">
         <div class="flex items-center space-x-2">
           <i class="ph-bold ph-envelope text-xl"></i>
-          <h3 class="font-bold text-sm">ऑडिट अहवाल व Action Plan Excel पाठवा</h3>
+          <h3 id="email-modal-header-title" class="font-bold text-sm">ऑडिट अहवाल व Action Plan Excel पाठवा</h3>
         </div>
         <button id="btn-close-email-modal" class="text-white hover:text-slate-300 text-xl font-bold">&times;</button>
       </div>
@@ -491,7 +541,7 @@
               <i class="ph-bold ph-file-xls text-emerald-700 text-lg"></i>
               <span>Action Plan Excel शीट तयार!</span>
             </span>
-            <button onclick="downloadCurrentActionPlanExcel(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold text-[11px] shadow">
+            <button id="btn-modal-download-excel" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-bold text-[11px] shadow">
               Excel डाऊनलोड करा
             </button>
           </div>
@@ -512,7 +562,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">ईमेल मुख्य मजकूर (Body Preview)</label>
-          <textarea id="email-modal-body" rows="5" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
+          <textarea id="email-modal-body" rows="6" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono text-xs"></textarea>
         </div>
       </div>
       <div class="p-3 bg-slate-100 border-t flex flex-wrap justify-end gap-2">
@@ -612,6 +662,7 @@
 
     const OWNER_MASTER_KEY = "ADMIN@MMPL";
     let currentApprovalPasscode = localStorage.getItem('jd_edit_passcode') || "MMPL@2026";
+    let emailModalMode = 'single';
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -688,7 +739,7 @@
       ]
     };
 
-    // --- 3. GLOBAL APPLICATION STATE (STARTS CLEAN / BLANK FOR NEW AUDIT) ---
+    // --- 3. GLOBAL APPLICATION STATE ---
     function generateNewRefId() {
       return 'JD-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(100 + Math.random() * 900);
     }
@@ -706,7 +757,7 @@
       currentRole: 'Operator',
       scores: {},
       auditorRemarks: {},
-      openRemarkInputs: {}, // Controls whether remark input box is revealed for a specific checkpoint
+      openRemarkInputs: {},
       actionPlans: {},
       photos: {}, 
       editingRecordId: null,
@@ -790,7 +841,54 @@
       };
     }
 
-    // --- 5. SIGNATURE CANVAS HELPER ---
+    // --- 5. VOICE-TO-TEXT AUDIO REMARK ENGINE ---
+    let activeRecognition = null;
+    window.startVoiceRemark = function(pointId) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("तुमच्या ब्राऊझरमध्ये ऑडिओ व्हॉइस टायपिंग उपलब्ध नाही. कृपया Google Chrome वापरा.");
+        return;
+      }
+
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch(e){}
+      }
+
+      const recognition = new SpeechRecognition();
+      const langSelect = document.getElementById('voice-lang-select');
+      recognition.lang = langSelect ? langSelect.value : 'mr-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById(`mic-btn-${pointId}`);
+      if (micBtn) micBtn.classList.add('mic-recording');
+      showToast('बोला... ऑडिओ रेकॉर्डिंग सुरू आहे 🎙️');
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        const currentText = appState.auditorRemarks[pointId] || '';
+        const updatedText = currentText ? `${currentText} ${transcript}` : transcript;
+        appState.auditorRemarks[pointId] = updatedText;
+        appState.openRemarkInputs[pointId] = true;
+        renderChecklistCards();
+        showToast('ऑडिओ शेरा यशस्वीरित्या लिहिला गेला!');
+      };
+
+      recognition.onerror = function() {
+        if (micBtn) micBtn.classList.remove('mic-recording');
+        showToast('आवाज स्पष्ट ऐकू आला नाही, पुन्हा प्रयत्न करा.');
+      };
+
+      recognition.onend = function() {
+        if (micBtn) micBtn.classList.remove('mic-recording');
+        activeRecognition = null;
+      };
+
+      activeRecognition = recognition;
+      recognition.start();
+    };
+
+    // --- 6. SIGNATURE CANVAS HELPER ---
     class DigitalSignaturePad {
       constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -834,9 +932,10 @@
     let padAuditor = null;
     let padAuditee = null;
 
-    // --- 6. INITIALIZATION & STORAGE ---
+    // --- 7. INITIALIZATION & STORAGE ---
     document.addEventListener('DOMContentLoaded', () => {
       loadSettings();
+      applyQuickDatePreset('month', false);
       bindMetaInputs();
       renderChecklistCards();
       setupRoleTabs();
@@ -859,6 +958,32 @@
       }
     }
 
+    window.applyQuickDatePreset = function(preset, triggerRefresh = true) {
+      const startEl = document.getElementById('filter-start-date');
+      const endEl = document.getElementById('filter-end-date');
+      if (!startEl || !endEl) return;
+
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+
+      if (preset === 'today') {
+        startEl.value = todayStr;
+        endEl.value = todayStr;
+      } else if (preset === 'month') {
+        const firstDay = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+        startEl.value = firstDay;
+        endEl.value = todayStr;
+      } else if (preset === 'all') {
+        startEl.value = '';
+        endEl.value = todayStr;
+      }
+
+      if (triggerRefresh) {
+        refreshAnalyticsAndMatrix();
+        showToast('कालावधी फिल्टर अपडेट झाला!');
+      }
+    };
+
     function loadSettings() {
       const savedEmails = localStorage.getItem('jd_plant_emails_v2');
       if (savedEmails) {
@@ -868,7 +993,6 @@
       if (dateEl) dateEl.value = appState.meta.date;
     }
 
-    // Populate Known Machine / Line Names dynamically (filtered by selected plant if chosen)
     function populateMachineDatalist() {
       const datalist = document.getElementById('known-machines-list');
       if (!datalist) return;
@@ -957,7 +1081,6 @@
           btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
           appState.currentRole = btn.dataset.role;
           
-          // Re-render checklist AND strictly filter previous open points for THIS role only
           renderChecklistCards();
           checkPreviousLineOpenActions();
         });
@@ -999,7 +1122,7 @@
       }
     }
 
-    // --- 7. STRICT POST-WISE PREVIOUS OPEN ACTION PLANS VERIFICATION ---
+    // --- 8. STRICT POST-WISE PREVIOUS OPEN ACTION PLANS VERIFICATION ---
     function checkPreviousLineOpenActions() {
       const section = document.getElementById('previous-line-actions-section');
       const listContainer = document.getElementById('previous-line-actions-list');
@@ -1026,7 +1149,6 @@
       const allAudits = getAllNormalizedRecords();
       let openItems = [];
 
-      // Strictly filter by Plant, Line AND matching Post/Role!
       allAudits.forEach(audit => {
         if (
           audit.plant === plant &&
@@ -1131,7 +1253,7 @@
       refreshAnalyticsAndMatrix();
     };
 
-    // --- 8. RENDER CHECKLIST CARDS (REVEAL REMARK/TYPING ONLY WHEN CONCERN POINT IS SELECTED) ---
+    // --- 9. RENDER CHECKLIST CARDS WITH VOICE AUDIO REMARK BUTTON ---
     function renderChecklistCards() {
       const container = document.getElementById('checklist-cards-container');
       if (!container) return;
@@ -1155,21 +1277,27 @@
              </span>`
           : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">सामान्य चेकपॉईंट</span>`;
 
-        // Typing / dropdown remark box only shown when Concern Point (Score 0) is selected or user clicks to add note
         const remarkSectionHtml = isRemarkBoxVisible ? `
-          <div class="flex items-center space-x-2 pt-1.5 text-xs animate-in fade-in duration-150">
-            <input type="text" list="quick-remarks-list" placeholder="त्रुटी / शेरा निवडा किंवा टाईप करा..." value="${obsRemark}" onchange="setAuditorRemark('${item.id}', this.value)" class="flex-1 bg-rose-50/40 border border-rose-300 rounded-lg p-2 font-medium">
-            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
+          <div class="flex items-center space-x-1.5 pt-1.5 text-xs animate-in fade-in duration-150">
+            <input type="text" list="quick-remarks-list" placeholder="त्रुटी / शेरा लिहा किंवा माईकने बोला..." value="${obsRemark}" onchange="setAuditorRemark('${item.id}', this.value)" class="flex-1 bg-rose-50/40 border border-rose-300 rounded-lg p-2 font-medium">
+            <button id="mic-btn-${item.id}" onclick="startVoiceRemark('${item.id}')" title="ऑडिओ मोडद्वारे शेरा बोला" class="bg-blue-100 hover:bg-blue-200 text-blue-800 border border-blue-300 p-2 rounded-lg flex items-center justify-center flex-shrink-0 transition">
+              <i class="ph-bold ph-microphone text-base"></i>
+            </button>
+            <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-2.5 py-2 rounded-lg flex items-center space-x-1 font-semibold flex-shrink-0">
               <i class="ph-bold ph-camera"></i>
-              <span>${currentPhoto ? 'फोटो OK' : 'फोटो'}</span>
+              <span>${currentPhoto ? 'OK' : 'फोटो'}</span>
               <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
             </label>
           </div>
         ` : `
-          <div class="flex justify-end pt-0.5">
+          <div class="flex justify-end items-center space-x-3 pt-0.5">
+            <button onclick="startVoiceRemark('${item.id}')" class="text-[11px] text-blue-700 hover:text-blue-900 font-bold flex items-center space-x-1">
+              <i class="ph-bold ph-microphone"></i>
+              <span>ऑडिओ शेरा (Audio)</span>
+            </button>
             <button onclick="toggleConcernInput('${item.id}')" class="text-[11px] text-slate-500 hover:text-blue-700 font-medium flex items-center space-x-1">
               <i class="ph-bold ph-note-pencil"></i>
-              <span>+ शेरा / फोटो जोडा</span>
+              <span>+ टाईप / फोटो</span>
             </button>
           </div>
         `;
@@ -1220,7 +1348,6 @@
         container.appendChild(card);
       });
 
-      // Add shared datalist for quick remark suggestions
       if (!document.getElementById('quick-remarks-list')) {
         const dl = document.createElement('datalist');
         dl.id = 'quick-remarks-list';
@@ -1266,7 +1393,7 @@
       }
     };
 
-    // --- 9. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
+    // --- 10. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
     function calculateScore() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       let earned = 0;
@@ -1322,7 +1449,7 @@
       if (bCrit) bCrit.textContent = `क्रिटिकल फेल: ${criticalFails}`;
     }
 
-    // --- 10. ADMIN PASSWORD RESET (OWNER ONLY) ---
+    // --- 11. ADMIN PASSWORD RESET ---
     window.openResetPasswordModal = function() {
       document.getElementById('admin-master-key-input').value = '';
       document.getElementById('new-edit-password-input').value = '';
@@ -1355,7 +1482,7 @@
       showToast(`नवीन एडिट पासवर्ड '${newPass}' यशस्वी सेट झाला!`);
     };
 
-    // --- 11. EDIT AUDIT AFTER APPROVAL ---
+    // --- 12. EDIT AUDIT AFTER APPROVAL ---
     window.requestEditAudit = function(id) {
       const pass = prompt("व्यवस्थापक मंजुरी आवश्यक!\nकृपया संपादन (Edit) करण्यासाठी Approval Password प्रविष्ट करा:");
       if (!pass) return;
@@ -1419,7 +1546,7 @@
       showToast('संपादन रद्द केले.');
     };
 
-    // --- 12. ACTION BUTTONS & DYNAMIC FILTERS ---
+    // --- 13. ACTION BUTTONS & FILTERS ---
     function bindActionButtons() {
       const btnNewHeader = document.getElementById('btn-header-new-audit');
       const btnReset = document.getElementById('btn-reset-current');
@@ -1444,13 +1571,47 @@
             alert('कृपया आधी प्लॅन्ट आणि मशिन / लाईन नं. निवडा.');
             return;
           }
-          populateEmailModal();
+          emailModalMode = 'single';
+          populateSingleEmailModal();
           downloadCurrentActionPlanExcel(false);
           emailModal.classList.remove('hidden');
         });
       }
+
+      const btnConsolidatedEmail = document.getElementById('btn-send-consolidated-plant-email');
+      if (btnConsolidatedEmail && emailModal) {
+        btnConsolidatedEmail.addEventListener('click', () => {
+          const chosenPlant = document.getElementById('filter-plant').value;
+          if (!chosenPlant || chosenPlant === 'All') {
+            alert('कृपया एकत्रित ईमेल पाठवण्यासाठी वरच्या फिल्टरमधून विशिष्ट प्लॅन्ट (Plant) निवडा.');
+            document.getElementById('filter-plant').focus();
+            return;
+          }
+          const records = getFilteredRecords();
+          if (records.length === 0) {
+            alert('निवडलेल्या कालावधीत या प्लॅन्टसाठी कोणतीही ऑडिट नोंद उपलब्ध नाही.');
+            return;
+          }
+          emailModalMode = 'consolidated';
+          populateConsolidatedPlantEmailModal(chosenPlant, records);
+          downloadConsolidatedPlantActionExcel(false);
+          emailModal.classList.remove('hidden');
+        });
+      }
+
       if (btnCloseEmail && emailModal) {
         btnCloseEmail.addEventListener('click', () => emailModal.classList.add('hidden'));
+      }
+
+      const btnModalDownloadExcel = document.getElementById('btn-modal-download-excel');
+      if (btnModalDownloadExcel) {
+        btnModalDownloadExcel.addEventListener('click', () => {
+          if (emailModalMode === 'consolidated') {
+            downloadConsolidatedPlantActionExcel(true);
+          } else {
+            downloadCurrentActionPlanExcel(true);
+          }
+        });
       }
 
       const btnMailto = document.getElementById('btn-send-email-mailto');
@@ -1499,7 +1660,7 @@
         });
       }
 
-      ['filter-plant', 'filter-line', 'filter-role', 'filter-month'].forEach(id => {
+      ['filter-start-date', 'filter-end-date', 'filter-plant', 'filter-line', 'filter-role'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', () => {
           if (id === 'filter-plant') updateLineFilterOptions();
@@ -1529,7 +1690,7 @@
       const lines = Array.from(new Set(all.map(r => r.line).filter(Boolean))).sort();
       const currentVal = lineSelect.value;
 
-      lineSelect.innerHTML = '<option value="All">सर्व मशिन्स / लाईन्स (All Lines)</option>';
+      lineSelect.innerHTML = '<option value="All">सर्व लाईन्स (All)</option>';
       lines.forEach(l => {
         const opt = document.createElement('option');
         opt.value = l;
@@ -1542,7 +1703,6 @@
       }
     }
 
-    // RESET ENTIRE FORM TO COMPLETELY BLANK STATE FOR NEW AUDIT
     function resetCurrentAuditForm() {
       appState.meta.ref = generateNewRefId();
       appState.meta.plant = '';
@@ -1559,7 +1719,6 @@
       appState.photos = {};
       appState.editingRecordId = null;
 
-      // Clear DOM input fields completely
       document.getElementById('meta-plant').value = '';
       document.getElementById('meta-line').value = '';
       document.getElementById('meta-shift').value = '';
@@ -1579,7 +1738,7 @@
       showToast('नवीन रिकामी ऑडिट फाईल तयार आहे!');
     }
 
-    // --- 13. SAVE & DELETE CLOUD SYNC ---
+    // --- 14. SAVE & DELETE CLOUD SYNC ---
     async function saveAuditToCloud() {
       if (!appState.meta.plant) {
         alert('कृपया आधी प्लॅन्ट / शॉप निवडा.');
@@ -1712,7 +1871,7 @@
           }
         }).catch(() => {});
 
-        db.collection('daily_audits').orderBy('timestamp', 'desc').limit(300)
+        db.collection('daily_audits').orderBy('timestamp', 'desc').limit(350)
           .onSnapshot(snapshot => {
             let list = [];
             snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
@@ -1729,8 +1888,8 @@
       }
     }
 
-    // --- 14. BUILD CLEAN 6-COLUMN ACTION PLAN WORKBOOK (ONLY ZERO-SCORE POINT TEXT, ALL OTHER COLUMNS BLANK) ---
-    function buildActionPlanWorkbook() {
+    // --- 15. BUILD ACTION PLAN WORKBOOKS (SINGLE & CONSOLIDATED PLANT-WISE) ---
+    function buildSingleActionPlanWorkbook() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       const openPoints = items.filter(it => appState.scores[it.id] === 0);
 
@@ -1750,25 +1909,14 @@
           sheetData.push([
             idx + 1,
             critPrefix + it.text.replace(/\n/g, ' '),
-            '',
-            '',
-            '',
-            ''
+            '', '', '', ''
           ]);
         });
       }
 
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.aoa_to_sheet(sheetData);
-
-      ws['!cols'] = [
-        { wch: 8 },
-        { wch: 60 },
-        { wch: 30 },
-        { wch: 22 },
-        { wch: 15 },
-        { wch: 28 }
-      ];
+      ws['!cols'] = [{ wch: 8 }, { wch: 60 }, { wch: 30 }, { wch: 22 }, { wch: 15 }, { wch: 28 }];
 
       XLSX.utils.book_append_sheet(wb, ws, 'Action Plan');
       const safeLine = (appState.meta.line || 'Line').replace(/[^a-zA-Z0-9]/g, '_');
@@ -1776,17 +1924,69 @@
       return { wb, fileName };
     }
 
+    function buildConsolidatedPlantWorkbook() {
+      const chosenPlant = document.getElementById('filter-plant').value;
+      const startDt = document.getElementById('filter-start-date').value || '';
+      const endDt = document.getElementById('filter-end-date').value || '';
+      const records = getFilteredRecords();
+
+      const sheetData = [
+        ['JD COMPLIANCE AUDIT - CONSOLIDATED PLANT ACTION PLAN (OPERATOR, INSPECTOR, SUPERVISORS)'],
+        ['Plant / Shop:', chosenPlant, 'Period:', `${startDt} to ${endDt}`],
+        [],
+        ['Sr No', 'Open Point', 'Planned Action', 'Responsibility', 'Target date', 'Review remark']
+      ];
+
+      let sr = 1;
+      records.forEach(r => {
+        const plans = r.actionPlans || {};
+        Object.values(plans).forEach(ap => {
+          if ((ap.status || 'OPEN') !== 'CLOSED') {
+            const prefix = `[${r.role} | Line: ${r.line} | Date: ${r.date}] ${ap.isCritical ? '[CRITICAL - 5% कपात] ' : ''}`;
+            sheetData.push([
+              sr++,
+              prefix + (ap.pointText || '').replace(/\n/g, ' '),
+              '', '', '', ''
+            ]);
+          }
+        });
+      });
+
+      if (sr === 1) {
+        sheetData.push([1, 'No Open Points in selected period for this plant.', '', '', '', '']);
+      }
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(sheetData);
+      ws['!cols'] = [{ wch: 8 }, { wch: 68 }, { wch: 30 }, { wch: 22 }, { wch: 15 }, { wch: 28 }];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Consolidated Action Plan');
+      const safePlant = chosenPlant.slice(0, 14).replace(/[^a-zA-Z0-9]/g, '_');
+      const fileName = `Plant_Action_Plan_${safePlant}_${endDt}.xlsx`;
+      return { wb, fileName };
+    }
+
     window.downloadCurrentActionPlanExcel = function(showMsg = true) {
       if (typeof XLSX === 'undefined') return;
-      const { wb, fileName } = buildActionPlanWorkbook();
+      const { wb, fileName } = buildSingleActionPlanWorkbook();
       XLSX.writeFile(wb, fileName);
       if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
     };
 
-    // --- 15. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
+    window.downloadConsolidatedPlantActionExcel = function(showMsg = true) {
+      if (typeof XLSX === 'undefined') return;
+      const { wb, fileName } = buildConsolidatedPlantWorkbook();
+      XLSX.writeFile(wb, fileName);
+      if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
+    };
+
+    // --- 16. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
     async function shareActionPlanExcelFileDirectly() {
       if (typeof XLSX === 'undefined') return;
-      const { wb, fileName } = buildActionPlanWorkbook();
+      const { wb, fileName } = emailModalMode === 'consolidated' 
+        ? buildConsolidatedPlantWorkbook() 
+        : buildSingleActionPlanWorkbook();
+
       const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
       const file = new File([wbout], fileName, {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -1814,14 +2014,15 @@
       triggerMailto();
     }
 
-    // --- 16. EMAIL COMPOSER ---
-    function populateEmailModal() {
+    // --- 17. EMAIL COMPOSERS (SINGLE & CONSOLIDATED PLANT-WISE) ---
+    function populateSingleEmailModal() {
       const plant = appState.meta.plant;
       const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
       const { earned, applicableCount, deductionPct, finalPct, criticalFails } = calculateScore();
       const safeLine = (appState.meta.line || 'Line').replace(/[^a-zA-Z0-9]/g, '_');
       const fileName = `Action_Plan_${safeLine}_${appState.meta.date}.xlsx`;
 
+      document.getElementById('email-modal-header-title').textContent = 'सिंगल ऑडिट अहवाल व Action Plan पाठवा';
       document.getElementById('email-modal-plant').value = `${plant} (Line: ${appState.meta.line})`;
       document.getElementById('email-modal-to').value = targetEmail;
       document.getElementById('email-modal-subject').value = `[JD Audit & Action Plan] ${plant} - ${appState.meta.line} (${appState.currentRole}) - ${finalPct}%`;
@@ -1849,6 +2050,57 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       document.getElementById('email-modal-body').value = bodyText;
     }
 
+    function populateConsolidatedPlantEmailModal(plant, records) {
+      const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
+      const startDt = document.getElementById('filter-start-date').value || 'Start';
+      const endDt = document.getElementById('filter-end-date').value || 'End';
+      const safePlant = plant.slice(0, 14).replace(/[^a-zA-Z0-9]/g, '_');
+      const fileName = `Plant_Action_Plan_${safePlant}_${endDt}.xlsx`;
+
+      const roles = [
+        { key: 'Operator', label: 'ऑपरेटर (Operator)' },
+        { key: 'Inspector', label: 'क्वालिटी इन्स्पेक्टर (Inspector)' },
+        { key: 'SupProduction', label: 'प्रोडक्शन सुपरवायझर (Sup. Prod.)' },
+        { key: 'SupQuality', label: 'क्वालिटी सुपरवायझर (Sup. QA)' }
+      ];
+
+      let roleSummaryLines = [];
+      roles.forEach(r => {
+        const sub = records.filter(rec => rec.role === r.key);
+        if (sub.length > 0) {
+          const avg = (sub.reduce((s, x) => s + (Number(x.score) || 0), 0) / sub.length).toFixed(1);
+          const crits = sub.reduce((s, x) => s + (Number(x.criticalFails) || 0), 0);
+          roleSummaryLines.push(`• ${r.label}: ${avg}% (Audits: ${sub.length}, Critical Fails: ${crits})`);
+        } else {
+          roleSummaryLines.push(`• ${r.label}: No Audit in Period`);
+        }
+      });
+
+      const overallAvg = (records.reduce((s, x) => s + (Number(x.score) || 0), 0) / records.length).toFixed(1);
+
+      document.getElementById('email-modal-header-title').textContent = 'एकत्रित प्लॅन्ट ऑडिट अहवाल (All Roles in 1 Mail)';
+      document.getElementById('email-modal-plant').value = `${plant} (Period: ${startDt} to ${endDt})`;
+      document.getElementById('email-modal-to').value = targetEmail;
+      document.getElementById('email-modal-subject').value = `[Consolidated JD Audit Report] ${plant} (${startDt} to ${endDt}) - Overall ${overallAvg}%`;
+
+      const bodyText = 
+`महोदय,\n
+${plant} मधील सर्व पदांचे (Operator, Inspector, Production Supervisor आणि Quality Supervisor) एकत्रित जॉब डिस्क्रिप्शन ऑडिट सारांश खालीलप्रमाणे आहे. सोबत जोडलेल्या Excel शीटमध्ये (${fileName}) सर्व पदांचे प्रलंबित ओपन पॉईंट्स दिले आहेत, कृपया कृती आराखडा भरून पाठवावा.
+
+• प्लॅन्ट / शॉप: ${plant}
+• कालावधी (Period): ${startDt} ते ${endDt}
+• एकूण ऑडिट संख्या: ${records.length}
+• प्लॅन्ट एकूण सरासरी स्कोअर: ${overallAvg}%
+
+--- पदानुसार एकत्रित स्कोअर (Post-wise Consolidated Summary) ---
+${roleSummaryLines.join('\n')}
+
+धन्यवाद,
+Quality Assurance Team (JD AuditPro)`;
+
+      document.getElementById('email-modal-body').value = bodyText;
+    }
+
     function triggerMailto() {
       const to = encodeURIComponent(document.getElementById('email-modal-to').value);
       const sub = encodeURIComponent(document.getElementById('email-modal-subject').value);
@@ -1856,7 +2108,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
     }
 
-    // --- 17. ANALYTICS, SCORE TREND GRAPH & TABLES ---
+    // --- 18. ANALYTICS WITH START DATE & END DATE PERIOD FILTER ---
     let chartTrend = null;
     let chartPlant = null;
     let chartLine = null;
@@ -1875,13 +2127,17 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
     function getFilteredRecords() {
       let all = getAllNormalizedRecords();
       
+      const startDt = document.getElementById('filter-start-date') ? document.getElementById('filter-start-date').value : '';
+      const endDt = document.getElementById('filter-end-date') ? document.getElementById('filter-end-date').value : '';
       const filterPlant = document.getElementById('filter-plant');
       const filterLine = document.getElementById('filter-line');
       const filterRole = document.getElementById('filter-role');
-      const filterMonth = document.getElementById('filter-month');
 
-      if (filterMonth && filterMonth.value) {
-        all = all.filter(r => (r.date || '').startsWith(filterMonth.value));
+      if (startDt) {
+        all = all.filter(r => (r.date || '') >= startDt);
+      }
+      if (endDt) {
+        all = all.filter(r => (r.date || '') <= endDt);
       }
       if (filterPlant && filterPlant.value !== 'All') {
         all = all.filter(r => r.plant === filterPlant.value);
@@ -1965,7 +2221,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       if (!tbody) return;
 
       if (records.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्सनुसार कोणतीही नोंद उपलब्ध नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-slate-400">निवडलेल्या कालावधीत कोणतीही नोंद उपलब्ध नाही.</td></tr>`;
         return;
       }
 
@@ -2053,7 +2309,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       });
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">निवडलेल्या फिल्टर्समध्ये कोणताही ओपन पॉईंट नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400">निवडलेल्या कालावधीत कोणताही ओपन पॉईंट नाही.</td></tr>`;
         return;
       }
 
@@ -2186,7 +2442,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       }
     }
 
-    // --- 18. EXCEL EXPORT WITH SCORE TREND & 6-COLUMN ACTION PLAN TRACKER ---
+    // --- 19. EXCEL EXPORT WITH START/END DATE & SCORE TREND ---
     function exportToExcelWithTrend() {
       if (typeof XLSX === 'undefined') {
         alert('SheetJS लायब्ररी लोड झालेली नाही.');
@@ -2195,19 +2451,20 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
 
       const records = getFilteredRecords();
       if (records.length === 0) {
-        alert('निवडलेल्या फिल्टर्सनुसार डाऊनलोड करण्यासाठी कोणतीही ऑडिट नोंद उपलब्ध नाही.');
+        alert('निवडलेल्या कालावधीत डाऊनलोड करण्यासाठी कोणतीही ऑडिट नोंद उपलब्ध नाही.');
         return;
       }
 
+      const startDt = document.getElementById('filter-start-date') ? document.getElementById('filter-start-date').value : 'All';
+      const endDt = document.getElementById('filter-end-date') ? document.getElementById('filter-end-date').value : 'All';
       const chosenPlant = document.getElementById('filter-plant') ? document.getElementById('filter-plant').value : 'All';
       const chosenLine = document.getElementById('filter-line') ? document.getElementById('filter-line').value : 'All';
       const chosenRole = document.getElementById('filter-role') ? document.getElementById('filter-role').value : 'All';
-      const chosenMonth = document.getElementById('filter-month') ? document.getElementById('filter-month').value : 'All';
 
       const sheet1Data = [
-        ['JD AUDITPRO - कार्यकारी व पोस्टनिहाय सारांश अहवाल (1/0 & 5% CRITICAL DEDUCTION SYSTEM)'],
+        ['JD AUDITPRO - कार्यकारी व पोस्टनिहाय सारांश अहवाल (PERIOD SUMMARY)'],
         ['कंपनी: Mahabal Metals Pvt. Ltd.', 'दिनांक:', new Date().toLocaleString()],
-        ['निवडलेले फिल्टर्स:', `महिना: ${chosenMonth} | प्लॅन्ट: ${chosenPlant} | लाईन: ${chosenLine} | पोस्ट: ${chosenRole}`],
+        ['निवडलेले फिल्टर्स:', `कालावधी: ${startDt} ते ${endDt} | प्लॅन्ट: ${chosenPlant} | लाईन: ${chosenLine} | पोस्ट: ${chosenRole}`],
         [],
         ['१. पोस्टनिहाय कामगिरी सारांश (POST-WISE AUDIT PERFORMANCE)'],
         ['तपासणीची पोस्ट (Post)', 'एकूण ऑडिट संख्या', 'क्रिटिकल फेल संख्या', 'एकूण कपात (%)', 'सरासरी अंतिम स्कोअर (%)', 'सद्यस्थिती (Status)']
@@ -2307,7 +2564,7 @@ ${appState.meta.auditor || 'Quality Assurance Team'}`;
       XLSX.utils.book_append_sheet(wb, ws2, 'Score Trend Data');
       XLSX.utils.book_append_sheet(wb, ws3, 'Action Plan Tracker');
 
-      const fileName = `JD_Audit_Trend_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+      const fileName = `JD_Audit_Report_${startDt}_to_${endDt}.xlsx`;
       XLSX.writeFile(wb, fileName);
       showToast('Score Trend व Action Plan सह एक्सेल डाऊनलोड झाला!');
     }
