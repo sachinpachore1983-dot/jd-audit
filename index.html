@@ -78,7 +78,7 @@
       </button>
       <button id="nav-tab-summary" class="flex-1 py-2.5 text-center font-semibold text-blue-200 hover:text-white border-b-2 border-transparent flex items-center justify-center space-x-1.5 transition">
         <i class="ph-bold ph-chart-bar"></i>
-        <span>मासिक सारांश व ओपन पॉईंट ट्रॅकर</span>
+        <span>मासिक सारांश व रिपोर्ट्स</span>
       </button>
     </div>
   </header>
@@ -269,7 +269,7 @@
       </section>
     </div>
 
-    <!-- VIEW 2: SUMMARY WITH PLANT/LINE/POST OPEN POINT STATUS TRACKER -->
+    <!-- VIEW 2: SUMMARY (CLASSIC SUMMARY DEFAULT + OPTIONAL OPEN POINT STATUS TOGGLE) -->
     <div id="view-monthly-summary" class="hidden space-y-4">
       
       <!-- Multi-level Period, Plant, Line, Post & Person-wise Filter Bar -->
@@ -277,7 +277,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="ph-bold ph-funnel text-blue-700 text-base"></i>
-            <span>सारांश व ओपन पॉईंट फिल्टर (Plant, Line, Post & नावनिहाय निवड)</span>
+            <span>सारांश फिल्टर (Period, Plant, Line, Post & नावनिहाय निवड)</span>
           </h3>
           <div class="flex flex-wrap items-center gap-1.5">
             <button onclick="applyQuickDatePreset('today')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2 py-1 rounded font-bold transition">
@@ -297,21 +297,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-sm">
-          <!-- 1. Start Date -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">सुरुवात (Start Date)</label>
             <input type="date" id="filter-start-date" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-xs">
           </div>
 
-          <!-- 2. End Date -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">शेवट (End Date)</label>
             <input type="date" id="filter-end-date" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-xs">
           </div>
 
-          <!-- 3. Plant Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट (Plant-wise)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">प्लॅन्ट (Plant)</label>
             <select id="filter-plant" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
               <option value="All">सर्व प्लॅन्ट (All)</option>
               <option value="Building No ०२ (VW / TML / JLR ) शॉप">Building No ०२</option>
@@ -328,17 +325,15 @@
             </select>
           </div>
 
-          <!-- 4. Machine / Line Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन (Line-wise)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन</label>
             <select id="filter-line" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
               <option value="All">सर्व लाईन्स (All)</option>
             </select>
           </div>
 
-          <!-- 5. Role / Post Filter -->
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">पोस्ट (Post-wise)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">पोस्ट (Post)</label>
             <select id="filter-role" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
               <option value="All">सर्व पदे (All)</option>
               <option value="Operator">ऑपरेटर (Operator)</option>
@@ -348,7 +343,6 @@
             </select>
           </div>
 
-          <!-- 6. Person / Auditee Name Filter -->
           <div>
             <label class="block text-xs font-semibold text-blue-800 mb-1">कर्मचारी / सुपरवायझर नाव</label>
             <select id="filter-auditee" class="w-full bg-blue-50 border border-blue-300 rounded-lg p-2 font-bold text-blue-900 text-xs">
@@ -357,7 +351,7 @@
           </div>
         </div>
 
-        <!-- Consolidated Plant Email & Excel Action Bar -->
+        <!-- Action Bar with Open Point Status Option Toggle -->
         <div class="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center space-x-2">
             <span class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1.5 rounded-lg" id="total-cloud-records-count">
@@ -370,235 +364,250 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-toggle-open-points-view" onclick="toggleOpenPointStatusSection()" class="py-2 px-3.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow-sm transition">
+              <i class="ph-bold ph-target text-base"></i>
+              <span id="toggle-open-points-btn-text">ओपन पॉईंट स्टेटस पहा (Open Point Status)</span>
+            </button>
             <button id="btn-send-consolidated-plant-email" class="py-2 px-3.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
               <i class="ph-bold ph-paper-plane-tilt text-base"></i>
               <span>प्लॅन्टचा एकत्रित ईमेल पाठवा</span>
             </button>
             <button id="btn-download-excel" class="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
               <i class="ph-bold ph-file-xls text-base"></i>
-              <span>Summary व Open Points Excel</span>
+              <span>Summary व Trend Excel</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- OPEN POINT STATUS KPI TRACKER CARDS (PLANT / LINE / POST FILTERED) -->
-      <section class="grid grid-cols-3 gap-3">
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-bold text-slate-500 uppercase">एकूण ओपन पॉईंट्स</span>
-            <div id="kpi-total-points" class="text-xl sm:text-2xl font-black text-slate-800 mt-0.5">०</div>
+      <!-- OPTIONAL SECTION: OPEN POINT STATUS TRACKER (HIDDEN BY DEFAULT UNTIL OPTION IS SELECTED) -->
+      <div id="open-point-status-wrapper" class="hidden space-y-4">
+        <section class="grid grid-cols-3 gap-3">
+          <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-slate-500 uppercase">एकूण ओपन पॉईंट्स</span>
+              <div id="kpi-total-points" class="text-xl sm:text-2xl font-black text-slate-800 mt-0.5">०</div>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+              <i class="ph-bold ph-list-checks text-lg"></i>
+            </div>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-            <i class="ph-bold ph-list-checks text-lg"></i>
+          <div class="bg-rose-50 p-3.5 rounded-xl shadow-sm border border-rose-200 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-rose-800 uppercase">प्रलंबित (OPEN / WIP)</span>
+              <div id="kpi-open-points" class="text-xl sm:text-2xl font-black text-rose-700 mt-0.5">०</div>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-rose-200 text-rose-800 flex items-center justify-center">
+              <i class="ph-bold ph-warning-circle text-lg"></i>
+            </div>
           </div>
-        </div>
-        <div class="bg-rose-50 p-3.5 rounded-xl shadow-sm border border-rose-200 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-bold text-rose-800 uppercase">प्रलंबित (OPEN / WIP)</span>
-            <div id="kpi-open-points" class="text-xl sm:text-2xl font-black text-rose-700 mt-0.5">०</div>
+          <div class="bg-emerald-50 p-3.5 rounded-xl shadow-sm border border-emerald-200 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-emerald-800 uppercase">पूर्ण झालेले (CLOSED)</span>
+              <div id="kpi-closed-points" class="text-xl sm:text-2xl font-black text-emerald-700 mt-0.5">०</div>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-emerald-200 text-emerald-800 flex items-center justify-center">
+              <i class="ph-bold ph-check-circle text-lg"></i>
+            </div>
           </div>
-          <div class="w-9 h-9 rounded-lg bg-rose-200 text-rose-800 flex items-center justify-center">
-            <i class="ph-bold ph-warning-circle text-lg"></i>
-          </div>
-        </div>
-        <div class="bg-emerald-50 p-3.5 rounded-xl shadow-sm border border-emerald-200 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] font-bold text-emerald-800 uppercase">पूर्ण झालेले (CLOSED)</span>
-            <div id="kpi-closed-points" class="text-xl sm:text-2xl font-black text-emerald-700 mt-0.5">०</div>
-          </div>
-          <div class="w-9 h-9 rounded-lg bg-emerald-200 text-emerald-800 flex items-center justify-center">
-            <i class="ph-bold ph-check-circle text-lg"></i>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 1. PLANT-WISE, LINE-WISE & POST-WISE OPEN POINT STATUS TRACKER TABLE -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-rose-950 flex items-center space-x-2">
-            <i class="ph-bold ph-target text-rose-700 text-base"></i>
-            <span>१. प्लॅन्ट, लाईन व पोस्टनुसार ओपन पॉईंट स्टेटस ट्रॅकर (Open Point Status Tracker)</span>
-          </h3>
-          <div class="flex items-center space-x-2">
-            <label class="text-xs font-bold text-rose-900">स्टेटस फिल्टर:</label>
-            <select id="filter-capa-status" class="bg-white border border-rose-300 rounded-lg px-2.5 py-1 text-xs font-bold text-rose-900">
-              <option value="All">सर्व (All Status)</option>
-              <option value="OPEN_ONLY">फक्त प्रलंबित (OPEN / IN PROGRESS)</option>
-              <option value="CLOSED">फक्त पूर्ण झालेले (CLOSED)</option>
-            </select>
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3 bg-rose-50 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-rose-950 flex items-center space-x-2">
+              <i class="ph-bold ph-target text-rose-700 text-base"></i>
+              <span>प्लॅन्ट, लाईन व पोस्टनुसार ओपन पॉईंट स्टेटस ट्रॅकर (Open Point Status Tracker)</span>
+            </h3>
+            <div class="flex items-center space-x-2">
+              <label class="text-xs font-bold text-rose-900">स्टेटस फिल्टर:</label>
+              <select id="filter-capa-status" class="bg-white border border-rose-300 rounded-lg px-2.5 py-1 text-xs font-bold text-rose-900">
+                <option value="All">सर्व (All Status)</option>
+                <option value="OPEN_ONLY">फक्त प्रलंबित (OPEN / IN PROGRESS)</option>
+                <option value="CLOSED">फक्त पूर्ण झालेले (CLOSED)</option>
+              </select>
+            </div>
           </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
-              <tr>
-                <th class="p-2.5">Sr</th>
-                <th class="p-2.5">प्लॅन्ट / शॉप</th>
-                <th class="p-2.5">लाईन / मशिन</th>
-                <th class="p-2.5">पोस्ट (Post)</th>
-                <th class="p-2.5">जबाबदार व्यक्ती</th>
-                <th class="p-2.5">ओपन पॉईंट (Open Point)</th>
-                <th class="p-2.5">Review Remark</th>
-                <th class="p-2.5 text-center">Evidence</th>
-                <th class="p-2.5 text-center">स्टेटस व अपडेट (Status)</th>
-              </tr>
-            </thead>
-            <tbody id="capa-tracker-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
-          </table>
-        </div>
-      </section>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
+                <tr>
+                  <th class="p-2.5">Sr</th>
+                  <th class="p-2.5">प्लॅन्ट / शॉप</th>
+                  <th class="p-2.5">लाईन / मशिन</th>
+                  <th class="p-2.5">पोस्ट (Post)</th>
+                  <th class="p-2.5">जबाबदार व्यक्ती</th>
+                  <th class="p-2.5">ओपन पॉईंट (Open Point)</th>
+                  <th class="p-2.5">Review Remark</th>
+                  <th class="p-2.5 text-center">Evidence</th>
+                  <th class="p-2.5 text-center">स्टेटस व अपडेट</th>
+                </tr>
+              </thead>
+              <tbody id="capa-tracker-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
+            </table>
+          </div>
+        </section>
 
-      <!-- 2. PLANT / LINE / POST OPEN POINT SUMMARY MATRIX -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-indigo-50 border-b border-indigo-100 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-indigo-950 flex items-center space-x-2">
-            <i class="ph-bold ph-chart-pie-slice text-indigo-700 text-base"></i>
-            <span>२. प्लॅन्ट, लाईन व पोस्टनुसार ओपन पॉईंट गोषवारा (Open vs Closed Summary)</span>
-          </h3>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
-              <tr>
-                <th class="p-2.5">प्लॅन्ट / शॉप</th>
-                <th class="p-2.5">मशिन / लाईन</th>
-                <th class="p-2.5">पोस्ट (Post)</th>
-                <th class="p-2.5 text-center">एकूण पॉईंट्स</th>
-                <th class="p-2.5 text-center text-rose-700">प्रलंबित (OPEN)</th>
-                <th class="p-2.5 text-center text-emerald-700">पूर्ण (CLOSED)</th>
-                <th class="p-2.5 text-center">पूर्तता % (Closure %)</th>
-              </tr>
-            </thead>
-            <tbody id="open-point-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SCORE TREND LINE CHART -->
-      <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
-            <i class="ph-bold ph-trend-up text-blue-700 text-base"></i>
-            <span>३. ऑडिट स्कोअर ट्रेंड (Date-wise Compliance Score Trend %)</span>
-          </h3>
-          <span class="text-[11px] text-slate-500 font-semibold">लक्ष्य (Target): 85%</span>
-        </div>
-        <div class="h-56">
-          <canvas id="chart-trend"></canvas>
-        </div>
-      </section>
-
-      <!-- 3 BAR CHARTS (PLANT, LINE, POST) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-factory text-blue-600"></i>
-            <span>प्लॅन्टनिहाय सरासरी %</span>
-          </h4>
-          <div class="h-44">
-            <canvas id="chart-plant"></canvas>
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3 bg-indigo-50 border-b border-indigo-100 flex justify-between items-center">
+            <h3 class="text-sm font-bold text-indigo-950 flex items-center space-x-2">
+              <i class="ph-bold ph-chart-pie-slice text-indigo-700 text-base"></i>
+              <span>प्लॅन्ट, लाईन व पोस्टनुसार ओपन पॉईंट गोषवारा (Open vs Closed Matrix)</span>
+            </h3>
           </div>
-        </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-cpu text-blue-600"></i>
-            <span>मशिन / लाईननिहाय सरासरी %</span>
-          </h4>
-          <div class="h-44">
-            <canvas id="chart-line"></canvas>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
+                <tr>
+                  <th class="p-2.5">प्लॅन्ट / शॉप</th>
+                  <th class="p-2.5">मशिन / लाईन</th>
+                  <th class="p-2.5">पोस्ट (Post)</th>
+                  <th class="p-2.5 text-center">एकूण पॉईंट्स</th>
+                  <th class="p-2.5 text-center text-rose-700">प्रलंबित (OPEN)</th>
+                  <th class="p-2.5 text-center text-emerald-700">पूर्ण (CLOSED)</th>
+                  <th class="p-2.5 text-center">पूर्तता %</th>
+                </tr>
+              </thead>
+              <tbody id="open-point-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
+            </table>
           </div>
-        </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
-          <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
-            <i class="ph-bold ph-user-check text-blue-600"></i>
-            <span>पोस्टनिहाय (Post-wise) सरासरी %</span>
-          </h4>
-          <div class="h-44">
-            <canvas id="chart-role"></canvas>
-          </div>
-        </div>
+        </section>
       </div>
 
-      <!-- 4. ROLE / POST-WISE SUMMARY TABLE -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-blue-50 border-b border-blue-100 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
-            <i class="ph-bold ph-identification-badge text-blue-700 text-base"></i>
-            <span>४. पोस्टनिहाय ऑडिट सारांश (Post-Wise Audit Summary)</span>
-          </h3>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
-              <tr>
-                <th class="p-3">तपासणीचे पद (Post)</th>
-                <th class="p-3 text-center">एकूण ऑडिट संख्या</th>
-                <th class="p-3 text-center">क्रिटिकल फेल (5% कपात)</th>
-                <th class="p-3 text-center">सरासरी अंतिम स्कोअर %</th>
-                <th class="p-3 text-center">सद्यस्थिती (Status)</th>
-              </tr>
-            </thead>
-            <tbody id="role-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
-          </table>
-        </div>
-      </section>
+      <!-- CLASSIC SUMMARY VIEW (DEFAULT VISIBLE) -->
+      <div id="classic-summary-wrapper" class="space-y-4">
+        <!-- SCORE TREND LINE CHART -->
+        <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
+              <i class="ph-bold ph-trend-up text-blue-700 text-base"></i>
+              <span>ऑडिट स्कोअर ट्रेंड (Date-wise Compliance Score Trend %)</span>
+            </h3>
+            <span class="text-[11px] text-slate-500 font-semibold">लक्ष्य (Target): 85%</span>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-trend"></canvas>
+          </div>
+        </section>
 
-      <!-- 5. SUPERVISOR & PERSON-WISE SUMMARY TABLE -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
-            <i class="ph-bold ph-users text-blue-700 text-base"></i>
-            <span>५. ऑपरेटर, इन्स्पेक्टर व सुपरवायझर नावानिशी कामगिरी (Person-Wise Summary)</span>
-          </h3>
+        <!-- 3 BAR CHARTS (PLANT, LINE, POST) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+              <i class="ph-bold ph-factory text-blue-600"></i>
+              <span>प्लॅन्टनिहाय सरासरी %</span>
+            </h4>
+            <div class="h-44">
+              <canvas id="chart-plant"></canvas>
+            </div>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+              <i class="ph-bold ph-cpu text-blue-600"></i>
+              <span>मशिन / लाईननिहाय सरासरी %</span>
+            </h4>
+            <div class="h-44">
+              <canvas id="chart-line"></canvas>
+            </div>
+          </div>
+          <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
+              <i class="ph-bold ph-user-check text-blue-600"></i>
+              <span>पोस्टनिहाय (Post-wise) सरासरी %</span>
+            </h4>
+            <div class="h-44">
+              <canvas id="chart-role"></canvas>
+            </div>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
-              <tr>
-                <th class="p-2.5">कर्मचारी / सुपरवायझर नाव</th>
-                <th class="p-2.5">पोस्ट (Post)</th>
-                <th class="p-2.5">प्लॅन्ट / शॉप</th>
-                <th class="p-2.5">मशिन / लाईन</th>
-                <th class="p-2.5 text-center">ऑडिट संख्या</th>
-                <th class="p-2.5 text-center">सरासरी स्कोअर %</th>
-                <th class="p-2.5 text-center">सद्यस्थिती</th>
-              </tr>
-            </thead>
-            <tbody id="person-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
-          </table>
-        </div>
-      </section>
 
-      <!-- 6. DETAILED AUDIT LOGS TABLE (WITH VIEW FULL DOCUMENT, EDIT & DELETE) -->
-      <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-800">६. आधी अपलोड केलेले सर्व रिपोर्ट्स व पुरावे (View Document, Edit & Logs)</h3>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
-              <tr>
-                <th class="p-2.5">तारीख</th>
-                <th class="p-2.5">प्लॅन्ट</th>
-                <th class="p-2.5">मशिन</th>
-                <th class="p-2.5">पोस्ट</th>
-                <th class="p-2.5">कर्मचारी नाव</th>
-                <th class="p-2.5 text-center">गुण (1/0)</th>
-                <th class="p-2.5 text-center">अंतिम स्कोअर %</th>
-                <th class="p-2.5 text-center">रिपोर्ट पहा / एडिट</th>
-              </tr>
-            </thead>
-            <tbody id="history-logs-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
-          </table>
-        </div>
-      </section>
+        <!-- 1. ROLE / POST-WISE SUMMARY TABLE -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3 bg-blue-50 border-b border-blue-100 flex justify-between items-center">
+            <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
+              <i class="ph-bold ph-identification-badge text-blue-700 text-base"></i>
+              <span>१. पोस्टनिहाय ऑडिट सारांश (Post-Wise Audit Summary)</span>
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-700 uppercase font-bold border-b">
+                <tr>
+                  <th class="p-3">तपासणीचे पद (Post)</th>
+                  <th class="p-3 text-center">एकूण ऑडिट संख्या</th>
+                  <th class="p-3 text-center">क्रिटिकल फेल (5% कपात)</th>
+                  <th class="p-3 text-center">सरासरी अंतिम स्कोअर %</th>
+                  <th class="p-3 text-center">सद्यस्थिती (Status)</th>
+                </tr>
+              </thead>
+              <tbody id="role-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. SUPERVISOR & PERSON-WISE SUMMARY TABLE -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+              <i class="ph-bold ph-users text-blue-700 text-base"></i>
+              <span>२. ऑपरेटर, इन्स्पेक्टर व सुपरवायझर नावानिशी कामगिरी (Person-Wise Summary)</span>
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
+                <tr>
+                  <th class="p-2.5">कर्मचारी / सुपरवायझर नाव</th>
+                  <th class="p-2.5">पोस्ट (Post)</th>
+                  <th class="p-2.5">प्लॅन्ट / शॉप</th>
+                  <th class="p-2.5">मशिन / लाईन</th>
+                  <th class="p-2.5 text-center">ऑडिट संख्या</th>
+                  <th class="p-2.5 text-center">सरासरी स्कोअर %</th>
+                  <th class="p-2.5 text-center">सद्यस्थिती</th>
+                </tr>
+              </thead>
+              <tbody id="person-summary-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. DETAILED AUDIT LOGS TABLE (WITH READ-ONLY VIEW, EDIT & DELETE) -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="text-sm font-bold text-slate-800">३. सर्व ऑडिट नोंदी (View Document, Edit & Logs)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-600 uppercase font-bold border-b">
+                <tr>
+                  <th class="p-2.5">तारीख</th>
+                  <th class="p-2.5">प्लॅन्ट</th>
+                  <th class="p-2.5">मशिन</th>
+                  <th class="p-2.5">पोस्ट</th>
+                  <th class="p-2.5">कर्मचारी नाव</th>
+                  <th class="p-2.5 text-center">गुण (1/0)</th>
+                  <th class="p-2.5 text-center">अंतिम स्कोअर %</th>
+                  <th class="p-2.5 text-center">रिपोर्ट पहा / एडिट</th>
+                </tr>
+              </thead>
+              <tbody id="history-logs-tbody" class="divide-y divide-slate-200 font-medium"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
     </div>
 
   </main>
 
-  <!-- VIEW FULL UPLOADED AUDIT DOCUMENT MODAL -->
+  <!-- FULLSCREEN PHOTO LIGHTBOX (READ-ONLY VIEW) -->
+  <div id="modal-photo-lightbox" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 hidden cursor-zoom-out">
+    <div class="relative max-w-2xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" class="max-h-[82vh] rounded-xl shadow-2xl border-2 border-white object-contain" alt="Evidence Full View">
+      <p class="text-white text-xs mt-2 bg-black/60 px-3 py-1 rounded-full">बंद करण्यासाठी कोठेही क्लिक करा</p>
+    </div>
+  </div>
+
+  <!-- VIEW FULL UPLOADED AUDIT DOCUMENT MODAL (STRICTLY READ-ONLY) -->
   <div id="modal-view-document" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="p-4 bg-blue-950 text-white flex justify-between items-center flex-shrink-0">
@@ -760,6 +769,7 @@
     let currentApprovalPasscode = localStorage.getItem('jd_edit_passcode') || "MMPL@2026";
     let emailModalMode = 'single';
     let priorVerificationPhotos = {};
+    let isOpenPointViewActive = false;
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -874,14 +884,14 @@
       cloudAudits: []
     };
 
-    // --- 4. IMAGE COMPRESSION HELPER ---
+    // --- 4. IMAGE COMPRESSION & READ-ONLY FULLSCREEN LIGHTBOX ---
     function compressImageBase64(file, callback) {
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const MAX_DIM = 800;
+          const MAX_DIM = 700;
           let width = img.width;
           let height = img.height;
           if (width > height && width > MAX_DIM) {
@@ -895,14 +905,47 @@
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          callback(canvas.toDataURL('image/jpeg', 0.65));
+          callback(canvas.toDataURL('image/jpeg', 0.6));
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    // --- 5. LEGACY MIGRATION ENGINE ---
+    window.openPhotoLightbox = function(src) {
+      if (!src) return;
+      const modal = document.getElementById('modal-photo-lightbox');
+      const img = document.getElementById('lightbox-img');
+      if (modal && img) {
+        img.src = src;
+        modal.classList.remove('hidden');
+      }
+    };
+
+    // --- 5. TOGGLE BETWEEN CLASSIC SUMMARY AND OPEN POINT STATUS TRACKER ---
+    window.toggleOpenPointStatusSection = function() {
+      isOpenPointViewActive = !isOpenPointViewActive;
+      const openPointWrapper = document.getElementById('open-point-status-wrapper');
+      const classicWrapper = document.getElementById('classic-summary-wrapper');
+      const btn = document.getElementById('btn-toggle-open-points-view');
+      const btnText = document.getElementById('toggle-open-points-btn-text');
+
+      if (isOpenPointViewActive) {
+        openPointWrapper.classList.remove('hidden');
+        classicWrapper.classList.add('hidden');
+        btn.classList.remove('bg-rose-50', 'text-rose-800', 'border-rose-300');
+        btn.classList.add('bg-rose-600', 'text-white', 'border-rose-700');
+        btnText.textContent = '← मुख्य सारांश पहा (Back to Summary)';
+      } else {
+        openPointWrapper.classList.add('hidden');
+        classicWrapper.classList.remove('hidden');
+        btn.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-300');
+        btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-700');
+        btnText.textContent = 'ओपन पॉईंट स्टेटस पहा (Open Point Status)';
+      }
+    };
+
+    // --- 6. LEGACY MIGRATION ENGINE ---
     function normalizeAndRecalculateAudit(rawAudit) {
       const role = rawAudit.role || 'Operator';
       const checklist = CHECKLIST_DATABASE[role] || [];
@@ -939,6 +982,7 @@
       let finalScore = Math.max(0, rawPct - deduction).toFixed(1);
 
       let actionPlans = rawAudit.actionPlans || {};
+      const savedPhotos = rawAudit.photos || {};
       checklist.forEach(item => {
         if (newScores[item.id] === 0 && !actionPlans[item.id]) {
           actionPlans[item.id] = {
@@ -948,7 +992,7 @@
             responsibility: '',
             targetDate: '',
             reviewRemark: '',
-            evidencePhoto: '',
+            evidencePhoto: savedPhotos[item.id] || '',
             status: 'OPEN'
           };
         }
@@ -963,11 +1007,12 @@
         deductionPct: deduction,
         score: parseFloat(finalScore),
         actionPlans: actionPlans,
+        photos: savedPhotos,
         scoringVersion: 'v2_binary'
       };
     }
 
-    // --- 6. VOICE-TO-TEXT AUDIO REMARK ENGINE ---
+    // --- 7. VOICE-TO-TEXT AUDIO REMARK ENGINE ---
     let activeRecognition = null;
     window.startVoiceRemark = function(pointId) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1057,7 +1102,7 @@
       recognition.start();
     };
 
-    // --- 7. SIGNATURE CANVAS HELPER ---
+    // --- 8. SIGNATURE CANVAS HELPER ---
     class DigitalSignaturePad {
       constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -1104,7 +1149,7 @@
     let padAuditor = null;
     let padAuditee = null;
 
-    // --- 8. INITIALIZATION & STORAGE ---
+    // --- 9. INITIALIZATION & STORAGE ---
     document.addEventListener('DOMContentLoaded', () => {
       loadSettings();
       applyQuickDatePreset('month', false);
@@ -1305,7 +1350,7 @@
       }
     }
 
-    // --- 9. LAST OPEN POINTS VERIFICATION ---
+    // --- 10. LAST OPEN POINTS VERIFICATION ---
     function checkPreviousLineOpenActions() {
       const section = document.getElementById('previous-line-actions-section');
       const listContainer = document.getElementById('previous-line-actions-list');
@@ -1399,7 +1444,7 @@
               </label>
             </div>
 
-            ${existingPhoto ? `<div class="pt-1"><img src="${existingPhoto}" class="h-20 rounded-lg border border-slate-300 object-cover" alt="Verification Evidence"></div>` : ''}
+            ${existingPhoto ? `<div class="pt-1"><img src="${existingPhoto}" onclick="openPhotoLightbox('${existingPhoto}')" class="h-20 rounded-lg border border-slate-300 object-cover cursor-pointer" alt="Verification Evidence"></div>` : ''}
 
             <div class="flex items-center space-x-1.5">
               <input type="text" id="prev-remark-${idx}" value="${item.reviewRemark || ''}" placeholder="प्रत्यक्ष पडताळणी शेरा लिहा किंवा माईकने बोला..." class="flex-1 bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs font-medium">
@@ -1438,7 +1483,6 @@
       refreshAnalyticsAndMatrix();
     };
 
-    // Shared function to update an Open Point's status from either Daily Audit or Summary Tracker
     window.persistActionPointUpdate = async function(auditId, pointId, newStatus, newRemark, newPhoto = null) {
       if (isFirebaseOnline && db && auditId) {
         try {
@@ -1450,8 +1494,12 @@
             if (!data.actionPlans[pointId]) data.actionPlans[pointId] = {};
             data.actionPlans[pointId].status = newStatus;
             if (newRemark !== null) data.actionPlans[pointId].reviewRemark = newRemark;
-            if (newPhoto) data.actionPlans[pointId].evidencePhoto = newPhoto;
-            await docRef.set({ actionPlans: data.actionPlans }, { merge: true });
+            if (newPhoto) {
+              data.actionPlans[pointId].evidencePhoto = newPhoto;
+              if (!data.photos) data.photos = {};
+              data.photos[pointId] = newPhoto;
+            }
+            await docRef.set({ actionPlans: data.actionPlans, photos: data.photos || {} }, { merge: true });
           }
         } catch (e) { console.warn(e); }
       }
@@ -1461,7 +1509,11 @@
         if ((a.id === auditId || a.ref === auditId) && a.actionPlans && a.actionPlans[pointId]) {
           a.actionPlans[pointId].status = newStatus;
           if (newRemark !== null) a.actionPlans[pointId].reviewRemark = newRemark;
-          if (newPhoto) a.actionPlans[pointId].evidencePhoto = newPhoto;
+          if (newPhoto) {
+            a.actionPlans[pointId].evidencePhoto = newPhoto;
+            if (!a.photos) a.photos = {};
+            a.photos[pointId] = newPhoto;
+          }
         }
         return a;
       });
@@ -1471,7 +1523,11 @@
         if ((a.id === auditId || a.ref === auditId) && a.actionPlans && a.actionPlans[pointId]) {
           a.actionPlans[pointId].status = newStatus;
           if (newRemark !== null) a.actionPlans[pointId].reviewRemark = newRemark;
-          if (newPhoto) a.actionPlans[pointId].evidencePhoto = newPhoto;
+          if (newPhoto) {
+            a.actionPlans[pointId].evidencePhoto = newPhoto;
+            if (!a.photos) a.photos = {};
+            a.photos[pointId] = newPhoto;
+          }
         }
         return a;
       });
@@ -1489,7 +1545,7 @@
       refreshAnalyticsAndMatrix();
     };
 
-    // --- 10. RENDER CHECKLIST CARDS ---
+    // --- 11. RENDER CHECKLIST CARDS ---
     function renderChecklistCards() {
       const container = document.getElementById('checklist-cards-container');
       if (!container) return;
@@ -1526,7 +1582,7 @@
                 <input type="file" accept="image/*" capture="environment" class="hidden" onchange="attachPhoto('${item.id}', this)">
               </label>
             </div>
-            ${currentPhoto ? `<img src="${currentPhoto}" class="h-20 rounded-lg border border-slate-300 object-cover" alt="Checkpoint Evidence">` : ''}
+            ${currentPhoto ? `<img src="${currentPhoto}" onclick="openPhotoLightbox('${currentPhoto}')" class="h-20 rounded-lg border border-slate-300 object-cover cursor-pointer" alt="Checkpoint Evidence">` : ''}
           </div>
         ` : `
           <div class="flex justify-end items-center space-x-3 pt-0.5">
@@ -1629,7 +1685,7 @@
       }
     };
 
-    // --- 11. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
+    // --- 12. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
     function calculateScore() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       let earned = 0;
@@ -1685,7 +1741,7 @@
       if (bCrit) bCrit.textContent = `क्रिटिकल फेल: ${criticalFails}`;
     }
 
-    // --- 12. VIEW FULL UPLOADED DOCUMENT / REPORT MODAL ---
+    // --- 13. VIEW FULL UPLOADED DOCUMENT / REPORT MODAL (STRICTLY READ-ONLY PHOTOS) ---
     window.viewAuditDocument = function(id) {
       const all = getAllNormalizedRecords();
       const doc = all.find(r => (r.id === id || r.ref === id));
@@ -1730,7 +1786,7 @@
               <span class="whitespace-pre-line text-slate-800 font-medium">${item.text}</span>
               ${rmk ? `<div class="mt-1 text-blue-800 text-[11px]"><b>ऑडिटर शेरा:</b> ${rmk}</div>` : ''}
               ${revRmk ? `<div class="mt-0.5 text-emerald-800 text-[11px]"><b>पडताळणी शेरा (${apStatus}):</b> ${revRmk}</div>` : ''}
-              ${ptPhoto ? `<div class="mt-1.5"><img src="${ptPhoto}" class="h-24 rounded-lg border border-slate-300 shadow-sm" alt="Evidence"></div>` : ''}
+              ${ptPhoto ? `<div class="mt-2"><img src="${ptPhoto}" onclick="openPhotoLightbox('${ptPhoto}')" class="h-24 rounded-lg border-2 border-blue-200 shadow-sm cursor-zoom-in" title="मोठा फोटो पाहण्यासाठी क्लिक करा" alt="Evidence"></div>` : ''}
             </td>
             <td class="p-2 text-center align-top">${badge}</td>
           </tr>
@@ -1750,7 +1806,7 @@
             <thead class="bg-slate-100 text-slate-700 font-bold border-b">
               <tr>
                 <th class="p-2 w-10 text-center">क्र.</th>
-                <th class="p-2">तपासणी पॉईंट व पुरावा तपशील (Requirement & Evidence)</th>
+                <th class="p-2">तपासणी पॉईंट व पुरावा फोटो (Read-Only Evidence)</th>
                 <th class="p-2 w-20 text-center">गुण</th>
               </tr>
             </thead>
@@ -1776,7 +1832,7 @@
       document.getElementById('modal-view-document').classList.remove('hidden');
     };
 
-    // --- 13. ADMIN PASSWORD RESET ---
+    // --- 14. ADMIN PASSWORD RESET ---
     window.openResetPasswordModal = function() {
       document.getElementById('admin-master-key-input').value = '';
       document.getElementById('new-edit-password-input').value = '';
@@ -1809,7 +1865,7 @@
       showToast(`नवीन एडिट पासवर्ड '${newPass}' यशस्वी सेट झाला!`);
     };
 
-    // --- 14. EDIT AUDIT AFTER APPROVAL ---
+    // --- 15. EDIT AUDIT AFTER APPROVAL ---
     window.requestEditAudit = function(id) {
       const pass = prompt("व्यवस्थापक मंजुरी आवश्यक!\nकृपया संपादन (Edit) करण्यासाठी Approval Password प्रविष्ट करा:");
       if (!pass) return;
@@ -1874,7 +1930,7 @@
       showToast('संपादन रद्द केले.');
     };
 
-    // --- 15. ACTION BUTTONS & FILTERS ---
+    // --- 16. ACTION BUTTONS & FILTERS ---
     function bindActionButtons() {
       const btnNewHeader = document.getElementById('btn-header-new-audit');
       const btnReset = document.getElementById('btn-reset-current');
@@ -2080,7 +2136,7 @@
       showToast('नवीन रिकामी ऑडिट फाईल तयार आहे!');
     }
 
-    // --- 16. SAVE & DELETE CLOUD SYNC ---
+    // --- 17. SAVE & DELETE CLOUD SYNC ---
     async function saveAuditToCloud() {
       if (!appState.meta.plant) {
         alert('कृपया आधी प्लॅन्ट / शॉप निवडा.');
@@ -2234,7 +2290,7 @@
       }
     }
 
-    // --- 17. BUILD ACTION PLAN WORKBOOKS ---
+    // --- 18. BUILD ACTION PLAN WORKBOOKS ---
     function buildSingleActionPlanWorkbook() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       const openPoints = items.filter(it => appState.scores[it.id] === 0);
@@ -2326,7 +2382,7 @@
       if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
     };
 
-    // --- 18. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
+    // --- 19. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
     async function shareActionPlanExcelFileDirectly() {
       if (typeof XLSX === 'undefined') return;
       const { wb, fileName } = emailModalMode === 'consolidated' 
@@ -2360,7 +2416,7 @@
       triggerMailto();
     }
 
-    // --- 19. EMAIL COMPOSERS ---
+    // --- 20. EMAIL COMPOSERS ---
     function populateSingleEmailModal() {
       const plant = appState.meta.plant;
       const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
@@ -2454,7 +2510,7 @@ Quality Assurance Team (JD AuditPro)`;
       window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
     }
 
-    // --- 20. ANALYTICS & OPEN POINT STATUS TRACKER ---
+    // --- 21. ANALYTICS & OPEN POINT STATUS TRACKER ---
     let chartTrend = null;
     let chartPlant = null;
     let chartLine = null;
@@ -2515,7 +2571,6 @@ Quality Assurance Team (JD AuditPro)`;
       renderCharts(records);
     }
 
-    // 1. PLANT-WISE, LINE-WISE & POST-WISE OPEN POINT STATUS TRACKER + KPI CARDS
     function renderCapaTrackerAndKPIs(records) {
       const tbody = document.getElementById('capa-tracker-tbody');
       const statusFilterEl = document.getElementById('filter-capa-status');
@@ -2525,6 +2580,7 @@ Quality Assurance Team (JD AuditPro)`;
       records.forEach(r => {
         const auditId = r.id || r.ref;
         const plans = r.actionPlans || {};
+        const docPhotos = r.photos || {};
         Object.keys(plans).forEach(ptId => {
           const ap = plans[ptId];
           allPoints.push({
@@ -2535,12 +2591,12 @@ Quality Assurance Team (JD AuditPro)`;
             line: r.line,
             role: r.role,
             auditee: r.auditee || '-',
-            ...ap
+            ...ap,
+            evidencePhoto: ap.evidencePhoto || docPhotos[ptId] || ''
           });
         });
       });
 
-      // Compute KPI totals (before status dropdown filter so KPIs show full Plant/Line/Post picture)
       const totalCount = allPoints.length;
       const closedCount = allPoints.filter(p => (p.status || 'OPEN').toUpperCase() === 'CLOSED').length;
       const openCount = totalCount - closedCount;
@@ -2554,7 +2610,6 @@ Quality Assurance Team (JD AuditPro)`;
 
       if (!tbody) return;
 
-      // Apply Status dropdown filter
       let visibleRows = allPoints;
       if (chosenStatusFilter === 'OPEN_ONLY') {
         visibleRows = allPoints.filter(p => (p.status || 'OPEN').toUpperCase() !== 'CLOSED');
@@ -2587,7 +2642,7 @@ Quality Assurance Team (JD AuditPro)`;
             <input type="text" id="tracker-remark-${index}" value="${ap.reviewRemark || ''}" placeholder="शेरा लिहा..." class="w-32 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
           </td>
           <td class="p-2.5 text-center">
-            ${ap.evidencePhoto ? `<img src="${ap.evidencePhoto}" onclick="window.open('${ap.evidencePhoto}')" class="h-11 w-11 mx-auto rounded border border-slate-300 object-cover cursor-pointer" title="मोठा फोटो पहा">` : '<span class="text-slate-400 text-[10px]">-</span>'}
+            ${ap.evidencePhoto ? `<img src="${ap.evidencePhoto}" onclick="openPhotoLightbox('${ap.evidencePhoto}')" class="h-11 w-11 mx-auto rounded border border-slate-300 object-cover cursor-zoom-in" title="मोठा फोटो पहा">` : '<span class="text-slate-400 text-[10px]">-</span>'}
           </td>
           <td class="p-2.5 text-center">
             <div class="flex items-center justify-center space-x-1">
@@ -2606,7 +2661,6 @@ Quality Assurance Team (JD AuditPro)`;
       });
     }
 
-    // 2. PLANT, LINE & POST OPEN POINT SUMMARY MATRIX
     function renderOpenPointSummaryMatrix(records) {
       const tbody = document.getElementById('open-point-summary-tbody');
       if (!tbody) return;
@@ -2762,6 +2816,7 @@ Quality Assurance Team (JD AuditPro)`;
       tbody.innerHTML = '';
       records.slice(0, 45).forEach(r => {
         const recordId = r.id || r.ref;
+        const photoCount = Object.keys(r.photos || {}).length;
         const tr = document.createElement('tr');
         tr.className = "hover:bg-slate-50";
         tr.innerHTML = `
@@ -2774,7 +2829,7 @@ Quality Assurance Team (JD AuditPro)`;
           <td class="p-2.5 text-center font-black ${r.score >= 85 ? 'text-emerald-700' : 'text-rose-600'}">${r.score}%</td>
           <td class="p-2.5 text-center flex items-center justify-center space-x-1">
             <button onclick="viewAuditDocument('${recordId}')" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded text-xs font-bold transition flex items-center space-x-0.5" title="संपूर्ण रिपोर्ट व पुरावे पहा">
-              <i class="ph-bold ph-eye"></i><span>पहा</span>
+              <i class="ph-bold ph-eye"></i><span>पहा${photoCount > 0 ? ' ('+photoCount+'📷)' : ''}</span>
             </button>
             <button onclick="requestEditAudit('${recordId}')" class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded text-xs font-bold transition flex items-center space-x-0.5">
               <i class="ph-bold ph-pencil-simple"></i><span>एडिट</span>
@@ -2895,7 +2950,7 @@ Quality Assurance Team (JD AuditPro)`;
       }
     }
 
-    // --- 21. EXCEL EXPORT WITH OPEN POINT STATUS SUMMARY & SCORE TREND ---
+    // --- 22. EXCEL EXPORT WITH OPEN POINT STATUS SUMMARY & SCORE TREND ---
     function exportToExcelWithTrend() {
       if (typeof XLSX === 'undefined') {
         alert('SheetJS लायब्ररी लोड झालेली नाही.');
@@ -3029,7 +3084,7 @@ Quality Assurance Team (JD AuditPro)`;
       const safePerson = chosenAuditee !== 'All' ? `_${chosenAuditee.replace(/[^a-zA-Z0-9]/g, '_')}` : '';
       const fileName = `JD_Audit_Report${safePerson}_${startDt}_to_${endDt}.xlsx`;
       XLSX.writeFile(wb, fileName);
-      showToast('Open Point Status Tracker सह एक्सेल डाऊनलोड झाला!');
+      showToast('Summary व Score Trend Excel डाऊनलोड झाला!');
     }
   </script>
 </body>
