@@ -189,7 +189,7 @@
         </div>
       </section>
 
-      <!-- PREVIOUS OPEN ACTION PLANS (FULL REQUIREMENT + EVIDENCE PHOTO + VOICE REMARK) -->
+      <!-- PREVIOUS OPEN ACTION PLANS -->
       <section id="previous-line-actions-section" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3.5 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-amber-200 pb-2">
           <h3 class="text-xs sm:text-sm font-bold text-amber-950 flex items-center space-x-1.5">
@@ -269,15 +269,15 @@
       </section>
     </div>
 
-    <!-- VIEW 2: SUMMARY (CLASSIC SUMMARY DEFAULT + OPTIONAL OPEN POINT STATUS TOGGLE) -->
+    <!-- VIEW 2: SUMMARY (CLASSIC SUMMARY DEFAULT + OPTIONAL OPEN POINT STATUS TOGGLE + MULTI-LINE + LAPTOP BACKUP) -->
     <div id="view-monthly-summary" class="hidden space-y-4">
       
-      <!-- Multi-level Period, Plant, Line, Post & Person-wise Filter Bar -->
+      <!-- Multi-level Period, Plant, Multi-Line, Post & Person-wise Filter Bar -->
       <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
           <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center space-x-1.5">
             <i class="ph-bold ph-funnel text-blue-700 text-base"></i>
-            <span>सारांश फिल्टर (Period, Plant, Line, Post & नावनिहाय निवड)</span>
+            <span>सारांश फिल्टर (Period, Plant, Multi-Line, Post & नाव)</span>
           </h3>
           <div class="flex flex-wrap items-center gap-1.5">
             <button onclick="applyQuickDatePreset('today')" class="text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 px-2 py-1 rounded font-bold transition">
@@ -325,11 +325,16 @@
             </select>
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन</label>
-            <select id="filter-line" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-medium text-slate-800 text-xs">
-              <option value="All">सर्व लाईन्स (All)</option>
-            </select>
+          <!-- Multi-Select Machine / Line Dropdown -->
+          <div class="relative">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मशिन / लाईन (Multi)</label>
+            <button id="btn-line-multiselect" type="button" onclick="toggleLineMultiSelectPanel()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-bold text-blue-900 text-xs flex items-center justify-between text-left">
+              <span id="line-multiselect-label" class="truncate">सर्व लाईन्स (All)</span>
+              <i class="ph-bold ph-caret-down text-slate-500"></i>
+            </button>
+            <div id="line-multiselect-panel" class="hidden absolute z-30 mt-1 w-full min-w-[180px] bg-white border border-slate-300 rounded-xl shadow-xl max-h-56 overflow-y-auto p-2 space-y-1 text-xs">
+              <!-- Populated dynamically with checkboxes -->
+            </div>
           </div>
 
           <div>
@@ -351,28 +356,37 @@
           </div>
         </div>
 
-        <!-- Action Bar with Open Point Status Option Toggle -->
+        <!-- Action Bar: Laptop Backup/Restore + Open Point Status Toggle + Email + Excel -->
         <div class="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center space-x-2">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-xs font-bold bg-blue-100 text-blue-900 px-3 py-1.5 rounded-lg" id="total-cloud-records-count">
               ० नोंदी सापडल्या
             </span>
-            <button id="btn-config-emails" class="py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg font-semibold text-xs flex items-center space-x-1">
+            <button id="btn-config-emails" class="py-1.5 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg font-semibold text-xs flex items-center space-x-1">
               <i class="ph-bold ph-gear"></i>
               <span>ईमेल मॅपिंग</span>
             </button>
+            <button onclick="downloadFullJsonBackup()" class="py-1.5 px-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg font-bold text-xs flex items-center space-x-1 shadow-sm" title="संपूर्ण डेटा लॅपटॉपवर सेव्ह करा">
+              <i class="ph-bold ph-download-simple"></i>
+              <span>लॅपटॉप बॅकअप</span>
+            </button>
+            <label class="cursor-pointer py-1.5 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg font-bold text-xs flex items-center space-x-1" title="जुन्या बॅकअप फाईलमधून डेटा परत आणा">
+              <i class="ph-bold ph-upload-simple"></i>
+              <span>Restore</span>
+              <input type="file" accept=".json" class="hidden" onchange="restoreFromJsonBackup(this)">
+            </label>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-toggle-open-points-view" onclick="toggleOpenPointStatusSection()" class="py-2 px-3.5 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow-sm transition">
+            <button id="btn-toggle-open-points-view" onclick="toggleOpenPointStatusSection()" class="py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 rounded-lg font-bold text-xs flex items-center space-x-1 shadow-sm transition">
               <i class="ph-bold ph-target text-base"></i>
-              <span id="toggle-open-points-btn-text">ओपन पॉईंट स्टेटस पहा (Open Point Status)</span>
+              <span id="toggle-open-points-btn-text">ओपन पॉईंट स्टेटस पहा</span>
             </button>
-            <button id="btn-send-consolidated-plant-email" class="py-2 px-3.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
+            <button id="btn-send-consolidated-plant-email" class="py-2 px-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-bold text-xs flex items-center space-x-1 shadow transition">
               <i class="ph-bold ph-paper-plane-tilt text-base"></i>
-              <span>प्लॅन्टचा एकत्रित ईमेल पाठवा</span>
+              <span>प्लॅन्टचा एकत्रित ईमेल</span>
             </button>
-            <button id="btn-download-excel" class="py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1.5 shadow transition">
+            <button id="btn-download-excel" class="py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs flex items-center space-x-1 shadow transition">
               <i class="ph-bold ph-file-xls text-base"></i>
               <span>Summary व Trend Excel</span>
             </button>
@@ -380,7 +394,7 @@
         </div>
       </section>
 
-      <!-- OPTIONAL SECTION: OPEN POINT STATUS TRACKER (HIDDEN BY DEFAULT UNTIL OPTION IS SELECTED) -->
+      <!-- OPTIONAL SECTION: OPEN POINT STATUS TRACKER -->
       <div id="open-point-status-wrapper" class="hidden space-y-4">
         <section class="grid grid-cols-3 gap-3">
           <div class="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
@@ -475,7 +489,6 @@
 
       <!-- CLASSIC SUMMARY VIEW (DEFAULT VISIBLE) -->
       <div id="classic-summary-wrapper" class="space-y-4">
-        <!-- SCORE TREND LINE CHART -->
         <section class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
@@ -489,7 +502,6 @@
           </div>
         </section>
 
-        <!-- 3 BAR CHARTS (PLANT, LINE, POST) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
             <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center space-x-1.5">
@@ -520,7 +532,6 @@
           </div>
         </div>
 
-        <!-- 1. ROLE / POST-WISE SUMMARY TABLE -->
         <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-3 bg-blue-50 border-b border-blue-100 flex justify-between items-center">
             <h3 class="text-sm font-bold text-blue-900 flex items-center space-x-2">
@@ -544,7 +555,6 @@
           </div>
         </section>
 
-        <!-- 2. SUPERVISOR & PERSON-WISE SUMMARY TABLE -->
         <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
             <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
@@ -570,7 +580,6 @@
           </div>
         </section>
 
-        <!-- 3. DETAILED AUDIT LOGS TABLE (WITH READ-ONLY VIEW, EDIT & DELETE) -->
         <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="p-3 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
             <h3 class="text-sm font-bold text-slate-800">३. सर्व ऑडिट नोंदी (View Document, Edit & Logs)</h3>
@@ -599,7 +608,7 @@
 
   </main>
 
-  <!-- FULLSCREEN PHOTO LIGHTBOX (READ-ONLY VIEW) -->
+  <!-- FULLSCREEN PHOTO LIGHTBOX -->
   <div id="modal-photo-lightbox" onclick="this.classList.add('hidden')" class="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 hidden cursor-zoom-out">
     <div class="relative max-w-2xl w-full flex flex-col items-center">
       <img id="lightbox-img" src="" class="max-h-[82vh] rounded-xl shadow-2xl border-2 border-white object-contain" alt="Evidence Full View">
@@ -607,7 +616,7 @@
     </div>
   </div>
 
-  <!-- VIEW FULL UPLOADED AUDIT DOCUMENT MODAL (STRICTLY READ-ONLY) -->
+  <!-- VIEW FULL UPLOADED AUDIT DOCUMENT MODAL -->
   <div id="modal-view-document" class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 sm:p-4 hidden">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="p-4 bg-blue-950 text-white flex justify-between items-center flex-shrink-0">
@@ -770,6 +779,7 @@
     let emailModalMode = 'single';
     let priorVerificationPhotos = {};
     let isOpenPointViewActive = false;
+    let selectedFilterLines = [];
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -935,17 +945,154 @@
         classicWrapper.classList.add('hidden');
         btn.classList.remove('bg-rose-50', 'text-rose-800', 'border-rose-300');
         btn.classList.add('bg-rose-600', 'text-white', 'border-rose-700');
-        btnText.textContent = '← मुख्य सारांश पहा (Back to Summary)';
+        btnText.textContent = '← मुख्य सारांश पहा';
       } else {
         openPointWrapper.classList.add('hidden');
         classicWrapper.classList.remove('hidden');
         btn.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-300');
         btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-700');
-        btnText.textContent = 'ओपन पॉईंट स्टेटस पहा (Open Point Status)';
+        btnText.textContent = 'ओपन पॉईंट स्टेटस पहा';
       }
     };
 
-    // --- 6. LEGACY MIGRATION ENGINE ---
+    // --- 6. MULTI-SELECT MACHINE / LINE DROPDOWN ---
+    window.toggleLineMultiSelectPanel = function() {
+      const panel = document.getElementById('line-multiselect-panel');
+      if (panel) panel.classList.toggle('hidden');
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = document.getElementById('btn-line-multiselect');
+      const panel = document.getElementById('line-multiselect-panel');
+      if (panel && !panel.classList.contains('hidden')) {
+        if (!panel.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          panel.classList.add('hidden');
+        }
+      }
+    });
+
+    window.onLineCheckboxChange = function(checkbox) {
+      if (checkbox.value === 'ALL') {
+        if (checkbox.checked) {
+          selectedFilterLines = [];
+        }
+      } else {
+        if (checkbox.checked) {
+          if (!selectedFilterLines.includes(checkbox.value)) {
+            selectedFilterLines.push(checkbox.value);
+          }
+        } else {
+          selectedFilterLines = selectedFilterLines.filter(l => l !== checkbox.value);
+        }
+      }
+      renderLineMultiSelectCheckboxes();
+      refreshAnalyticsAndMatrix();
+    };
+
+    function renderLineMultiSelectCheckboxes() {
+      const panel = document.getElementById('line-multiselect-panel');
+      const labelEl = document.getElementById('line-multiselect-label');
+      const plantSelect = document.getElementById('filter-plant');
+      if (!panel || !labelEl) return;
+
+      const chosenPlant = plantSelect ? plantSelect.value : 'All';
+      let all = getAllNormalizedRecords();
+      if (chosenPlant !== 'All') {
+        all = all.filter(r => r.plant === chosenPlant);
+      }
+
+      const lines = Array.from(new Set(all.map(r => r.line).filter(Boolean))).sort();
+      selectedFilterLines = selectedFilterLines.filter(l => lines.includes(l));
+
+      const isAllSelected = selectedFilterLines.length === 0;
+      labelEl.textContent = isAllSelected 
+        ? 'सर्व लाईन्स (All)' 
+        : (selectedFilterLines.length === 1 ? selectedFilterLines[0] : `${selectedFilterLines.length} लाईन्स निवडल्या`);
+
+      let html = `
+        <label class="flex items-center space-x-2 p-1.5 hover:bg-slate-100 rounded cursor-pointer font-bold text-blue-900 border-b pb-1.5">
+          <input type="checkbox" value="ALL" ${isAllSelected ? 'checked' : ''} onchange="onLineCheckboxChange(this)" class="rounded text-blue-700">
+          <span>सर्व लाईन्स (All Lines)</span>
+        </label>
+      `;
+
+      lines.forEach(l => {
+        const checked = selectedFilterLines.includes(l);
+        html += `
+          <label class="flex items-center space-x-2 p-1.5 hover:bg-slate-100 rounded cursor-pointer font-medium text-slate-700">
+            <input type="checkbox" value="${l}" ${checked ? 'checked' : ''} onchange="onLineCheckboxChange(this)" class="rounded text-blue-700">
+            <span>${l}</span>
+          </label>
+        `;
+      });
+
+      panel.innerHTML = html;
+    }
+
+    // --- 7. LAPTOP JSON BACKUP & RESTORE ---
+    window.downloadFullJsonBackup = function() {
+      const allRecords = getAllNormalizedRecords();
+      const backupObj = {
+        exportedAt: new Date().toISOString(),
+        appVersion: 'JD_AuditPro_v3',
+        plantEmails: appState.plantEmails,
+        recordsCount: allRecords.length,
+        audits: allRecords
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
+      const dlAnchor = document.createElement('a');
+      const dateStr = new Date().toISOString().split('T')[0];
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `JD_Audit_Backup_${dateStr}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast(`लॅपटॉपवर ${allRecords.length} रिपोर्ट्सचा बॅकअप सेव्ह झाला!`);
+    };
+
+    window.restoreFromJsonBackup = function(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.audits || !Array.isArray(parsed.audits)) {
+            alert("अवैध बॅकअप फाईल! कृपया योग्य JD_Audit_Backup.json फाईल निवडा.");
+            return;
+          }
+
+          if (!confirm(`या बॅकअपमध्ये ${parsed.audits.length} ऑडिट रिपोर्ट्स आहेत. हे रिपोर्ट्स ॲपमध्ये रिस्टोअर करायचे का?`)) {
+            return;
+          }
+
+          let local = JSON.parse(localStorage.getItem('jd_local_audits') || '[]');
+          const map = new Map();
+          [...local, ...parsed.audits].forEach(item => {
+            const key = item.id || item.ref;
+            if (key) map.set(key, item);
+          });
+          localStorage.setItem('jd_local_audits', JSON.stringify(Array.from(map.values())));
+
+          if (parsed.plantEmails) {
+            appState.plantEmails = Object.assign(appState.plantEmails, parsed.plantEmails);
+            localStorage.setItem('jd_plant_emails_v2', JSON.stringify(appState.plantEmails));
+          }
+
+          populateMachineAndAuditeeDatalists();
+          updateLineAndAuditeeFilterOptions();
+          refreshAnalyticsAndMatrix();
+          showToast(`${parsed.audits.length} रिपोर्ट्स यशस्वीरित्या रिस्टोअर झाले!`);
+        } catch (err) {
+          alert("फाईल वाचताना त्रुटी आली.");
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    };
+
+    // --- 8. LEGACY MIGRATION ENGINE ---
     function normalizeAndRecalculateAudit(rawAudit) {
       const role = rawAudit.role || 'Operator';
       const checklist = CHECKLIST_DATABASE[role] || [];
@@ -1012,7 +1159,7 @@
       };
     }
 
-    // --- 7. VOICE-TO-TEXT AUDIO REMARK ENGINE ---
+    // --- 9. VOICE-TO-TEXT AUDIO REMARK ENGINE ---
     let activeRecognition = null;
     window.startVoiceRemark = function(pointId) {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1102,7 +1249,7 @@
       recognition.start();
     };
 
-    // --- 8. SIGNATURE CANVAS HELPER ---
+    // --- 10. SIGNATURE CANVAS HELPER ---
     class DigitalSignaturePad {
       constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
@@ -1149,7 +1296,7 @@
     let padAuditor = null;
     let padAuditee = null;
 
-    // --- 9. INITIALIZATION & STORAGE ---
+    // --- 11. INITIALIZATION & STORAGE ---
     document.addEventListener('DOMContentLoaded', () => {
       loadSettings();
       applyQuickDatePreset('month', false);
@@ -1350,7 +1497,7 @@
       }
     }
 
-    // --- 10. LAST OPEN POINTS VERIFICATION ---
+    // --- 12. LAST OPEN POINTS VERIFICATION ---
     function checkPreviousLineOpenActions() {
       const section = document.getElementById('previous-line-actions-section');
       const listContainer = document.getElementById('previous-line-actions-list');
@@ -1545,7 +1692,7 @@
       refreshAnalyticsAndMatrix();
     };
 
-    // --- 11. RENDER CHECKLIST CARDS ---
+    // --- 13. RENDER CHECKLIST CARDS ---
     function renderChecklistCards() {
       const container = document.getElementById('checklist-cards-container');
       if (!container) return;
@@ -1685,7 +1832,7 @@
       }
     };
 
-    // --- 12. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
+    // --- 14. BINARY SCORING & 5% CRITICAL DEDUCTION ENGINE ---
     function calculateScore() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       let earned = 0;
@@ -1741,7 +1888,7 @@
       if (bCrit) bCrit.textContent = `क्रिटिकल फेल: ${criticalFails}`;
     }
 
-    // --- 13. VIEW FULL UPLOADED DOCUMENT / REPORT MODAL (STRICTLY READ-ONLY PHOTOS) ---
+    // --- 15. VIEW FULL UPLOADED DOCUMENT / REPORT MODAL (STRICTLY READ-ONLY) ---
     window.viewAuditDocument = function(id) {
       const all = getAllNormalizedRecords();
       const doc = all.find(r => (r.id === id || r.ref === id));
@@ -1832,7 +1979,7 @@
       document.getElementById('modal-view-document').classList.remove('hidden');
     };
 
-    // --- 14. ADMIN PASSWORD RESET ---
+    // --- 16. ADMIN PASSWORD RESET ---
     window.openResetPasswordModal = function() {
       document.getElementById('admin-master-key-input').value = '';
       document.getElementById('new-edit-password-input').value = '';
@@ -1865,7 +2012,7 @@
       showToast(`नवीन एडिट पासवर्ड '${newPass}' यशस्वी सेट झाला!`);
     };
 
-    // --- 15. EDIT AUDIT AFTER APPROVAL ---
+    // --- 17. EDIT AUDIT AFTER APPROVAL ---
     window.requestEditAudit = function(id) {
       const pass = prompt("व्यवस्थापक मंजुरी आवश्यक!\nकृपया संपादन (Edit) करण्यासाठी Approval Password प्रविष्ट करा:");
       if (!pass) return;
@@ -1930,7 +2077,7 @@
       showToast('संपादन रद्द केले.');
     };
 
-    // --- 16. ACTION BUTTONS & FILTERS ---
+    // --- 18. ACTION BUTTONS & FILTERS ---
     function bindActionButtons() {
       const btnNewHeader = document.getElementById('btn-header-new-audit');
       const btnReset = document.getElementById('btn-reset-current');
@@ -2044,7 +2191,7 @@
         });
       }
 
-      ['filter-start-date', 'filter-end-date', 'filter-plant', 'filter-line', 'filter-role', 'filter-auditee', 'filter-capa-status'].forEach(id => {
+      ['filter-start-date', 'filter-end-date', 'filter-plant', 'filter-role', 'filter-auditee', 'filter-capa-status'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', () => {
           if (id === 'filter-plant' || id === 'filter-role') updateLineAndAuditeeFilterOptions();
@@ -2060,7 +2207,8 @@
     }
 
     function updateLineAndAuditeeFilterOptions() {
-      const lineSelect = document.getElementById('filter-line');
+      renderLineMultiSelectCheckboxes();
+
       const auditeeSelect = document.getElementById('filter-auditee');
       const plantSelect = document.getElementById('filter-plant');
       const roleSelect = document.getElementById('filter-role');
@@ -2071,19 +2219,6 @@
 
       if (chosenPlant !== 'All') {
         all = all.filter(r => r.plant === chosenPlant);
-      }
-
-      if (lineSelect) {
-        const lines = Array.from(new Set(all.map(r => r.line).filter(Boolean))).sort();
-        const currentVal = lineSelect.value;
-        lineSelect.innerHTML = '<option value="All">सर्व लाईन्स (All)</option>';
-        lines.forEach(l => {
-          const opt = document.createElement('option');
-          opt.value = l;
-          opt.textContent = l;
-          lineSelect.appendChild(opt);
-        });
-        if (lines.includes(currentVal)) lineSelect.value = currentVal;
       }
 
       if (auditeeSelect) {
@@ -2136,7 +2271,7 @@
       showToast('नवीन रिकामी ऑडिट फाईल तयार आहे!');
     }
 
-    // --- 17. SAVE & DELETE CLOUD SYNC ---
+    // --- 19. SAVE & DELETE CLOUD SYNC ---
     async function saveAuditToCloud() {
       if (!appState.meta.plant) {
         alert('कृपया आधी प्लॅन्ट / शॉप निवडा.');
@@ -2290,7 +2425,7 @@
       }
     }
 
-    // --- 18. BUILD ACTION PLAN WORKBOOKS ---
+    // --- 20. BUILD ACTION PLAN WORKBOOKS ---
     function buildSingleActionPlanWorkbook() {
       const items = CHECKLIST_DATABASE[appState.currentRole] || [];
       const openPoints = items.filter(it => appState.scores[it.id] === 0);
@@ -2382,7 +2517,7 @@
       if (showMsg) showToast(`'${fileName}' डाऊनलोड झाली!`);
     };
 
-    // --- 19. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
+    // --- 21. DIRECT EXCEL FILE ATTACHMENT VIA WEB SHARE API ---
     async function shareActionPlanExcelFileDirectly() {
       if (typeof XLSX === 'undefined') return;
       const { wb, fileName } = emailModalMode === 'consolidated' 
@@ -2416,7 +2551,7 @@
       triggerMailto();
     }
 
-    // --- 20. EMAIL COMPOSERS ---
+    // --- 22. EMAIL COMPOSERS ---
     function populateSingleEmailModal() {
       const plant = appState.meta.plant;
       const targetEmail = appState.plantEmails[plant] || 'qa@company.com';
@@ -2510,7 +2645,7 @@ Quality Assurance Team (JD AuditPro)`;
       window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
     }
 
-    // --- 21. ANALYTICS & OPEN POINT STATUS TRACKER ---
+    // --- 23. ANALYTICS & MULTI-LINE FILTERING ---
     let chartTrend = null;
     let chartPlant = null;
     let chartLine = null;
@@ -2532,7 +2667,6 @@ Quality Assurance Team (JD AuditPro)`;
       const startDt = document.getElementById('filter-start-date') ? document.getElementById('filter-start-date').value : '';
       const endDt = document.getElementById('filter-end-date') ? document.getElementById('filter-end-date').value : '';
       const filterPlant = document.getElementById('filter-plant');
-      const filterLine = document.getElementById('filter-line');
       const filterRole = document.getElementById('filter-role');
       const filterAuditee = document.getElementById('filter-auditee');
 
@@ -2545,8 +2679,8 @@ Quality Assurance Team (JD AuditPro)`;
       if (filterPlant && filterPlant.value !== 'All') {
         all = all.filter(r => r.plant === filterPlant.value);
       }
-      if (filterLine && filterLine.value !== 'All') {
-        all = all.filter(r => r.line === filterLine.value);
+      if (selectedFilterLines.length > 0) {
+        all = all.filter(r => selectedFilterLines.includes(r.line));
       }
       if (filterRole && filterRole.value !== 'All') {
         all = all.filter(r => r.role === filterRole.value);
@@ -2950,7 +3084,7 @@ Quality Assurance Team (JD AuditPro)`;
       }
     }
 
-    // --- 22. EXCEL EXPORT WITH OPEN POINT STATUS SUMMARY & SCORE TREND ---
+    // --- 24. EXCEL EXPORT WITH MULTI-LINE FILTER DETAILS ---
     function exportToExcelWithTrend() {
       if (typeof XLSX === 'undefined') {
         alert('SheetJS लायब्ररी लोड झालेली नाही.');
@@ -2966,15 +3100,14 @@ Quality Assurance Team (JD AuditPro)`;
       const startDt = document.getElementById('filter-start-date') ? document.getElementById('filter-start-date').value : 'All';
       const endDt = document.getElementById('filter-end-date') ? document.getElementById('filter-end-date').value : 'All';
       const chosenPlant = document.getElementById('filter-plant') ? document.getElementById('filter-plant').value : 'All';
-      const chosenLine = document.getElementById('filter-line') ? document.getElementById('filter-line').value : 'All';
+      const chosenLines = selectedFilterLines.length > 0 ? selectedFilterLines.join(', ') : 'All';
       const chosenRole = document.getElementById('filter-role') ? document.getElementById('filter-role').value : 'All';
       const chosenAuditee = document.getElementById('filter-auditee') ? document.getElementById('filter-auditee').value : 'All';
 
-      // SHEET 1: Executive & Person Summary
       const sheet1Data = [
         ['JD AUDITPRO - कार्यकारी, पोस्टनिहाय व नावनिहाय सारांश अहवाल'],
         ['कंपनी: Mahabal Metals Pvt. Ltd.', 'दिनांक:', new Date().toLocaleString()],
-        ['फिल्टर तपशील:', `कालावधी: ${startDt} ते ${endDt} | प्लॅन्ट: ${chosenPlant} | लाईन: ${chosenLine} | पोस्ट: ${chosenRole} | नाव: ${chosenAuditee}`],
+        ['फिल्टर तपशील:', `कालावधी: ${startDt} ते ${endDt} | प्लॅन्ट: ${chosenPlant} | लाईन्स: ${chosenLines} | पोस्ट: ${chosenRole} | नाव: ${chosenAuditee}`],
         [],
         ['१. पोस्टनिहाय कामगिरी सारांश (POST-WISE AUDIT PERFORMANCE)'],
         ['तपासणीची पोस्ट (Post)', 'एकूण ऑडिट संख्या', 'क्रिटिकल फेल संख्या', 'एकूण कपात (%)', 'सरासरी अंतिम स्कोअर (%)', 'सद्यस्थिती (Status)']
@@ -3014,7 +3147,6 @@ Quality Assurance Team (JD AuditPro)`;
         sheet1Data.push([p.name, p.role, p.plant, p.line, count, `${avg}%`, Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED']);
       });
 
-      // SHEET 2: Score Trend Data
       const sheet2Trend = [
         ['JD AUDITPRO - SCORE TREND ANALYSIS (PERSON / PLANT / LINE / POST-WISE)'],
         ['दिनांक (Date)', 'प्लॅन्ट / शॉप (Plant)', 'मशिन / लाईन (Line)', 'पोस्ट (Post)', 'कर्मचारी / सुपरवायझर नाव', 'मिळालेले गुण (1/0)', 'क्रिटिकल फेल', 'कपात (%)', 'अंतिम स्कोअर (%)', 'Target (%)']
@@ -3036,7 +3168,6 @@ Quality Assurance Team (JD AuditPro)`;
         ]);
       });
 
-      // SHEET 3: Plant, Line & Post-wise Open Point Status Tracker
       const sheet3Capa = [
         ['JD AUDITPRO - PLANT, LINE & POST-WISE OPEN POINT STATUS TRACKER'],
         ['Sr No', 'Plant / Shop', 'Line / Machine', 'Post (Role)', 'Auditee Name', 'Audit Date', 'Open Point', 'Review Remark', 'Actual Status']
