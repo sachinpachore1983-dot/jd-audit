@@ -1625,13 +1625,132 @@
       chartRole = new Chart(document.getElementById('chart-role'), { type: 'bar', data: { labels: rLabels, datasets: [{ label: 'पोस्ट %', data: rKeys.map(k => { const s = records.filter(r => r.role === k); return s.length ? (s.reduce((a,b)=>a+(Number(b.score)||0),0)/s.length).toFixed(1) : 0; }), backgroundColor: '#8b5cf6' }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } } });
     }
 
-    function exportToExcelWithTrend() {
+ function exportToExcelWithTrend() {
+      if (typeof XLSX === 'undefined') {
+        alert('SheetJS लायब्ररी लोड झालेली नाही.');
+        return;
+      }
+
       const records = getFilteredRecords();
-      if (!records.length) { alert('डेटा नाही.'); return; }
-      const rows = records.map(r => ({ Date: r.date, Plant: r.plant, Line: r.line, Post: ROLE_DISPLAY_LABELS[r.role] || r.role, Auditee: r.auditee, Earned: r.earned, Max: r.max, CriticalFails: r.criticalFails, ScorePct: r.score }));
+      if (records.length === 0) {
+        alert('निवडलेल्या फिल्टर्सनुसार डाऊनलोड करण्यासाठी कोणतीही ऑडिट नोंद उपलब्ध नाही.');
+        return;
+      }
+
+      const startDt = document.getElementById('filter-start-date')?.value || 'All';
+      const endDt = document.getElementById('filter-end-date')?.value || 'All';
+      const chosenPlant = document.getElementById('filter-plant')?.value || 'All';
+      const chosenLines = selectedFilterLines.length > 0 ? selectedFilterLines.join(', ') : 'All';
+      const chosenRole = document.getElementById('filter-role')?.value || 'All';
+      const chosenAuditee = document.getElementById('filter-auditee')?.value || 'All';
+
+      // --- SHEET 1: PERSON & POST SUMMARY ---
+      const sheet1Data = [
+        ['JD AUDITPRO - कार्यकारी, पोस्टनिहाय व नावनिहाय सारांश अहवाल'],
+        ['कंपनी: Mahabal Metals Pvt. Ltd.', 'दिनांक:', new Date().toLocaleString()],
+        ['फिल्टर तपशील:', `कालावधी: ${startDt} ते ${endDt} | प्लॅन्ट: ${chosenPlant} | लाईन्स: ${chosenLines} | पोस्ट: ${chosenRole} | नाव: ${chosenAuditee}`],
+        [],
+        ['१. पोस्टनिहाय कामगिरी सारांश (POST-WISE AUDIT PERFORMANCE)'],
+        ['तपासणीची पोस्ट (Post)', 'एकूण ऑडिट संख्या', 'क्रिटिकल फेल संख्या', 'एकूण कपात (%)', 'सरासरी अंतिम स्कोअर (%)', 'सद्यस्थिती (Status)']
+      ];
+
+      Object.entries(ROLE_DISPLAY_LABELS).forEach(([rKey, rLabel]) => {
+        const matching = records.filter(rec => rec.role === rKey);
+        const count = matching.length;
+        const critFails = matching.reduce((sum, rec) => sum + (Number(rec.criticalFails) || 0), 0);
+        const avg = count > 0 ? (matching.reduce((sum, rec) => sum + (Number(rec.score) || 0), 0) / count).toFixed(1) : 0;
+        const status = count > 0 ? (Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED') : 'NO AUDIT';
+        sheet1Data.push([rLabel, count, critFails, `-${critFails * 5}%`, count > 0 ? `${avg}%` : '-', status]);
+      });
+
+      sheet1Data.push([]);
+      sheet1Data.push(['२. ऑपरेटर, इन्स्पेक्टर व सुपरवायझर नावानिशी कामगिरी (PERSON-WISE SUMMARY)']);
+      sheet1Data.push(['कर्मचारी / सुपरवायझर नाव', 'पोस्ट (Post)', 'प्लॅन्ट / शॉप', 'मशिन / लाईन', 'ऑडिट संख्या', 'सरासरी स्कोअर (%)', 'सद्यस्थिती']);
+
+      const personMap = {};
+      records.forEach(r => {
+        const name = r.auditee || 'अज्ञात';
+        const key = `${name}__${r.role}`;
+        if (!personMap[key]) personMap[key] = { name, role: r.role, plant: r.plant, line: r.line, scores: [] };
+        personMap[key].scores.push(Number(r.score) || 0);
+      });
+
+      Object.values(personMap).forEach(p => {
+        const count = p.scores.length;
+        const avg = (p.scores.reduce((a, b) => a + b, 0) / count).toFixed(1);
+        sheet1Data.push([
+          p.name,
+          ROLE_DISPLAY_LABELS[p.role] || p.role,
+          p.plant,
+          p.line,
+          count,
+          `${avg}%`,
+          Number(avg) >= 85 ? 'PASSED' : 'ACTION REQUIRED'
+        ]);
+      });
+
+      // --- SHEET 2: SCORE TREND DATA ---
+      const sheet2Trend = [
+        ['JD AUDITPRO - SCORE TREND ANALYSIS (PERSON / PLANT / LINE / POST-WISE)'],
+        ['दिनांक (Date)', 'प्लॅन्ट / शॉप (Plant)', 'मशिन / लाईन (Line)', 'पोस्ट (Post)', 'कर्मचारी / सुपरवायझर नाव', 'मिळालेले गुण (1/0)', 'क्रिटिकल फेल', 'कपात (%)', 'अंतिम स्कोअर (%)', 'Target (%)']
+      ];
+
+      [...records].sort((a, b) => (a.date || '').localeCompare(b.date || '')).forEach(r => {
+        sheet2Trend.push([
+          r.date || '',
+          r.plant || '',
+          r.line || '',
+          ROLE_DISPLAY_LABELS[r.role] || r.role || '',
+          r.auditee || '',
+          `${r.earned || 0}/${r.max || 0}`,
+          r.criticalFails || 0,
+          `-${r.deductionPct || 0}%`,
+          r.score || 0,
+          85
+        ]);
+      });
+
+      // --- SHEET 3: OPEN POINT STATUS TRACKER ---
+      const sheet3Capa = [
+        ['JD AUDITPRO - PLANT, LINE & POST-WISE OPEN POINT STATUS TRACKER'],
+        ['Sr No', 'Plant / Shop', 'Line / Machine', 'Post (Role)', 'Auditee Name', 'Audit Date', 'Open Point', 'Review Remark', 'Actual Status']
+      ];
+
+      let sr = 1;
+      records.forEach(r => {
+        const plans = r.actionPlans || {};
+        Object.values(plans).forEach(ap => {
+          sheet3Capa.push([
+            sr++,
+            r.plant || '',
+            r.line || '',
+            ROLE_DISPLAY_LABELS[r.role] || r.role || '',
+            r.auditee || '',
+            r.date || '',
+            (ap.isCritical ? '[CRITICAL -5%] ' : '') + (ap.pointText || '').replace(/\n/g, ' '),
+            ap.reviewRemark || '',
+            (ap.status || 'OPEN').toUpperCase()
+          ]);
+        });
+      });
+
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'JD_Audit_Summary');
-      XLSX.writeFile(wb, `JD_Audit_Report_${new Date().toISOString().split('T')[0]}.xlsx`);
+      const ws1 = XLSX.utils.aoa_to_sheet(sheet1Data);
+      const ws2 = XLSX.utils.aoa_to_sheet(sheet2Trend);
+      const ws3 = XLSX.utils.aoa_to_sheet(sheet3Capa);
+
+      ws1['!cols'] = [{ wch: 36 }, { wch: 24 }, { wch: 24 }, { wch: 18 }, { wch: 18 }, { wch: 20 }, { wch: 16 }];
+      ws2['!cols'] = [{ wch: 14 }, { wch: 26 }, { wch: 15 }, { wch: 28 }, { wch: 22 }, { wch: 16 }, { wch: 14 }, { wch: 12 }, { wch: 16 }, { wch: 12 }];
+      ws3['!cols'] = [{ wch: 8 }, { wch: 28 }, { wch: 15 }, { wch: 26 }, { wch: 20 }, { wch: 14 }, { wch: 60 }, { wch: 28 }, { wch: 15 }];
+
+      XLSX.utils.book_append_sheet(wb, ws1, 'Person & Post Summary');
+      XLSX.utils.book_append_sheet(wb, ws2, 'Score Trend Data');
+      XLSX.utils.book_append_sheet(wb, ws3, 'Open Point Status Tracker');
+
+      const safePerson = chosenAuditee !== 'All' ? `_${chosenAuditee.replace(/[^a-zA-Z0-9]/g, '_')}` : '';
+      const fileName = `JD_Audit_Report${safePerson}_${startDt}_to_${endDt}.xlsx`;
+      XLSX.writeFile(wb, fileName);
+      showToast('३ शीट्ससह Summary व Trend Excel डाऊनलोड झाला!');
     }
   </script>
 </body>
